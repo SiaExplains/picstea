@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.16] — 2026-11-29
+
+### Added
+
+- Blog post **Dodge, Burn and Sponge tools explained**: what Range, Exposure and Flow do, how strokes
+  build up, working on a duplicate or a grey Overlay layer, and how the tools compare with
+  Photoshop's and GIMP's.
+
 ## [0.50.15] — 2026-11-28
 
 ### Added

@@ -69,6 +69,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "add-falling-snow-to-a-photo": "published",
   "transparent-signature-png-picstea-vs-gimp": "published",
   "prepare-a-photo-for-print": "published",
+  "dodge-burn-and-sponge-tools-explained": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */
