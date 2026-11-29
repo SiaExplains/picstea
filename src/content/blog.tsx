@@ -5136,6 +5136,215 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "dodge-burn-and-sponge-tools-explained",
+    title: "Dodge, Burn and Sponge tools explained",
+    description:
+      "How Picstea's Dodge, Burn and Sponge tools lighten, darken and change colour where you paint, what Range, Exposure and Flow do, and how Photoshop differs.",
+    published: "2026-11-29",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Dodge lightens the pixels you paint over, Burn darkens them, and Sponge adds or removes
+          colour. In Picstea all three live in one tool: press O, then pick <strong>Dodge</strong>,{" "}
+          <strong>Burn</strong> or <strong>Sponge</strong> in the options bar. For Dodge and Burn,{" "}
+          <strong>Range</strong> sets which tones change most and <strong>Exposure</strong> sets how
+          much. For Sponge, <strong>Mode</strong> chooses Saturate or Desaturate and{" "}
+          <strong>Flow</strong> sets the strength. Work on a copy of the photo so you can tone the
+          result down or throw it away later.
+        </p>
+        <p>
+          The example is a portrait taken outdoors late in the afternoon. The sun comes from the
+          left, so the right half of the face is darker than I&apos;d like, the forehead is a bit
+          shiny, the eyes look flat, and a bright red jacket pulls attention away from the face. A
+          Levels or Curves layer would change the whole picture, so I use these tools on the spots
+          that need it. The photo stays on your device while you work, since Picstea runs in the
+          browser and nothing is uploaded.
+        </p>
+
+        <h2>Where are the tools and what are the options?</h2>
+        <p>
+          Press O for the tone tool, or Shift+O to cycle through Dodge, Burn and Sponge. You can
+          also right-click or hold its toolbar button to open the flyout with all three. The options
+          bar then shows:
+        </p>
+        <ul>
+          <li>
+            <strong>Tone mode</strong>: <strong>Dodge</strong>, <strong>Burn</strong> or{" "}
+            <strong>Sponge</strong>.
+          </li>
+          <li>
+            <strong>Size</strong> and <strong>Hardness</strong> of the brush. The tool starts at 60
+            px with a hardness of 0, a fully soft edge, which is what you want for this kind of
+            work. [ and ] change the size.
+          </li>
+          <li>
+            For Dodge and Burn: <strong>Range</strong> (<strong>Shadows</strong>,{" "}
+            <strong>Midtones</strong> or <strong>Highlights</strong>, starting at Midtones) and{" "}
+            <strong>Exposure</strong> (1 to 100%, starting at 50%).
+          </li>
+          <li>
+            For Sponge: <strong>Mode</strong> (<strong>Desaturate</strong>, the default, or{" "}
+            <strong>Saturate</strong>) and <strong>Flow</strong> (1 to 100%, starting at 50%).
+          </li>
+        </ul>
+
+        <h2>What does Range do?</h2>
+        <p>
+          Range decides how strongly each pixel reacts, based on how light it already is. With{" "}
+          <strong>Midtones</strong>, middle grey gets the full effect and the effect fades to
+          nothing at pure black and pure white. <strong>Shadows</strong> hits the darkest pixels
+          hardest and leaves white alone. <strong>Highlights</strong> is the reverse. The fade is
+          gradual, so Shadows still touches the midtones a little.
+        </p>
+        <p>
+          Because of that, dodging doesn&apos;t look like white paint. If I dodge the shaded cheek
+          with Midtones, the skin brightens while the dark line of the jaw and the white of a
+          catchlight barely move. Burning the shiny forehead with <strong>Highlights</strong> pulls
+          down the bright patch and leaves the darker skin around it close to where it was.
+        </p>
+
+        <h2>How strong is Exposure?</h2>
+        <p>
+          At 100%, a pixel right in the middle of the chosen range moves halfway to white with
+          Dodge, or halfway to black with Burn. At the default 50% it moves a quarter of the way.
+          Pixels further from the range move less.
+        </p>
+        <p>
+          One stroke never goes past that strength. Scrubbing back and forth without letting go
+          doesn&apos;t add up. To build the effect, release the mouse and paint another stroke over
+          the same area. Each stroke is a single undo step, so Cmd/Ctrl+Z takes back exactly one
+          pass. For faces I keep Exposure between 10 and 20% and paint two or three strokes, which
+          is easier to control than one strong stroke.
+        </p>
+
+        <h2>How do I dodge and burn without changing the original?</h2>
+        <p>
+          The tools paint directly into a pixel layer, so protect the original first. I use one of
+          two setups.
+        </p>
+        <p>
+          The quick setup: press Cmd/Ctrl+J (<strong>Layer → Duplicate Layer</strong>) and work on
+          the copy. Click the eye on the copy in the Layers panel to compare with the original, and
+          lower the copy&apos;s opacity if you went too far.
+        </p>
+        <p>The other is a grey layer set to Overlay, which Photoshop users will know:</p>
+        <ol>
+          <li>
+            Press Cmd/Ctrl+Shift+N (<strong>Layer → New → New Layer</strong>).
+          </li>
+          <li>
+            Click the foreground colour swatch and type <code>808080</code> in the{" "}
+            <strong>Hex</strong> field.
+          </li>
+          <li>
+            Press Cmd/Ctrl+A (<strong>Select → All</strong>), then Shift+F5 (
+            <strong>Edit → Fill with Foreground</strong>), then Cmd/Ctrl+D to deselect.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Blend</strong> to <strong>Overlay</strong>. The
+            grey disappears and the photo looks unchanged.
+          </li>
+          <li>Dodge and Burn on the grey layer with Range set to Midtones.</li>
+        </ol>
+        <p>
+          Lighter grey brightens the photo under it and darker grey darkens it. You can hide the
+          layer, lower its opacity, or paint with the grey colour to undo a spot. Don&apos;t try
+          this on an empty transparent layer: the tools keep each pixel&apos;s transparency, so
+          dodging empty pixels does nothing.
+        </p>
+
+        <h2>When should I use the Sponge?</h2>
+        <p>
+          For my red jacket I switch to <strong>Sponge</strong>, keep <strong>Desaturate</strong>,
+          and paint over the jacket at a low Flow until it stops shouting. At 100% Flow, Desaturate
+          takes a pixel all the way to grey in one stroke, so lower values are easier to judge.{" "}
+          <strong>Saturate</strong> pushes colours away from grey; at 100% Flow it doubles the
+          distance. Use it lightly on the irises or on lips. Colours that are already strong clip
+          quickly and go flat. Sponge doesn&apos;t use Range or Exposure.
+        </p>
+        <p>
+          Draw a selection first if you want a hard border, for example to desaturate the jacket and
+          not the hand resting on it. With a selection active, the tools only change the selected
+          area. The <Link href="/docs/selections">selections guide</Link> covers the tools for
+          making one.
+        </p>
+
+        <h2>How does this compare with Photoshop and GIMP?</h2>
+        <p>
+          Photoshop&apos;s Dodge and Burn tools have the same <strong>Range</strong> menu and{" "}
+          <strong>Exposure</strong> field. They also have an Airbrush button for a gradual effect
+          and a <strong>Protect Tones</strong> checkbox, which Adobe describes as helping to keep
+          colour and prevent clipping in highlights and shadows. Its Sponge has Saturate and
+          Desaturate modes, Flow, and a <strong>Vibrance</strong> option that limits clipping of
+          fully saturated or desaturated colours. Picstea has none of those three extras. If you
+          burn strong colours hard, watch for hue shifts and clipping and keep Exposure low.
+        </p>
+        <p>
+          GIMP has one Dodge / Burn tool under <strong>Tools → Paint Tools → Dodge / Burn</strong>{" "}
+          (Shift+D), with a <strong>Type</strong> option, the same three ranges, and Exposure that
+          starts at 50. Holding Ctrl switches between dodge and burn while you paint. Picstea has no
+          modifier key for that; press Shift+O or click the mode in the options bar. For the bigger
+          picture, see the <Link href="/photoshop-alternative">Photoshop alternative</Link> and{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> pages.
+        </p>
+
+        <h2>What are the limits?</h2>
+        <ul>
+          <li>
+            The tools work on pixel layers only. On a text, shape or smart object layer Picstea
+            tells you so; choose <strong>Layer → Rasterize Layer</strong> first, or work on a
+            duplicate or a grey Overlay layer as above. Locked and hidden layers can&apos;t be
+            painted either.
+          </li>
+          <li>
+            There is no pen pressure, so strength comes from Exposure, Flow and repeated strokes.
+          </li>
+          <li>
+            Retouching strokes aren&apos;t recorded in actions, so they can&apos;t be batch-applied.
+          </li>
+        </ul>
+        <p>
+          The same tool group sits next to the Clone Stamp, Healing Brush, Blur, Sharpen and Smudge.
+          The <Link href="/docs/retouching">retouching guide</Link> covers all of them, and{" "}
+          <Link href="/blog/remove-blemishes-and-retouch-photos-in-your-browser">
+            removing blemishes
+          </Link>{" "}
+          is a good step to do before toning a portrait.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Is dodging the same as raising brightness?</h3>
+        <p>
+          Only in part. Brightness/Contrast or Levels changes every pixel, while Dodge changes only
+          where you paint and, through Range, mostly the tones you picked. For an overall fix, start
+          with <Link href="/blog/levels-and-curves-explained">Levels and Curves</Link> and use Dodge
+          and Burn for the spots that still need help.
+        </p>
+        <h3>Why does painting over the same spot not make it lighter?</h3>
+        <p>
+          Within one stroke the effect stops at the Exposure you set. Release the mouse and paint
+          again to add another pass.
+        </p>
+        <h3>Can I dodge and burn a black-and-white photo?</h3>
+        <p>
+          Yes. Dodge and Burn work the same on grey pixels, and it&apos;s the traditional use of the
+          tools from the darkroom. Sponge has no visible effect on grey, because there is no colour
+          to add or remove.
+        </p>
+        <h3>Do the edits survive a PSD export?</h3>
+        <p>
+          Yes. They are ordinary pixels, so they are saved in the layer you painted on, whether you
+          export a PSD or save a <code>.picstea</code> project. A grey Overlay layer is exported as
+          a normal layer with its blend mode.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try a few soft strokes on your next portrait.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
