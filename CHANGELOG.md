@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.17] — 2026-11-30
+
+### Added
+
+- Blog post **Make a before-and-after photo side by side**: Image → Duplicate, Copy Merged, Canvas
+  Size with Relative and Anchor, Align Right Edges or Reveal All, a fill layer for the gap, labels,
+  colour labels and JPEG export, plus a split view in one frame.
+
 ## [0.50.16] — 2026-11-29
 
 ### Added

@@ -5345,6 +5345,200 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-before-and-after-photo",
+    title: "Make a before-and-after photo side by side",
+    description:
+      "Put the original and the edited version of a photo next to each other in one image with Copy Merged, Canvas Size and Align, then export it as a JPEG.",
+    published: "2026-11-30",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a before-and-after image in Picstea, copy the edited result with{" "}
+          <strong>Edit → Copy Merged</strong>, hide your edits so the original shows, widen the
+          canvas with <strong>Image → Canvas Size…</strong>, paste the copy and move it to the new
+          space with <strong>Layer → Align → Align Right Edges</strong>. Add a label to each half
+          and export. You don&apos;t need to export the two versions as separate files first.
+        </p>
+        <p>
+          My example is a 1600 × 1200 px photo of a living room that came out dull. I fixed it with{" "}
+          <strong>Image → Auto Tone</strong>, which adds a Levels adjustment layer, and a
+          Hue/Saturation adjustment layer on top. The photo layer underneath is untouched, which
+          makes this job easier: hide the two adjustment layers and the original is back. Everything
+          happens in your browser, so the photo stays on your device and nothing is uploaded.
+        </p>
+
+        <h2>How do I keep the edited file safe?</h2>
+        <p>
+          Choose <strong>Image → Duplicate</strong>. Picstea opens a copy of the document in a new
+          tab, named after the original with &quot;copy&quot; at the end. It is a separate document,
+          so you can resize the canvas, hide layers and paste into it without touching the version
+          you spent time on. Do the rest of the steps in the copy.
+        </p>
+
+        <h2>Why Copy Merged and not Copy?</h2>
+        <p>
+          Press Cmd/Ctrl+A (<strong>Select → All</strong>), then choose{" "}
+          <strong>Edit → Copy Merged</strong>. It copies the selected area of everything visible as
+          one image, so the Levels and Hue/Saturation layers are baked into the copy. Plain{" "}
+          <strong>Edit → Copy</strong> (Cmd/Ctrl+C) copies only the active layer. Here that is the
+          unedited photo, and you would end up pasting the &quot;before&quot; twice.
+        </p>
+        <p>Copy Merged needs a selection, so the menu item stays greyed out until you make one.</p>
+        <p>
+          Then click the eye icons of the two adjustment layers in the Layers panel. The canvas now
+          shows the photo as it came out of the camera.
+        </p>
+
+        <h2>How do I make room for the second photo?</h2>
+        <p>
+          Open <strong>Image → Canvas Size…</strong>. The dialog shows the current size and has{" "}
+          <strong>Width (px)</strong> and <strong>Height (px)</strong> fields, a{" "}
+          <strong>Relative (add to the current size)</strong> checkbox and a grid of nine{" "}
+          <strong>Anchor</strong> positions.
+        </p>
+        <ol>
+          <li>
+            Tick <strong>Relative</strong>. Both fields reset to 0, so you type only what to add.
+          </li>
+          <li>
+            Type 1620 for the width and leave the height at 0. That adds room for a second 1600 px
+            photo plus a 20 px gap between the two.
+          </li>
+          <li>
+            Click the <strong>Left</strong> anchor, the middle cell of the left column. The photo
+            stays on the left and the new canvas is added on the right.
+          </li>
+        </ol>
+        <p>
+          The canvas is now 3220 × 1200 px. Canvas Size doesn&apos;t scale anything. The layers keep
+          their pixels and the new area is transparent, which shows as the checkerboard.{" "}
+          <strong>Image → Image Size…</strong> is the command that resizes the picture itself. The{" "}
+          <Link href="/docs/getting-started">getting started guide</Link> lists the other Image menu
+          commands.
+        </p>
+
+        <h2>How do I put the edited copy on the right?</h2>
+        <p>
+          Press Cmd/Ctrl+V. Picstea pastes the copied pixels as a new layer at the position they
+          were copied from, so the &quot;after&quot; lands exactly on top of the original on the
+          left. With the new layer active, choose <strong>Layer → Align → Align Right Edges</strong>
+          . With no selection active, Align lines the layer up with the canvas, so the copy jumps to
+          the right edge, and you get the 20 px gap in the middle without measuring anything. Canvas
+          Size already cleared the selection you made for Copy Merged. If you make a new one later,
+          the menu item changes to <strong>Align to Selection</strong> and lines the layer up with
+          that instead.
+        </p>
+        <p>
+          The other way round works too. Paste first, drag the layer past the right edge with the
+          Move tool (V), then choose <strong>Image → Reveal All</strong>. Reveal All grows the
+          canvas until every layer fits. Snapping to the canvas edges and to other layers helps you
+          line the two up, and the{" "}
+          <Link href="/blog/rulers-guides-and-snapping-for-exact-layouts">
+            rulers, guides and snapping post
+          </Link>{" "}
+          covers that. I prefer Canvas Size for this, because I can type the exact gap.
+        </p>
+        <p>
+          For a top-and-bottom version, which suits phone screens better, add 1220 to the height
+          instead, use the <strong>Top</strong> anchor and choose{" "}
+          <strong>Align Bottom Edges</strong>.
+        </p>
+
+        <h2>What colour is the gap?</h2>
+        <p>
+          It is transparent until you put something behind it. Press D to reset the colours to black
+          and white and X to swap them, so white is the foreground colour. Then choose{" "}
+          <strong>Layer → New → New Fill Layer</strong>, which adds a layer filled with the
+          foreground colour, and drag it to the bottom of the Layers panel. Pick a different
+          foreground colour first if you want a dark divider.
+        </p>
+        <p>
+          You can skip this step if you export a JPEG. JPEG has no transparency, and the export
+          dialog says so: transparent areas become white. A PNG keeps the gap transparent.
+        </p>
+
+        <h2>How do I add the Before and After labels?</h2>
+        <p>
+          Press T for the Text tool, click near the bottom of the left photo and type
+          &quot;Before&quot;, then do the same on the right with &quot;After&quot;. Pick a font and
+          size in the options bar. White text with a drop shadow, added in{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>, reads well on most photos. The{" "}
+          <Link href="/add-text-to-photo">add text to a photo</Link> page goes through the text
+          options in more detail.
+        </p>
+        <p>
+          To tell the layers apart, select the original and the &quot;Before&quot; text and choose{" "}
+          <strong>Layer → Colour Label → Red</strong>, then give the &quot;After&quot; layers{" "}
+          <strong>Green</strong>. Labels only colour the rows in the panel. They are saved in{" "}
+          <code>.picstea</code> projects and PSD files. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers guide</Link> covers the rest of the
+          Layers panel.
+        </p>
+
+        <h2>How do I export it?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) and pick{" "}
+          <strong>JPEG</strong> for a photo you&apos;ll post or send. The <strong>Quality</strong>{" "}
+          slider starts at 90. Hidden layers aren&apos;t exported, so the two adjustment layers you
+          switched off don&apos;t affect the result. To keep the layers for later, also save the
+          document with <strong>File → Save Project As…</strong> or export a PSD. The{" "}
+          <Link href="/docs/file-formats">file formats guide</Link> lists what each format keeps.
+        </p>
+
+        <h2>Can I show before and after in one frame?</h2>
+        <p>
+          Yes, as a split view where the left half shows the original and the right half the edit.
+          In the duplicate, before you hide anything, draw a rectangle over the right half with the
+          Rectangular Marquee (M) and choose <strong>Edit → Copy Merged</strong>. Hide the
+          adjustment layers and press Cmd/Ctrl+V. The pasted half lands in the same place, over the
+          original. No Canvas Size step is needed. To mark the split, draw a thin white line with
+          the Shape tool (U) set to <strong>Line</strong> in the options bar.
+        </p>
+        <p>
+          If your edit lives in the pixels of a layer and not in adjustment layers, for example
+          retouching done on a duplicate layer, you can use{" "}
+          <strong>Layer → New → Layer via Copy</strong> (Cmd/Ctrl+J with a selection) on that layer.
+          It puts the selected pixels of the active layer on a new layer in the same place. The{" "}
+          <Link href="/docs/selections">selections guide</Link> explains the marquee and lasso
+          tools.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Why does my pasted copy look like the original?</h3>
+        <p>
+          You probably used <strong>Edit → Copy</strong>, which copies only the active layer.
+          Adjustment layers sit above the photo and don&apos;t change its pixels, so use{" "}
+          <strong>Edit → Copy Merged</strong> to copy what you see on the canvas.
+        </p>
+        <h3>Does Canvas Size lower the image quality?</h3>
+        <p>
+          No. It adds or removes canvas around the layers without scaling them, and the pasted copy
+          is the same pixels at the same size. The only loss comes from JPEG compression when you
+          export, which the Quality slider controls.
+        </p>
+        <h3>Does this change my original document?</h3>
+        <p>
+          Not if you start with <strong>Image → Duplicate</strong>. The copy opens in its own tab,
+          and the original keeps its adjustment layers and its size.
+        </p>
+        <h3>Does this work with a PSD from Photoshop?</h3>
+        <p>
+          Yes, if the edits are adjustment layers Picstea can read. Levels, Curves, Hue/Saturation
+          and most other common kinds open as editable adjustment layers, so you can hide them the
+          same way. Selective Color and Color Lookup aren&apos;t supported yet. The post on{" "}
+          <Link href="/blog/open-psd-files-with-editable-text-and-adjustments">
+            opening PSD files with editable text and adjustments
+          </Link>{" "}
+          has the details.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and put your next edit next to the original.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
