@@ -71,6 +71,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "prepare-a-photo-for-print": "published",
   "dodge-burn-and-sponge-tools-explained": "published",
   "make-a-before-and-after-photo": "published",
+  "reduce-noise-and-grain-in-a-night-photo": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */

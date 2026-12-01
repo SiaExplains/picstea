@@ -5539,6 +5539,227 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "reduce-noise-and-grain-in-a-night-photo",
+    title: "Reduce noise and grain in a night photo",
+    description:
+      "Clean up grain and colour blotches in a dark photo with Picstea's Reduce Noise and Surface Blur filters: what each slider does and how to keep edges sharp.",
+    published: "2026-12-01",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To reduce noise in a photo in Picstea, open it and choose{" "}
+          <strong>Filter → Noise → Reduce Noise…</strong>. Start with the default settings, lower{" "}
+          <strong>Preserve details</strong> until the grain calms down, raise{" "}
+          <strong>Reduce color noise</strong> if you see red and green blotches, and press{" "}
+          <strong>OK</strong>. For a smooth area such as a night sky, select it and run{" "}
+          <strong>Filter → Blur → Surface Blur…</strong> on that part only.
+        </p>
+        <p>
+          The photo I&apos;ll use is a phone shot of a street at night, 4000 × 3000 px. The lit shop
+          windows look fine. The dark sky and the shadows under the cars are full of grain, and the
+          sky has faint purple and green patches. That is typical for a small sensor in low light.
+          All of this runs in your browser, so the photo stays on your device and nothing is
+          uploaded.
+        </p>
+
+        <h2>Which noise filter should I use?</h2>
+        <p>Picstea has five filters for noise:</p>
+        <ul>
+          <li>
+            <strong>Reduce Noise…</strong> (Filter → Noise) is the general one for grainy photos. It
+            smooths brightness noise and colour noise separately and sharpens a little at the end.
+          </li>
+          <li>
+            <strong>Surface Blur…</strong> (Filter → Blur) averages each pixel only with neighbours
+            of a similar colour, so flat areas go smooth and edges stay where they are.
+          </li>
+          <li>
+            <strong>Despeckle</strong> (Filter → Noise) runs a small median everywhere except along
+            strong edges. It has no settings.
+          </li>
+          <li>
+            <strong>Median…</strong> (Filter → Noise) replaces each pixel with the median of the
+            pixels around it, which removes single bright or dark specks.
+          </li>
+          <li>
+            <strong>Dust &amp; Scratches…</strong> (Filter → Noise) changes only the pixels that
+            differ from that median by more than a threshold. It is meant for dust on scans.
+          </li>
+        </ul>
+        <p>
+          For the night photo, Reduce Noise does most of the work and Surface Blur finishes the sky.
+          Picstea&apos;s Camera Raw filter has no noise slider, so these filters are the place to
+          go.
+        </p>
+
+        <h2>Should I keep the filter editable?</h2>
+        <p>
+          Noise reduction is easy to overdo, and I often notice only after looking at the whole
+          picture. To come back to the settings later, select the photo layer and choose{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong> first. Any filter you then
+          pick becomes a smart filter: the dialog says &quot;Smart filter: you can change or remove
+          it later.&quot;, and the filter appears in the Properties panel, where you can hide it,
+          click its name to change the settings, reorder it or delete it. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects docs</Link> cover the
+          rest.
+        </p>
+        <p>
+          A smart filter always applies to the whole smart object, and a selection doesn&apos;t
+          limit it. The sky step below needs a pixel layer, so for this photo I used{" "}
+          <strong>Layer → Duplicate Layer</strong> and filtered the copy. Hiding the copy shows the
+          original for comparison.
+        </p>
+
+        <h2>What do the Reduce Noise sliders do?</h2>
+        <p>
+          Choose <strong>Filter → Noise → Reduce Noise…</strong>. The dialog has four sliders and a{" "}
+          <strong>Preview</strong> checkbox, and the canvas updates as you drag. Choose{" "}
+          <strong>View → 100%</strong>
+          (Cmd/Ctrl+1) first, since noise is hard to judge on a photo zoomed out to fit.
+        </p>
+        <ul>
+          <li>
+            <strong>Strength</strong> (0 to 10, default 6) sets how strongly the filter smooths. It
+            uses an edge-preserving blur, so pixels are averaged with similar neighbours and the
+            outlines of the cars and buildings hold up better than with a plain blur.
+          </li>
+          <li>
+            <strong>Preserve details</strong> (0 to 100%, default 60%) gives back that share of the
+            original pixels after smoothing. At 100% the smoothing has no effect, and at 0% you get
+            all of it. On my photo 35% was about right.
+          </li>
+          <li>
+            <strong>Reduce color noise</strong> (0 to 100%, default 45%) blurs only the colour and
+            keeps each pixel&apos;s brightness, so the purple and green patches go away and the sky
+            doesn&apos;t get softer. I went up to 70%.
+          </li>
+          <li>
+            <strong>Sharpen details</strong> (0 to 100%, default 25%) runs an unsharp mask at the
+            end to bring back some crispness. Keep it low, because sharpening also brings the grain
+            back.
+          </li>
+        </ul>
+        <p>
+          Untick <strong>Preview</strong> to see the original for a moment, then tick it again. When
+          it looks right, press <strong>OK</strong>. On a pixel layer the filter is one undo step,
+          and <strong>Cancel</strong> puts the layer back as it was.
+        </p>
+        <p>
+          Photoshop has a filter with the same name in the same place, Filter → Noise. GIMP&apos;s
+          closest equivalent is <strong>Filters → Enhance → Noise Reduction…</strong>, which has a
+          single Strength setting, so you can&apos;t treat colour noise on its own there. The{" "}
+          <Link href="/gimp-alternative">GIMP comparison</Link> covers other differences.
+        </p>
+
+        <h2>How do I smooth only the sky?</h2>
+        <p>
+          Some grain was left in the sky after Reduce Noise, and pushing the filter harder would
+          have softened the shop signs. A selection limits the next filter to the sky:
+        </p>
+        <ol>
+          <li>
+            Pick the <strong>Eyedropper</strong> (I) and click a typical spot in the sky. Its colour
+            becomes the foreground colour.
+          </li>
+          <li>
+            Choose <strong>Select → Color Range…</strong>. It starts from the foreground colour and
+            shows the selection as marching ants while the dialog is open. Raise{" "}
+            <strong>Fuzziness</strong> from its default of 40 until the whole sky is inside, then
+            press <strong>OK</strong>.
+          </li>
+          <li>
+            Choose <strong>Select → Modify → Feather…</strong> and enter a{" "}
+            <strong>Feather radius (px)</strong> of 10 to 20. A soft edge keeps the smoothed sky
+            from ending in a visible line along the rooftops.
+          </li>
+        </ol>
+        <p>
+          The <Link href="/docs/selections">selections guide</Link> has the other ways to select an
+          area, such as the Magic Wand or the lasso tools.
+        </p>
+
+        <h2>What do Radius and Threshold do in Surface Blur?</h2>
+        <p>
+          With the sky selected, choose <strong>Filter → Blur → Surface Blur…</strong>. It has two
+          settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Radius</strong> (1 to 100 px, default 5) is how far the filter looks for
+            neighbours. A larger radius gives a smoother result. At large values the filter samples
+            fewer of the pixels in that area, so it doesn&apos;t slow down too much.
+          </li>
+          <li>
+            <strong>Threshold</strong> (2 to 255 levels, default 15) is how different a neighbour
+            can be and still count. Neighbours close in colour carry more weight, and those too far
+            off are ignored, which is how edges survive. Raise it and more of the image gets blended
+            together.
+          </li>
+        </ul>
+        <p>
+          For the sky I used a Radius of 8 and a Threshold of 12. Only the selected pixels change,
+          and the feathered edge blends the filtered and unfiltered parts. To use the same settings
+          on another layer, <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Alt+F) repeats it on the
+          active pixel layer.
+        </p>
+
+        <h2>When are Median and Dust &amp; Scratches better?</h2>
+        <p>
+          Reduce Noise and Surface Blur suit sensor grain, which covers the whole photo. Isolated
+          specks, such as white dots on a scanned print or hot pixels in a long exposure, call for
+          the median filters.
+        </p>
+        <p>
+          <strong>Dust &amp; Scratches…</strong> has a <strong>Radius</strong> (1 to 100 px) and a{" "}
+          <strong>Threshold</strong> (0 to 255 levels). Pixels that are further from the median of
+          their area than the threshold are replaced with the median, and the rest are left alone.
+          Start with a Radius of 1 or 2 px and raise the Threshold until the texture comes back
+          while the specks stay gone. <strong>Median…</strong> has only a Radius and changes every
+          pixel, so it softens more. GIMP puts its median filter under Filters → Blur → Median Blur,
+          and it has more options, such as the shape of the area and a percentile setting.
+        </p>
+        <p>
+          The post on{" "}
+          <Link href="/blog/remove-halftone-dots-with-fourier-transform">
+            removing halftone dots with the Fourier filters
+          </Link>{" "}
+          deals with the regular dot pattern of printed photos, which these filters don&apos;t
+          handle well.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Why does my photo look plastic after noise reduction?</h3>
+        <p>
+          Too much smoothing removes real texture along with the grain. Raise{" "}
+          <strong>Preserve details</strong> in Reduce Noise, or lower the <strong>Threshold</strong>{" "}
+          in Surface Blur. Some leftover grain usually looks more natural than none.
+        </p>
+        <h3>Can I sharpen after reducing noise?</h3>
+        <p>
+          Yes, but gently, because sharpening makes grain visible again. Reduce Noise already has{" "}
+          <strong>Sharpen details</strong>. For more control use Unsharp Mask, explained in the{" "}
+          <Link href="/sharpen-image">sharpening guide</Link>.
+        </p>
+        <h3>Does the filter work on text or shape layers?</h3>
+        <p>
+          No. Filters work on pixel layers and smart objects. Convert a text or shape layer to a
+          smart object first, or rasterize it. The <Link href="/docs/filters">filters docs</Link>{" "}
+          list every filter in the menu.
+        </p>
+        <h3>How should I export the cleaned photo?</h3>
+        <p>
+          Use <strong>File → Export As…</strong>. A JPEG at a high quality setting keeps the result
+          close to what you see. At low quality, JPEG compression adds its own blocky artefacts in
+          smooth areas such as the sky.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Reduce Noise on your darkest photo.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
