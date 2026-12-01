@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.18] — 2026-12-01
+
+### Added
+
+- Blog post **Reduce noise and grain in a night photo**: the Reduce Noise sliders, Surface Blur on a
+  feathered Color Range selection, smart filters, and when to use Median or Dust & Scratches instead.
+
 ## [0.50.17] — 2026-11-30
 
 ### Added
