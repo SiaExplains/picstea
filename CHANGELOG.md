@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.19] — 2026-12-02
+
+### Added
+
+- Blog post **Add a lens flare: Picstea vs Photoshop and GIMP**: Lens Flare on a black smart object
+  layer set to Screen, editing it later as a smart filter, Chromatic Aberration, and how Photoshop's
+  and GIMP's flare filters compare.
+
 ## [0.50.18] — 2026-12-01
 
 ### Added

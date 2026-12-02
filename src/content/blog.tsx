@@ -5760,6 +5760,215 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "add-a-lens-flare-picstea-vs-photoshop-gimp",
+    title: "Add a lens flare: Picstea vs Photoshop and GIMP",
+    description:
+      "Add a lens flare to a sunset photo with Picstea's Lens Flare filter on its own layer, keep it editable, and see how Photoshop and GIMP handle the same job.",
+    published: "2026-12-02",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To add a lens flare in Picstea, put it on a layer of its own: make a new layer, fill it
+          with black, convert it to a smart object, choose{" "}
+          <strong>Filter → Render → Lens Flare…</strong>, then set the layer&apos;s{" "}
+          <strong>Blend</strong> to <strong>Screen</strong>. The black drops out and only the flare
+          shows, and you can move it or change its brightness later without touching the photo.
+          Photoshop has a Lens Flare filter in its Render group too, and GIMP has two under{" "}
+          <strong>Filters → Light and Shadow</strong>.
+        </p>
+        <p>
+          The example is a photo of a friend on a hill at sunset, with the sun just out of frame at
+          the top left. The light is warm, but you can&apos;t tell where the sun is. A flare in that
+          corner, with its ghosts running across the frame, shows it. The photo stays on your device
+          the whole time: Picstea runs in the browser and nothing is uploaded.
+        </p>
+        <h2>What does the Lens Flare filter do?</h2>
+        <p>
+          It paints what happens when a bright light shines into a camera lens: a hot glow at the
+          centre, a thin halo ring around it, and a row of small coloured discs, the ghosts, along
+          the line from the light through the middle of the image. The light is added to the colours
+          underneath, so it only ever brightens. The dialog has four settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Brightness</strong>, from 10% to 300%, starting at 100%.
+          </li>
+          <li>
+            <strong>Center X</strong> and <strong>Center Y</strong>, in percent of the layer, both
+            starting at 30%. 0% and 0% is the top left corner.
+          </li>
+          <li>
+            <strong>Lens type</strong>: <strong>50–300mm Zoom</strong>, <strong>35mm Prime</strong>,{" "}
+            <strong>105mm Prime</strong> or <strong>Movie Prime</strong>. Each one draws the halo
+            ring at a different size, and <strong>105mm Prime</strong> draws three ghosts where the
+            others draw five.
+          </li>
+        </ul>
+        <p>
+          You set the centre with the two sliders or number boxes. There is no click-to-place on the
+          canvas, but with <strong>Preview</strong> ticked the flare moves on the canvas as you
+          drag, so it&apos;s quick to line up with the sun.
+        </p>
+        <h2>Why put the flare on its own layer?</h2>
+        <p>
+          You can run Lens Flare straight on the photo. Select its layer, choose the filter, press{" "}
+          <strong>OK</strong>, and it&apos;s one undo step. The flare is then baked into the pixels.
+          If it&apos;s too strong tomorrow, or you crop the photo and the flare needs to move, you
+          have to undo or start over.
+        </p>
+        <p>
+          On a separate layer you can lower the opacity, mask the flare off a face, or delete it.
+          Picstea&apos;s filters only run on a layer with pixels in it, and a new empty layer shows
+          &quot;This layer is empty. Paint or place an image on it first.&quot;, so the layer is
+          filled with black first. Screen blending leaves black areas with no effect, so only the
+          light shows.
+        </p>
+        <h2>How do I add the flare step by step?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the Picstea editor</EditorLink>.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Layer</strong> (Cmd/Ctrl+Shift+N). The new layer sits
+            above the photo.
+          </li>
+          <li>
+            Press D to reset the colours, which makes the foreground black. Choose{" "}
+            <strong>Select → All</strong> (Cmd/Ctrl+A), then{" "}
+            <strong>Edit → Fill with Foreground</strong>. Fill needs a selection, which is why
+            Select All comes first. Then <strong>Select → Deselect</strong> (Cmd/Ctrl+D).
+          </li>
+          <li>
+            Choose <strong>Layer → Smart Object → Convert to Smart Object</strong>. Any filter you
+            add from now on becomes a smart filter.
+          </li>
+          <li>
+            Choose <strong>Filter → Render → Lens Flare…</strong>. The canvas is black apart from
+            the flare for now, which is fine. Drag <strong>Center X</strong> and{" "}
+            <strong>Center Y</strong> until the glow sits where the sun would be; for a sun just out
+            of frame at the top left, try values close to 0. Pick a <strong>Lens type</strong> and
+            press <strong>OK</strong>.
+          </li>
+          <li>
+            In the <strong>Properties</strong> panel, set <strong>Blend</strong> to{" "}
+            <strong>Screen</strong>. The photo comes back with the flare on top.
+          </li>
+        </ol>
+        <p>
+          The flare is often too bright at first. Lower the layer&apos;s <strong>Opacity</strong> in
+          the Properties panel, or reopen the filter and lower <strong>Brightness</strong>.
+        </p>
+        <h2>How do I change the flare later?</h2>
+        <p>
+          Select the flare layer. The Properties panel lists <strong>Lens Flare</strong> under{" "}
+          <strong>Smart filters</strong>. Click its name to open the dialog with the settings you
+          used, change them and press OK. The checkbox next to the name hides the flare without
+          deleting it, which is a quick way to compare the photo with and without it. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">
+            smart objects and smart filters docs
+          </Link>{" "}
+          cover the other buttons in that list.
+        </p>
+        <p>
+          A flare glow across someone&apos;s face rarely looks good. Choose{" "}
+          <strong>Layer → Raster Mask → Add Layer Mask</strong> on the flare layer, click the mask
+          thumbnail in the Layers panel and paint with a soft black brush over the face. Grey lowers
+          the flare partly. How masks work is in the{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks docs</Link>.
+        </p>
+        <h2>Can I add colour fringing too?</h2>
+        <p>
+          Cheap lenses often show colour fringes near the edges of the frame, and a little of it
+          goes well with a flare. <strong>Filter → Stylize → Chromatic Aberration…</strong> does
+          this on the photo layer. It shifts the red and blue channels apart by{" "}
+          <strong>Amount</strong>, from 0 to 100 px, starting at 4. In <strong>Radial</strong> mode
+          the shift grows from the middle of the layer outwards, as it does with a real lens; in{" "}
+          <strong>Linear</strong> mode it goes the same way everywhere, set by{" "}
+          <strong>Angle</strong>. Two or three pixels is plenty on a phone photo. Convert the photo
+          to a smart object first if you want to tune it later as well.
+        </p>
+        <p>
+          The other Render and Stylize filters are listed on the{" "}
+          <Link href="/docs/filters">filters docs page</Link>.
+        </p>
+        <h2>How does Photoshop compare?</h2>
+        <p>
+          Adobe&apos;s filter reference lists Lens Flare in Photoshop&apos;s Render group, next to
+          Clouds, Difference Clouds, Fibers and Lighting Effects, and describes it as simulating
+          bright light refracting in a camera lens. The two Render groups differ in a few ways:
+        </p>
+        <ul>
+          <li>
+            Photoshop&apos;s Render group has <strong>Lighting Effects</strong>. Picstea&apos;s
+            Render submenu has Clouds, Difference Clouds, Fibers and Lens Flare, and no Lighting
+            Effects.
+          </li>
+          <li>
+            Adobe says Photoshop&apos;s Clouds and Fibers use the foreground and background colours.
+            Picstea&apos;s always use black and white, so a smart filter, Last Filter or a recorded
+            action gives the same result every time.
+          </li>
+          <li>
+            Picstea is free and runs in a browser tab with nothing to install. The{" "}
+            <Link href="/photoshop-alternative">Picstea vs Photoshop</Link> page goes through the
+            rest.
+          </li>
+        </ul>
+        <h2>How does GIMP compare?</h2>
+        <p>
+          GIMP has two flare filters, both under <strong>Filters → Light and Shadow</strong>:
+        </p>
+        <ul>
+          <li>
+            <strong>Lens Flare</strong> is the simple one. Its settings are an X and Y position as a
+            ratio of the image size, and the position can be outside the canvas, which suits a sun
+            just out of frame. Picstea&apos;s Center X and Center Y stop at 0% and 100%.
+          </li>
+          <li>
+            <strong>Gradient Flare…</strong> goes much further. You set the centre by typing or by
+            clicking in the preview, and there are radius, rotation, hue rotation and a vector for
+            the second flares, plus an editor for building your own flares from glow, rays and
+            second flares. Picstea has nothing like it.
+          </li>
+        </ul>
+        <p>
+          If you want a flare designed from scratch, GIMP&apos;s Gradient Flare is the better tool.
+          For a quick, editable flare on a photo on a computer where you can&apos;t install
+          anything, Picstea does the job. The <Link href="/gimp-alternative">Picstea vs GIMP</Link>{" "}
+          page compares the two editors in general.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Can I put the flare outside the picture?</h3>
+        <p>
+          Not exactly. Center X and Center Y go from 0% to 100% of the layer. You can make the flare
+          layer bigger than the canvas with <strong>Edit → Free Transform</strong> (Cmd/Ctrl+T)
+          after adding the filter, and the smart object redraws at the new size, or set the centre
+          to 0% so the glow sits on the edge.
+        </p>
+        <h3>Why is my canvas black after adding the filter?</h3>
+        <p>
+          The flare layer is still in Normal blend mode. Set <strong>Blend</strong> to{" "}
+          <strong>Screen</strong> in the Properties panel and the photo shows through.
+        </p>
+        <h3>Will the flare stay editable if I save?</h3>
+        <p>
+          Yes in a <code>.picstea</code> project, which keeps smart objects and their smart filters.
+          A PNG, JPEG or WebP export is a flat picture. For what a PSD export keeps, see the{" "}
+          <Link href="/docs/file-formats">file formats docs</Link>.
+        </p>
+        <h3>Can I add several flares?</h3>
+        <p>
+          Yes. Duplicate the flare layer with <strong>Duplicate Layer</strong> (Cmd/Ctrl+J), click
+          the copy&apos;s Lens Flare entry and move its centre. Each copy keeps its own settings.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try a flare on one of your own sunset photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
