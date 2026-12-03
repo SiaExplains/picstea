@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.20] — 2026-12-03
+
+### Added
+
+- Blog post **Make neon text with glow layer styles**: the built-in Neon style, Outer and Inner Glow
+  settings, a wider halo from Drop Shadow copies, outline neon with Fill Opacity, saving it with
+  New Style…, export, and how Canva's Neon effect compares.
+
 ## [0.50.19] — 2026-12-02
 
 ### Added

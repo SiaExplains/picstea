@@ -5969,6 +5969,224 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-neon-text-with-layer-styles",
+    title: "Make neon text with glow layer styles",
+    description:
+      "Make glowing neon sign text in your browser with Picstea: apply the built-in Neon style, tune Outer and Inner Glow, widen the halo and save your own style.",
+    published: "2026-12-03",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make neon text in Picstea, type your words with the Type tool, double-click the text
+          layer, click <strong>Styles</strong> at the top of the Layer Style dialog and pick{" "}
+          <strong>Neon</strong>. That gives you a cyan tube with a glow around it. From there you
+          change the colours in <strong>Color Overlay</strong> and <strong>Outer Glow</strong>, make
+          the halo wider with a few glow-coloured drop shadows, and save the result with{" "}
+          <strong>New Style…</strong> so the next sign takes one click. The text stays editable the
+          whole time.
+        </p>
+        <p>
+          The example here is a pink &quot;open late&quot; sign for a café&apos;s social post, on a
+          dark background. Everything happens in your browser tab, and the image stays on your
+          device; nothing is uploaded.
+        </p>
+        <h2>How do I set up the text?</h2>
+        <ol>
+          <li>
+            Open <EditorLink>the Picstea editor</EditorLink> and choose <strong>File → New…</strong>
+            . Pick a size and set <strong>Background</strong> to <strong>Black</strong>.
+          </li>
+          <li>
+            Press T for the Type tool, click on the canvas and type the words. Press Enter for a new
+            line.
+          </li>
+          <li>
+            With the text selected, open <strong>Window → Character</strong> and choose a font and a
+            large size. A rounded script such as <strong>Pacifico</strong>, one of the Google Fonts
+            that ship with Picstea, looks like bent glass tubing. Bold sans fonts such as{" "}
+            <strong>Bebas Neue</strong> suit a bar sign. Any colour is fine for now, because the
+            style will paint over it.
+          </li>
+        </ol>
+        <p>
+          More on text boxes, fonts and the Character panel is on the{" "}
+          <Link href="/add-text-to-photo">add text to a photo</Link> page.
+        </p>
+        <h2>What does the built-in Neon style do?</h2>
+        <p>
+          Double-click the text layer in the Layers panel, or choose{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>. Click <strong>Styles</strong> at
+          the top of the list on the left, then click <strong>Neon</strong>. Applying a style
+          replaces whatever effects the layer had before. Neon turns on three effects:
+        </p>
+        <ul>
+          <li>
+            <strong>Color Overlay</strong> in a dark cyan (<code>#0891b2</code>), which paints the
+            letters themselves.
+          </li>
+          <li>
+            <strong>Inner Glow</strong> in white, 4 px, which brightens the inside of the letters
+            from their edges.
+          </li>
+          <li>
+            <strong>Outer Glow</strong> in a light cyan (<code>#22d3ee</code>), 18 px at 90%
+            opacity, which is the light spilling onto the wall.
+          </li>
+        </ul>
+        <p>
+          The other built-in styles are Soft shadow, Outline, Embossed, Pressed in, Gold and Glass.
+          The full dialog is covered in the{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks docs</Link>.
+        </p>
+        <h2>How do I change the neon colour?</h2>
+        <p>For the pink sign, change two colours:</p>
+        <ol>
+          <li>
+            Click <strong>Color Overlay</strong> in the list and pick a deep pink for the letters.
+          </li>
+          <li>
+            Click <strong>Outer Glow</strong>. Under <strong>Structure</strong>, leave{" "}
+            <strong>Fill</strong> on <strong>Color</strong> and pick a lighter pink. The glow is a
+            little brighter than the tube, as real neon light is.
+          </li>
+        </ol>
+        <p>Outer Glow has more settings, listed here in the dialog&apos;s order:</p>
+        <ul>
+          <li>
+            <strong>Blend Mode</strong> starts on Screen, which only brightens. That is why neon
+            looks good on dark backgrounds and faint on white ones.
+          </li>
+          <li>
+            <strong>Opacity</strong> and <strong>Noise</strong>. A little noise makes the glow look
+            grainy, like a photo of a real sign.
+          </li>
+          <li>
+            <strong>Fill</strong> can be <strong>Gradient</strong> instead of a colour. The gradient
+            runs from the edge of the letters outwards, and <strong>Reverse</strong> flips it.
+          </li>
+          <li>
+            Under <strong>Elements</strong>, <strong>Technique</strong> (<strong>Softer</strong> or{" "}
+            <strong>Precise</strong>), <strong>Spread</strong>, which makes the start of the glow
+            solid, and <strong>Size</strong>, up to 250 px.
+          </li>
+          <li>
+            Under <strong>Quality</strong>, a contour, <strong>Range</strong> and{" "}
+            <strong>Jitter</strong>, which varies the colours of a gradient glow.
+          </li>
+        </ul>
+        <h2>How do I make the tube look lit from inside?</h2>
+        <p>
+          Click <strong>Inner Glow</strong>. It has the same settings as Outer Glow, with{" "}
+          <strong>Choke</strong> in place of Spread and one extra choice, <strong>Source</strong>.
+          On <strong>Edge</strong>, the white glows in from the outline of each letter. Switch it to{" "}
+          <strong>Center</strong> and the middle of each stroke turns white, with the pink at the
+          edges, like a hot glass tube. Raise <strong>Size</strong> until the white line runs along
+          each letter without filling it.
+        </p>
+        <h2>How do I make the glow wider?</h2>
+        <p>
+          A layer has only one Outer Glow. Real signs throw light a long way, and one 18 px glow can
+          look thin on a big canvas. You can raise Size, but a wide glow on its own looks washed
+          out. Stack a few soft glows instead. Drop Shadow can have up to ten copies, and with no
+          offset it works as an extra glow:
+        </p>
+        <ol>
+          <li>
+            Turn on <strong>Drop Shadow</strong>. Set <strong>Blend Mode</strong> to{" "}
+            <strong>Screen</strong>, the colour next to it to the same pink as the glow, and{" "}
+            <strong>Distance</strong> to 0.
+          </li>
+          <li>
+            Set <strong>Size</strong> to about 40 px and <strong>Opacity</strong> to about 60%.
+          </li>
+          <li>
+            Press the + next to Drop Shadow (<strong>Add another Drop Shadow</strong>) and give the
+            copy a bigger Size, around 100 px, and a lower Opacity. Add a third if the canvas is
+            large.
+          </li>
+        </ol>
+        <p>
+          The small glow hugs the letters and the big ones light up the wall. The arrows under the
+          list reorder the copies, and the dialog applies everything as one undo step when you press{" "}
+          <strong>OK</strong>.
+        </p>
+        <h2>Can I make outline neon instead of filled letters?</h2>
+        <p>
+          Yes. Many real signs are a single tube that traces each letter. Turn off Color Overlay and
+          turn on <strong>Stroke</strong>: set <strong>Size</strong> to 3 or 4 px,{" "}
+          <strong>Position</strong> to <strong>Center</strong> and the colour to pink. Then open{" "}
+          <strong>Blending Options</strong> and set <strong>Fill Opacity</strong> to 0. As the
+          dialog says, Fill fades the layer&apos;s pixels but not its effects, so the letters vanish
+          and the stroke and glows stay. This works best with a thin font.
+        </p>
+        <h2>How do I save the style for the next sign?</h2>
+        <p>
+          Press <strong>New Style…</strong> at the bottom of the dialog, type a name such as
+          &quot;Pink neon&quot; and press <strong>Save style</strong>. It now shows on the Styles
+          page after the built-in ones. For the second line of the sign, or next week&apos;s post,
+          select the text layer, open the dialog and click your style. If you used Fill Opacity for
+          outline neon, the saved style keeps that too.
+        </p>
+        <p>
+          Saved styles stay in this browser. A different browser or computer won&apos;t have them,
+          and clearing the site&apos;s data removes them. The{" "}
+          <Link href="/docs/privacy-and-storage">privacy and storage docs</Link> list what Picstea
+          keeps and where.
+        </p>
+        <h2>How do I export the sign?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> and pick PNG, JPEG or WebP for the social post.
+          To keep working on it later, use <strong>File → Save Project As…</strong>, which writes a{" "}
+          <code>.picstea</code> file with the text and style still editable.
+        </p>
+        <p>
+          A PSD export keeps the text as editable Photoshop text and the effects as an editable
+          Photoshop layer style, as long as the style has no Pattern Overlay and no bevel Texture.
+          With either of those, the text is turned into pixels and Picstea shows a notice. The{" "}
+          <Link href="/docs/file-formats">file formats docs</Link> cover the rest.
+        </p>
+        <h2>How does this compare with Canva?</h2>
+        <p>
+          Canva has a ready-made Neon text effect. Its help pages say to select the text, click{" "}
+          <strong>Effects</strong> and choose Neon, then set its intensity. That is quicker for a
+          one-off. Canva also notes that Neon may only show the first colour of a gradient and
+          suggests solid colours for it. In Picstea you build the look from separate effects, so you
+          can control the tube, the inner light and each layer of the glow, use a gradient glow, and
+          save the whole thing as a style. Picstea needs no account. The{" "}
+          <Link href="/canva-alternative">Picstea vs Canva</Link> page compares the two in general.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Why does my neon look dull on a white background?</h3>
+        <p>
+          The glows use the Screen blend mode, which can only brighten, and white can&apos;t get any
+          brighter. Put the text on a dark background, or set the glow&apos;s Blend Mode to Normal
+          if the design has to be light.
+        </p>
+        <h3>Can I add two Outer Glows to one layer?</h3>
+        <p>
+          No, a layer has one Outer Glow and one Inner Glow. Use Drop Shadow copies at Distance 0
+          for the extra glows, as above, or duplicate the text layer with Cmd/Ctrl+J and give the
+          copy its own style.
+        </p>
+        <h3>Does the text stay editable after I add the style?</h3>
+        <p>
+          Yes. Click the text with the Type tool to change the words, and the style follows the new
+          letters. Layer effects are drawn live and never baked in unless you choose{" "}
+          <strong>Layer → Layer Style → Rasterize Layer Style</strong>.
+        </p>
+        <h3>Can I put neon text on a photo?</h3>
+        <p>
+          Yes. Open the photo, add the text on top and apply the style. It works best on night shots
+          or dark walls, for the same reason as above.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and make your own sign.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
