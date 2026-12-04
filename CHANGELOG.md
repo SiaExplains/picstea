@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.21] — 2026-12-04
+
+### Added
+
+- Blog post **Channel Mixer explained, with settings to try**: what the Channel Mixer adjustment
+  layer calculates, custom black and white mixes, channel swaps, fixing a cast with the Color
+  Sampler, tints, masking it to part of a photo, and how Photoshop's and GIMP's mixers compare.
+
 ## [0.50.20] — 2026-12-03
 
 ### Added

@@ -6187,6 +6187,212 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "channel-mixer-explained",
+    title: "Channel Mixer explained, with settings to try",
+    description:
+      "What the Channel Mixer adjustment layer does in Picstea: custom black and white, swapped colours, cast fixes and tints, and how Photoshop and GIMP compare.",
+    published: "2026-12-04",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          The Channel Mixer rebuilds each colour channel of a photo from a mix of the red, green and
+          blue channels you set yourself. In Picstea you add it with{" "}
+          <strong>Layer → New Adjustment Layer → Channel Mixer…</strong> and then drag four sliders
+          per channel in the Properties panel. You can use it for a black and white conversion where
+          you decide how bright each colour turns out, for swapping colours (a blue sky turns
+          orange), for taking out a colour cast, and for tinting. It is an adjustment layer, so the
+          photo underneath never changes and you can tweak or delete it later.
+        </p>
+        <p>
+          The example below is an autumn landscape: orange trees, green grass and a pale blue sky.
+          It all runs in your browser, and the photo stays on your device. Nothing is uploaded.
+        </p>
+        <h2>What does the Channel Mixer actually calculate?</h2>
+        <p>
+          Every pixel has a red, a green and a blue value from 0 to 255. For each output channel the
+          mixer takes a percentage of each of the three source channels, adds them up, and adds a{" "}
+          <strong>Constant</strong>. In Picstea the new red value is:
+        </p>
+        <p>
+          <code>red × Red% + green × Green% + blue × Blue% + 255 × Constant%</code>
+        </p>
+        <p>
+          The green and blue outputs work the same way with their own sliders, and results are
+          clipped to 0 to 255. A new Channel Mixer starts at the identity: the red output takes 100%
+          of red and 0% of the others, and likewise for green and blue, so the image looks
+          unchanged. Each slider runs from -200% to 200%, including Constant. At 100%, Constant adds
+          a full 255 and the channel goes white.
+        </p>
+        <p>
+          If the three source sliders of a channel add up to 100%, that channel keeps roughly its
+          brightness. Above 100% it gets brighter and highlights start to clip, below 100% it gets
+          darker. Picstea doesn&apos;t show a running total, so add the numbers up in your head.
+        </p>
+        <h2>How do I add it and find the sliders?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the Picstea editor</EditorLink>.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Channel Mixer…</strong>.{" "}
+            <strong>Image → Adjustments → Channel Mixer…</strong> does the same thing and also adds
+            an adjustment layer.
+          </li>
+          <li>
+            The new layer is selected, and the Properties panel shows{" "}
+            <strong>Output channel</strong> (Red, Green, Blue), the <strong>Red</strong>,{" "}
+            <strong>Green</strong>, <strong>Blue</strong> and <strong>Constant</strong> sliders for
+            that output, and a <strong>Monochrome</strong> toggle.
+          </li>
+        </ol>
+        <p>
+          The layer affects everything below it (see the{" "}
+          <Link href="/docs/layers-groups-and-masks">layers docs</Link>).
+        </p>
+        <h2>How do I make a black and white version with my own mix?</h2>
+        <p>
+          Turn on <strong>Monochrome</strong>. The panel reads <strong>Output: Gray</strong> and one
+          set of sliders feeds all three channels. Because the defaults are Red 100%, Green 0%, Blue
+          0%, the first thing you see is the red channel on its own.
+        </p>
+        <p>
+          In this landscape the orange trees are bright in the red channel and the sky is dark in
+          it, so red alone gives glowing trees under a heavy sky. Some starting points for this
+          photo:
+        </p>
+        <ul>
+          <li>
+            <strong>Red 40%, Green 40%, Blue 20%</strong> (total 100%): an even conversion with no
+            colour favoured much.
+          </li>
+          <li>
+            <strong>Red 70%, Green 30%, Blue 0%</strong>: lighter trees, darker sky, the look of a
+            red filter on black and white film.
+          </li>
+          <li>
+            <strong>Red 100%, Green 20%, Blue -20%</strong>: a dramatic, almost black sky. The
+            negative blue darkens anything that is mostly blue.
+          </li>
+          <li>
+            <strong>Red 10%, Green 80%, Blue 10%</strong>: brighter grass and leaves, with more
+            separation between greens.
+          </li>
+        </ul>
+        <p>
+          Treat these as starting points. Picstea has no preset menu for the Channel Mixer. If the
+          overall result is too dark or too light, nudge <strong>Constant</strong> by a few percent.
+          Pushing the total far past 100% clips the highlights.
+        </p>
+        <p>
+          Picstea also has a <strong>Black &amp; White</strong> adjustment layer. It uses fixed
+          weights (about 30% red, 59% green and 11% blue) and has no sliders. The{" "}
+          <Link href="/black-and-white-photo">black and white photo guide</Link> covers it and the
+          contrast tips that go with it.
+        </p>
+        <h2>How do I swap colours for a false-colour look?</h2>
+        <p>
+          With Monochrome off, each output channel has its own sliders. The quickest thing to try is
+          swapping two channels:
+        </p>
+        <ol>
+          <li>
+            Set <strong>Output channel</strong> to <strong>Red</strong>. Set Red to 0% and Blue to
+            100%.
+          </li>
+          <li>
+            Switch <strong>Output channel</strong> to <strong>Blue</strong>. Set Red to 100% and
+            Blue to 0%.
+          </li>
+        </ol>
+        <p>
+          The pale blue sky turns a warm peach, the orange trees go blue, and the grass stays green.
+          Swap green and blue instead for purple grass and pink trees.
+        </p>
+        <h2>Can it fix a colour cast?</h2>
+        <p>
+          Yes, for casts that affect the whole photo. If the landscape came out slightly green, pick{" "}
+          <strong>Output channel → Green</strong> and lower the Green slider to around 95%, or set{" "}
+          <strong>Constant</strong> to a small negative value such as -3%, which takes about 8
+          levels off the green channel everywhere.
+        </p>
+        <p>
+          To check the result, use the <strong>Color Sampler</strong>. Hold or right-click the
+          Eyedropper in the toolbar and choose Color Sampler, or press Shift+I until it comes up.
+          Click something that should be neutral, like a grey rock or a white cloud; you can place
+          up to four points. The options bar lists their R, G and B values while you move the
+          sliders, and when the three are close to equal, the cast is gone. For casts that differ
+          between shadows and highlights,{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">Color Balance</Link> is
+          usually easier.
+        </p>
+        <h2>How do I tint a black and white photo?</h2>
+        <p>
+          Monochrome uses the red output&apos;s sliders, so when you turn it off, red keeps your
+          grey mix and green and blue go back to their own settings. To tint, copy the same three
+          numbers into the green and blue outputs, which makes the image grey again with separate
+          outputs. Then raise Constant a little on red and lower it on blue for a warm, sepia-like
+          tone, or the reverse for a cold one.
+        </p>
+        <h2>How do I apply it to only part of the photo?</h2>
+        <p>
+          Select the area first, for example the sky with the Magic Wand, then add the Channel Mixer
+          layer. With the adjustment layer active, choose{" "}
+          <strong>Layer → Raster Mask → Add Layer Mask</strong>. With a selection active, the new
+          mask is made from the selection, so the mix only touches the sky. You can paint on the
+          mask in black and white to refine it. To limit the mixer to a single layer instead of
+          everything below, use <strong>Layer → Create Clipping Mask</strong>.
+        </p>
+        <h2>How does it compare with Photoshop and GIMP?</h2>
+        <p>
+          In Photoshop, the Channel Mixer is also added from{" "}
+          <strong>Layer &gt; New Adjustment Layer &gt; Channel Mixer</strong> and has the same
+          Output Channel, Monochrome and Constant controls, with Constant running from -200% to
+          +200%. Photoshop adds two things Picstea doesn&apos;t have: a Preset menu with six black
+          and white filters (Infrared, Blue, Green, Orange, Red and Yellow Filter) and a Total
+          readout that shows a warning icon when the source channels go over 100%.
+        </p>
+        <p>
+          In GIMP, <strong>Colors → Components → Channel Mixer…</strong> mixes the RGB channels with
+          sliders from -2 to 2 and has a Preserve luminosity option. Black and white mixing is a
+          separate filter, <strong>Colors → Components → Mono Mixer…</strong>, with multipliers from
+          -5 to 5. Picstea keeps both jobs in one adjustment layer and has no Preserve luminosity
+          option.
+        </p>
+        <p>
+          A Channel Mixer layer survives a PSD round trip: Picstea reads it from Photoshop files and
+          writes it back as an editable Channel Mixer when you choose{" "}
+          <strong>File → Export As… → PSD</strong>. The{" "}
+          <Link href="/photoshop-alternative">Picstea vs Photoshop</Link> and{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> pages compare the tools more
+          broadly.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Why did my image turn white or very bright?</h3>
+        <p>
+          The source sliders of a channel probably add up to well over 100%, or Constant is
+          positive. Bring the total back towards 100% and set Constant near 0.
+        </p>
+        <h3>Is there a Total or a preset menu like in Photoshop?</h3>
+        <p>
+          No. Picstea shows each slider&apos;s percentage but no total and no presets. The numbers
+          in this post are a place to start.
+        </p>
+        <h3>Can I use the same mix on a folder of photos?</h3>
+        <p>
+          Yes. Adjustment layers are recorded in actions with the settings they have when you stop
+          recording, and an action can run over up to 200 files in a batch. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions and batch docs</Link> show
+          how.
+        </p>
+
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try a mix on one of your own photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
