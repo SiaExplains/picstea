@@ -3,13 +3,21 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.50.22] — 2026-12-06
+## [0.50.23] — 2026-12-06
 
 ### Added
 
 - Blog post **Make a zoom burst effect with Radial Blur**: Radial Blur in Zoom mode as an editable
   smart filter, what Amount, Quality and the centre sliders do, keeping the subject sharp with a
   feathered mask, Chromatic Aberration fringes, and how Photoshop and GIMP compare.
+
+## [0.50.22] — 2026-12-06
+
+### Added
+
+- Blog post **Fix lens distortion: Picstea vs Photoshop, GIMP**: straightening a wide-angle phone
+  photo with Lens Correction (distortion, colour fringes, vignette, angle and scale), leaning walls
+  with Edit → Transform → Perspective, and how Photoshop's and GIMP's lens filters compare.
 
 ## [0.50.21] — 2026-12-04
 

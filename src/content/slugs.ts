@@ -75,6 +75,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "add-a-lens-flare-picstea-vs-photoshop-gimp": "published",
   "make-neon-text-with-layer-styles": "published",
   "channel-mixer-explained": "published",
+  "fix-lens-distortion-picstea-vs-photoshop-gimp": "published",
   "make-a-zoom-burst-effect-with-radial-blur": "published",
 };
 
