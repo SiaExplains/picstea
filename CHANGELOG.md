@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.22] — 2026-12-06
+
+### Added
+
+- Blog post **Fix lens distortion: Picstea vs Photoshop, GIMP**: straightening a wide-angle phone
+  photo with Lens Correction (distortion, colour fringes, vignette, angle and scale), leaning walls
+  with Edit → Transform → Perspective, and how Photoshop's and GIMP's lens filters compare.
+
 ## [0.50.21] — 2026-12-04
 
 ### Added
