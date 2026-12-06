@@ -6588,6 +6588,216 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-zoom-burst-effect-with-radial-blur",
+    title: "Make a zoom burst effect with Radial Blur",
+    description:
+      "Make a zoom burst photo in Picstea: Radial Blur in Zoom mode as an editable smart filter, a sharp subject through a feathered mask, and Chromatic Aberration.",
+    published: "2026-12-06",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a zoom burst in Picstea, duplicate the photo layer, turn the copy into a smart
+          object and choose <strong>Filter → Blur → Radial Blur…</strong> with{" "}
+          <strong>Blur method</strong> set to <strong>Zoom</strong>. Move <strong>Center X</strong>{" "}
+          and <strong>Center Y</strong> onto your subject and raise <strong>Amount</strong> until
+          the streaks look right. Then give the blurred copy a layer mask with a soft hole over the
+          subject, so the sharp original shows through underneath. A little{" "}
+          <strong>Chromatic Aberration</strong> on top adds coloured fringes towards the edges. The
+          blur is a smart filter, so you can go back and change its settings later.
+        </p>
+        <p>
+          The example here is a photo of a cyclist riding straight at the camera, frozen by a normal
+          shutter speed. The goal is the look of zooming the lens during a long exposure: streaks
+          pointing out from the rider, with the rider still sharp. It all runs in your browser tab,
+          and the photo stays on your device. Nothing is uploaded.
+        </p>
+        <h2>How do I set up the layers?</h2>
+        <ol>
+          <li>
+            Open <EditorLink>the Picstea editor</EditorLink> and choose{" "}
+            <strong>File → Open Image…</strong> (Cmd/Ctrl+O), or drop the photo onto the window.
+          </li>
+          <li>
+            Choose <strong>Layer → Duplicate Layer</strong> (Cmd/Ctrl+J). The bottom layer stays
+            sharp and the copy gets the blur.
+          </li>
+          <li>
+            With the copy selected, choose{" "}
+            <strong>Layer → Smart Object → Convert to Smart Object</strong>.
+          </li>
+        </ol>
+        <p>
+          On a plain pixel layer the blur is fixed once you press <strong>OK</strong>. On a smart
+          object, every filter becomes a smart filter that you can open again, hide or delete. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects docs</Link> explain how
+          they work.
+        </p>
+        <h2>What do the Radial Blur settings do?</h2>
+        <p>
+          Choose <strong>Filter → Blur → Radial Blur…</strong>. On a smart object the dialog says
+          &quot;Smart filter: you can change or remove it later&quot;, and the canvas updates as you
+          move the sliders. The settings are:
+        </p>
+        <ul>
+          <li>
+            <strong>Blur method</strong>: <strong>Spin</strong> or <strong>Zoom</strong>. Spin blurs
+            along circles around the centre, like a spinning wheel. Zoom blurs along lines that run
+            out from the centre. Pick Zoom for this effect.
+          </li>
+          <li>
+            <strong>Amount</strong>, from 1 to 100 (default 10). In Zoom mode it is a percentage of
+            each pixel&apos;s distance from the centre: at 10, a pixel 1,000 px from the centre is
+            smeared over the 100 px towards it. Pixels near the centre barely move and the corners
+            get the longest streaks. In Spin mode, Amount is the angle of the arc in degrees.
+          </li>
+          <li>
+            <strong>Quality</strong>: <strong>Draft</strong>, <strong>Good</strong> (the default) or{" "}
+            <strong>Best</strong>. It sets how many samples each pixel can average along its streak:
+            up to 8, 24 or 64. Long streaks at Draft look stepped, like several copies of the photo
+            laid over each other. Best gives smooth streaks and takes longer.
+          </li>
+          <li>
+            <strong>Center X</strong> and <strong>Center Y</strong>, from 0 to 100% of the
+            layer&apos;s width and height (50% and 50% by default). This is the point the streaks
+            come out from.
+          </li>
+        </ul>
+        <p>
+          For the cyclist, I&apos;d set the centre on the rider&apos;s chest, start Amount at 20 and
+          leave Quality on Good while trying things. Higher values quickly turn the background into
+          pure streaks, which can look good for sport and is too much for a portrait. When you like
+          it, set Quality to Best and press <strong>OK</strong>.
+        </p>
+        <h2>How do I find the right centre?</h2>
+        <p>
+          There is no point to drag on the canvas, so you set the centre with the two sliders. Set
+          Amount high for a moment so the streaks make the centre easy to see, nudge the sliders
+          until the streaks point at the subject, then bring Amount back down.
+        </p>
+        <h2>How do I keep the subject sharp?</h2>
+        <p>
+          Near the centre the blur is weak, but it still softens the subject a little. Cut a soft
+          hole in the blurred layer:
+        </p>
+        <ol>
+          <li>
+            Press M for the marquee tools and pick the <strong>Elliptical Marquee</strong>. Drag an
+            oval around the rider.
+          </li>
+          <li>
+            Choose <strong>Select → Modify → Feather…</strong> and enter a{" "}
+            <strong>Feather radius (px)</strong>. Use something large, like 60 px on a photo 4000 px
+            wide, so the change from sharp to blurred can&apos;t be seen.
+          </li>
+          <li>
+            Choose <strong>Select → Inverse</strong> (Cmd/Ctrl+Shift+I), so everything except the
+            rider is selected.
+          </li>
+          <li>
+            With the smart object still active, choose{" "}
+            <strong>Layer → Raster Mask → Add Layer Mask</strong>. With a selection, the new mask
+            shows only the selected area, so the blur disappears from the rider and the sharp layer
+            underneath shows through.
+          </li>
+        </ol>
+        <p>
+          Then press Cmd/Ctrl+D to deselect. If an arm or a wheel still looks blurred, the mask is
+          now the edit target: press B for the Brush, pick a soft brush, set the colour to black and
+          paint over it. White brings the blur back. The{" "}
+          <Link href="/docs/selections">selections docs</Link> cover feathering, and the{" "}
+          <Link href="/docs/layers-groups-and-masks">layers and masks docs</Link> cover painting on
+          masks.
+        </p>
+        <h2>What does Chromatic Aberration add?</h2>
+        <p>
+          Lenses often show coloured edges, red on one side of a line and blue on the other, and I
+          find a touch of that makes the effect look more like a real photo. With the smart object
+          selected, choose <strong>Filter → Stylize → Chromatic Aberration…</strong>. It is added as
+          a second smart filter on the same layer. The settings are:
+        </p>
+        <ul>
+          <li>
+            <strong>Amount</strong>, from 0 to 100 px in half-pixel steps (default 4). It is how far
+            the red and blue channels are each shifted, in opposite directions. Green stays where it
+            is.
+          </li>
+          <li>
+            <strong>Mode</strong>: <strong>Radial</strong> or <strong>Linear</strong>. Radial pushes
+            red and blue apart outwards from the middle of the layer, a little near the middle and
+            the full Amount in the corners, as a lens does. Linear shifts them the same distance
+            everywhere, in one direction.
+          </li>
+          <li>
+            <strong>Angle</strong>, from −180° to 180°, sets that direction in Linear mode.
+          </li>
+        </ul>
+        <p>
+          Keep Radial mode and an Amount between 3 and 8 px for a full-size photo. Radial mode
+          always works from the middle of the layer and doesn&apos;t use the Radial Blur centre, so
+          if the rider is far off-centre the fringes won&apos;t line up exactly with the streaks,
+          though at small amounts that is hard to see. The filter sits on the masked layer, so the
+          rider stays free of fringes too.
+        </p>
+        <h2>How do I change the effect later?</h2>
+        <p>
+          Select the smart object and open the <strong>Properties</strong> panel. Under{" "}
+          <strong>Smart filters</strong> you&apos;ll see Radial Blur and Chromatic Aberration in the
+          order they run. Click a filter&apos;s name to open its settings again, untick it to hide
+          it, use the arrows to change the order, or delete it.
+        </p>
+        <p>
+          To save the result, choose <strong>File → Export As…</strong> and pick JPEG for a photo.
+          To keep the layers, the mask and both filters editable, use{" "}
+          <strong>File → Save Project As…</strong>, which writes a <code>.picstea</code> file. The{" "}
+          <Link href="/docs/filters">filters docs</Link> list every filter in the menu, and the{" "}
+          <Link href="/blur-background">blur background guide</Link> covers the opposite job, making
+          the background soft and still.
+        </p>
+        <h2>How does this compare with Photoshop and GIMP?</h2>
+        <p>
+          Adobe&apos;s filter reference describes Photoshop&apos;s Radial Blur with the same two
+          methods: Spin blurs along concentric circles and Zoom along radial lines. Picstea&apos;s
+          filter uses the same names, so most Photoshop tutorials for a zoom burst carry over:
+          duplicate the layer, blur the copy and mask the subject. The{" "}
+          <Link href="/photoshop-alternative">Picstea vs Photoshop</Link> page compares the two in
+          general.
+        </p>
+        <p>
+          In GIMP the filter is <strong>Filters → Blur → Zoom Motion Blur…</strong>. The GIMP manual
+          lists <strong>Center X</strong>, <strong>Center Y</strong> and a{" "}
+          <strong>Blurring factor</strong>, and you can drag the centre and the amount on the canvas
+          with its on-canvas controls, which is quicker than typing percentages. Spin has its own
+          filter there, Circular Motion Blur. The{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> page has the wider comparison.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Why do the streaks look like stepped copies?</h3>
+        <p>
+          Quality is on Draft, or on Good with a large Amount. Each pixel averages at most 8 or 24
+          samples along its streak, which isn&apos;t enough for long streaks. Switch to Best, which
+          allows up to 64.
+        </p>
+        <h3>Can I make a spin effect, like a turning wheel?</h3>
+        <p>
+          Yes. Set <strong>Blur method</strong> to <strong>Spin</strong> and put the centre on the
+          wheel&apos;s hub. Amount is then the angle in degrees. Select the wheel with the
+          Elliptical Marquee and add a mask from the selection so the rest of the photo stays still.
+        </p>
+        <h3>Does the effect work on a PSD?</h3>
+        <p>
+          Yes, Picstea opens PSD files with their layers and you can add the effect the same way. If
+          you export back to PSD, smart filters are flattened into pixels and Picstea shows a
+          notice. Keep the <code>.picstea</code> project if you want to change the blur later.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try a zoom burst on one of your own action
+          photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.23] — 2026-12-06
+
+### Added
+
+- Blog post **Make a zoom burst effect with Radial Blur**: Radial Blur in Zoom mode as an editable
+  smart filter, what Amount, Quality and the centre sliders do, keeping the subject sharp with a
+  feathered mask, Chromatic Aberration fringes, and how Photoshop and GIMP compare.
+
 ## [0.50.22] — 2026-12-06
 
 ### Added
