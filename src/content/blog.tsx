@@ -6393,6 +6393,201 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "fix-lens-distortion-picstea-vs-photoshop-gimp",
+    title: "Fix lens distortion: Picstea vs Photoshop, GIMP",
+    description:
+      "Straighten bowed walls, colour fringes and dark corners from a wide-angle phone photo with Lens Correction in Picstea, and see how Photoshop and GIMP do it.",
+    published: "2026-12-06",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To fix lens distortion in Picstea, convert the photo to a smart object, choose{" "}
+          <strong>Filter → Lens Correction…</strong> and move <strong>Remove distortion</strong>{" "}
+          until straight lines near the edges look straight again. Positive values pull in the
+          outward bulge of a wide-angle lens (barrel distortion), and negative values fix lines that
+          bend inwards (pincushion). The same dialog fixes colour fringes, dark corners and a slight
+          tilt. Photoshop has a filter with the same name and an automatic mode that reads your lens
+          from the photo&apos;s metadata. GIMP does it with{" "}
+          <strong>Filters → Distorts → Lens Distortion…</strong>. Picstea has no automatic mode, so
+          you set everything by eye.
+        </p>
+        <p>
+          The example is a living-room photo for a flat listing, taken with a phone&apos;s 0.5×
+          ultra-wide camera so the whole room fits. The door frame on the left and the bookshelf on
+          the right bow outwards, the window frame has a thin coloured edge, the corners are dark,
+          and because the phone was tipped up a little, the walls lean in towards the ceiling.
+          Everything below happens in your browser; the photo stays on your device and nothing is
+          uploaded.
+        </p>
+        <h2>How do I set the photo up so I can change the fix later?</h2>
+        <ol>
+          <li>
+            Open <EditorLink>the Picstea editor</EditorLink> and drop the photo in. iPhone HEIC
+            photos open too.
+          </li>
+          <li>
+            Choose <strong>Layer → Smart Object → Convert to Smart Object</strong>.
+          </li>
+        </ol>
+        <p>
+          On a pixel layer, a filter changes the pixels for good. On a smart object it becomes a
+          smart filter: it is listed in the Properties panel, and you can click it to change the
+          settings, hide it or delete it. Distortion is easier to judge once the other fixes are in,
+          so you will probably come back to it. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects docs</Link> cover the
+          details.
+        </p>
+        <h2>How do I straighten the bowed lines?</h2>
+        <p>
+          Choose <strong>Filter → Lens Correction…</strong>. The canvas shows a live preview, and
+          the <strong>Preview</strong> check box lets you flip between before and after. To judge a
+          line properly, drag a guide out of the ruler (<strong>View → Show → Rulers</strong>,
+          Cmd/Ctrl+R) and park it next to the door frame first.
+        </p>
+        <p>
+          Move <strong>Remove distortion</strong> to the right a little at a time. The slider goes
+          from -100 to 100. The correction grows quickly with the distance from the centre, so the
+          middle of the room barely changes and the edges change most. For the ultra-wide shot, stop
+          when the door frame runs parallel to the guide.
+        </p>
+        <p>
+          Removing barrel distortion stretches the edges outwards, so a strip around the frame is
+          pushed out of the picture. To get it back, lower <strong>Scale</strong> (50% to 200%)
+          below 100%. The picture shrinks and the area it no longer covers becomes transparent,
+          which you crop away at the end. Picstea doesn&apos;t fill them with colour.
+        </p>
+        <h2>How do I remove the coloured fringe?</h2>
+        <p>
+          Zoom in to 100% or more on the window frame, where bright sky meets a dark frame. A fringe
+          there comes from the lens bending red, green and blue light by slightly different amounts,
+          so the three colours don&apos;t line up at the edges of the frame. The dialog has two
+          sliders for it:
+        </p>
+        <ul>
+          <li>
+            <strong>Fix red/cyan fringe</strong> makes the red channel slightly bigger or smaller
+            than the green one.
+          </li>
+          <li>
+            <strong>Fix blue/yellow fringe</strong> does the same for the blue channel.
+          </li>
+        </ul>
+        <p>
+          Both go from -100 to 100, and at the ends the channel is scaled by 5%, which is a lot on a
+          large photo. Small values usually do it. Try each direction and keep the cleaner one. The
+          correction is strongest at the edges of the frame and has no effect at the centre, the
+          same as the fringe itself.
+        </p>
+        <h2>How do I brighten the dark corners?</h2>
+        <p>
+          Move <strong>Vignette amount</strong> to the right to lighten the corners; to the left
+          darkens them. <strong>Vignette midpoint</strong> (0 to 100, default 50) sets how far from
+          the corners the change reaches: higher values keep it closer to the edges.
+        </p>
+        <h2>Can I fix a crooked horizon in the same dialog?</h2>
+        <p>
+          Yes, with <strong>Angle</strong> (-180° to 180°). To measure the angle, use the Ruler
+          before you open the dialog. Press I for the Eyedropper, then Shift+I until the{" "}
+          <strong>Ruler</strong> is active, or right-click the Eyedropper button and choose it from
+          the flyout. Drag along a line that should be level, such as the top of the skirting board.
+          The options bar shows the angle as <strong>A</strong>; a line that rises to the right
+          reads as a positive angle, and typing that number into the dialog&apos;s Angle setting
+          levels it. Rotating leaves transparent corners too.
+        </p>
+        <p>
+          Click <strong>OK</strong> when the room looks right.
+        </p>
+        <h2>How do I fix walls that lean inwards?</h2>
+        <p>
+          Lens Correction in Picstea has no perspective sliders, so this is a separate step. With
+          the smart object still selected, choose <strong>Edit → Transform → Perspective</strong>.
+          Drag one of the top corner handles outwards; the other top corner moves the mirror way, so
+          the top of the picture widens evenly. Stop when the door frame and the bookshelf are
+          upright, then press Enter (Esc cancels).
+        </p>
+        <p>
+          The smart object keeps the perspective as a setting, so choosing the command again starts
+          from where you left off, and Picstea applies the smart filters first and the perspective
+          after them. Widening the top also pushes part of the ceiling out of the frame. The{" "}
+          <Link href="/docs/transform-warp-and-crop">transform and crop docs</Link> list the other
+          options, including Skew and Distort.
+        </p>
+        <h2>How do I finish and export?</h2>
+        <ol>
+          <li>
+            Press C for the <strong>Crop</strong> tool, drag a frame inside the transparent edges
+            and press Enter.
+          </li>
+          <li>
+            Choose <strong>Image → Auto Contrast</strong>. It stretches all three colour channels
+            together, so the colour balance stays the same, and ignores the darkest and lightest
+            0.1% of pixels. It is added as a Levels adjustment layer named &quot;Auto
+            Contrast&quot;, which you can lower in opacity or delete.
+          </li>
+          <li>
+            Choose <strong>File → Export As…</strong> and save a JPEG for the listing.
+          </li>
+        </ol>
+        <h2>How do Photoshop and GIMP do this?</h2>
+        <p>
+          Photoshop&apos;s <strong>Filter → Lens Correction</strong> has an Auto Correction tab that
+          picks a lens profile from the photo&apos;s metadata and corrects geometric distortion,
+          chromatic aberration and vignetting from it. That needs EXIF data naming the camera and
+          lens, and a matching profile. Its Custom tab has the same kind of manual controls: Remove
+          Distortion, Fix Red/Cyan Fringe, Fix Blue/Yellow Fringe, Vignette Amount and Midpoint,
+          plus Vertical and Horizontal Perspective sliders, which Picstea leaves to Edit →
+          Transform. Photoshop can also fill the blank edges through its Edge menu or scale the
+          image to hide them.
+        </p>
+        <p>
+          GIMP&apos;s <strong>Filters → Distorts → Lens Distortion…</strong> simulates a lens, with{" "}
+          <strong>Main</strong> and <strong>Edge</strong> amounts for the curve,{" "}
+          <strong>Zoom</strong>, <strong>Shift X</strong> and <strong>Shift Y</strong> for an
+          off-centre lens, <strong>Brighten</strong> for vignetting, and a background colour for the
+          area outside the image. Its documentation doesn&apos;t mention a fringe fix or lens
+          profiles. For corners on their own, GIMP has{" "}
+          <strong>Filters → Light and Shadow → Vignette…</strong>.
+        </p>
+        <p>
+          If your camera and lens are in Photoshop&apos;s profile list, its automatic correction is
+          quicker than setting sliders by eye. For a phone photo you need to fix on a computer where
+          you can&apos;t install anything, Picstea does the job for free, and the settings stay
+          editable. The <Link href="/photoshop-alternative">Picstea vs Photoshop</Link> and{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> pages compare the editors more
+          broadly.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Does Picstea read my lens from the photo?</h3>
+        <p>
+          No. Lens Correction has no lens profiles and no automatic mode. You set every slider by
+          eye, and the settings stay editable on a smart object.
+        </p>
+        <h3>Why are the edges transparent after the correction?</h3>
+        <p>
+          A Scale below 100%, an Angle other than 0° or a negative Remove distortion leaves parts of
+          the frame with nothing to show, and Picstea makes them transparent. Crop them away, or put
+          a layer underneath if you want a colour there.
+        </p>
+        <h3>Can I fix several photos from the same phone the same way?</h3>
+        <p>
+          Filters can be recorded in actions, and an action can run over up to 200 files in a batch.
+          See the <Link href="/docs/actions-batch-colours-and-history">actions and batch docs</Link>
+          .
+        </p>
+        <h3>Will the correction stay editable in the file I save?</h3>
+        <p>
+          In a <code>.picstea</code> project, yes. JPEG, PNG and WebP exports are flat. The{" "}
+          <Link href="/docs/file-formats">file formats docs</Link> say what a PSD export keeps.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Lens Correction on one of your own
+          wide-angle photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

@@ -1,6 +1,6 @@
 {
   "name": "picstea",
-  "version": "0.50.21",
+  "version": "0.50.22",
   "private": true,
   "description": "Picstea — a local-first, browser-native image editor.",
   "scripts": {
