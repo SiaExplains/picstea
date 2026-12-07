@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.24] — 2026-12-07
+
+### Added
+
+- Blog post **Crystallize, Pointillize and Mezzotint explained**: the Pixelate filters Crystallize,
+  Pointillize, Mezzotint, Fragment and Shape Mosaic, what their settings do, keeping them editable
+  as smart filters, a black and white mezzotint, and how Photoshop and GIMP compare.
+
 ## [0.50.23] — 2026-12-06
 
 ### Added
