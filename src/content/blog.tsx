@@ -6798,6 +6798,209 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "crystallize-pointillize-mezzotint-filters-explained",
+    title: "Crystallize, Pointillize and Mezzotint explained",
+    description:
+      "What Picstea's Pixelate filters do: Crystallize, Pointillize, Mezzotint, Fragment and Shape Mosaic, what their settings do, and how Photoshop and GIMP compare.",
+    published: "2026-12-07",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Crystallize, Pointillize and Mezzotint are three of the filters in Picstea&apos;s{" "}
+          <strong>Filter → Pixelate</strong> submenu. Crystallize breaks a photo into irregular
+          polygons of flat colour, Pointillize redraws it as round dots on a white, black or
+          transparent background, and Mezzotint turns every pixel fully on or off against a random
+          pattern of dots, lines or strokes. The same submenu also has Fragment, a fixed
+          double-exposure blur, and Shape Mosaic, which fills a grid with circles, diamonds,
+          triangles or rounded squares. All of them work on a pixel layer or a smart object, with a
+          live preview.
+        </p>
+        <p>
+          The example here is a close-up of sunflowers against a blue sky, which we&apos;ll turn
+          into a poster-style print. Everything runs in your browser: the photo stays on your device
+          and nothing is uploaded.
+        </p>
+        <h2>Where are the Pixelate filters, and why are they greyed out?</h2>
+        <p>
+          Open the photo in <EditorLink>the Picstea editor</EditorLink> and choose{" "}
+          <strong>Filter → Pixelate</strong>. Mosaic, the square-block filter used for hiding text,
+          has{" "}
+          <Link href="/blog/pixelate-or-black-out-private-info-in-screenshots">its own post</Link>,
+          and Color Halftone is covered in the{" "}
+          <Link href="/blog/filter-gallery-and-oil-paint-explained">Filter Gallery post</Link>, so
+          this one is about the other five.
+        </p>
+        <p>
+          The filters are greyed out unless the active layer is a pixel layer or a smart object and
+          isn&apos;t locked. A photo you just opened is a pixel layer, so they work straight away.
+        </p>
+        <h2>How do I keep the effect editable?</h2>
+        <p>
+          On a pixel layer a filter changes the pixels for good (one undo step). To be able to
+          change the cell size later, choose{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong> before you pick the
+          filter. On a smart object, each filter is added as a smart filter. It is listed in the
+          Properties panel, where you can hide it, click its name to change its settings, reorder it
+          or delete it. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects page</Link> has the
+          details.
+        </p>
+        <p>
+          Crystallize, Pointillize and Mezzotint all use randomness. Picstea picks a new random seed
+          each time you open the dialog, and the preview and the final result use the same one. A
+          smart filter keeps its seed, so the pattern stays put when you come back to it. If you
+          don&apos;t like where the cells landed, press Cancel and open the filter again for a new
+          layout.
+        </p>
+        <h2>What does Crystallize do?</h2>
+        <p>
+          <strong>Filter → Pixelate → Crystallize…</strong> has one setting,{" "}
+          <strong>Cell size</strong>, from 3 to 300 px (10 by default). Picstea drops one random
+          point into each square of a grid that size, gives every pixel to its nearest point, and
+          fills each resulting cell with the average colour of the pixels in it. You get polygons of
+          slightly different sizes with straight edges, a bit like stained glass without the lead
+          lines.
+        </p>
+        <p>
+          Bigger cells make the photo more abstract, and small cells under 10 px mostly look like a
+          rough texture. On a large layer the preview is calculated at a reduced size, and the
+          full-resolution version is made when you press OK, so zoom in afterwards to judge fine
+          detail.
+        </p>
+        <h2>What does Pointillize do?</h2>
+        <p>
+          <strong>Filter → Pixelate → Pointillize…</strong> places one dot per cell, in the same
+          kind of random layout as Crystallize. Each dot takes the colour of the pixel under its
+          centre, nudged a little lighter or darker at random, and there is always some background
+          between the dots. The settings are:
+        </p>
+        <ul>
+          <li>
+            <strong>Cell size</strong>: 3 to 300 px, 8 by default.
+          </li>
+          <li>
+            <strong>Background</strong>: White, Black or Transparent. Transparent lets you put your
+            own background layer underneath.
+          </li>
+        </ul>
+        <p>
+          For the poster, Transparent is the most flexible. Set the foreground colour to a warm
+          cream, choose <strong>Layer → New → New Fill Layer</strong> and drag that layer below the
+          photo in the Layers panel. The sunflowers then sit on cream instead of plain white.
+        </p>
+        <h2>What does Mezzotint do?</h2>
+        <p>
+          <strong>Filter → Pixelate → Mezzotint…</strong> compares each colour channel of each pixel
+          with a random threshold and sets it to either full or nothing. The result only contains
+          eight colours: black, white, red, green, blue, cyan, magenta and yellow. The{" "}
+          <strong>Type</strong> menu decides what the random pattern looks like:
+        </p>
+        <ul>
+          <li>
+            <strong>Fine dots</strong>, <strong>Medium dots</strong> and{" "}
+            <strong>Coarse dots</strong> use specks of 1, 2 and 3 px. <strong>Grainy dots</strong>{" "}
+            are 1 px with a narrower threshold range.
+          </li>
+          <li>
+            <strong>Short lines</strong>, <strong>Medium lines</strong> and{" "}
+            <strong>Long lines</strong> stretch the pattern into horizontal dashes, each channel
+            with its own dashes.
+          </li>
+          <li>
+            <strong>Short strokes</strong>, <strong>Medium strokes</strong> and{" "}
+            <strong>Long strokes</strong> are horizontal dashes too, but red, green and blue share
+            the same threshold.
+          </li>
+        </ul>
+        <p>
+          For a black and white mezzotint, pick one of the stroke types. On a grey photo the dot and
+          line types still produce coloured specks, because each channel gets its own random
+          pattern, while with strokes all three channels flip together and you get pure black and
+          white.
+        </p>
+        <p>
+          A filter only sees the layer&apos;s own pixels, so an adjustment layer above it
+          doesn&apos;t count. To mezzotint a grey version, add{" "}
+          <strong>Layer → New Adjustment Layer → Black &amp; White</strong> above the photo,
+          Shift-click both layers, choose <strong>Layer → Group Layers</strong> (Cmd/Ctrl+G), then{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong>. Mezzotint on that smart
+          object works on the grey image. At full strength Mezzotint is harsh. I usually duplicate
+          the photo first and lower the filtered layer&apos;s opacity so the clean copy shows
+          through.
+        </p>
+        <h2>What do Fragment and Shape Mosaic do?</h2>
+        <p>
+          <strong>Filter → Pixelate → Fragment</strong> has no dialog and is applied as soon as you
+          click it. It averages four copies of the layer, each shifted 4 px diagonally, which looks
+          like a shaky double exposure. The offset is fixed, so it is strong on a small web image
+          and faint on a large photo. Use <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Alt+F) to
+          run it again and make it stronger.
+        </p>
+        <p>
+          <strong>Filter → Pixelate → Shape Mosaic…</strong> works like Mosaic, a regular grid where
+          each cell takes its average colour, but draws that colour as a shape. The settings are{" "}
+          <strong>Cell size</strong> (4 to 300 px, 16 by default), <strong>Shape</strong> (Circle,
+          Diamond, Triangle or Rounded square) and <strong>Gaps</strong> (Black, White or
+          Transparent). Circles with black gaps look like an LED sign.
+        </p>
+        <h2>How do I use the filters on only part of the photo?</h2>
+        <p>
+          On a pixel layer, make a selection first and the filter only changes the selected area.
+          Feathered edges blend smoothly into the rest. A smart filter always covers the whole smart
+          object, so do this part on a pixel layer. For the poster, select the sky with{" "}
+          <strong>Select → Color Range…</strong> and run Crystallize on it at a large cell size,
+          then choose <strong>Select → Inverse</strong> and use Pointillize on the flowers. The{" "}
+          <Link href="/docs/selections">selections page</Link> explains each selection tool, and the{" "}
+          <Link href="/docs/filters">filters page</Link> lists every filter in the menu.
+        </p>
+        <p>
+          When you&apos;re done, <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) saves a PNG,
+          JPEG or WebP. <strong>File → Save Project As…</strong> keeps the smart filters editable.
+        </p>
+        <h2>How do Photoshop and GIMP compare?</h2>
+        <p>
+          Adobe&apos;s help for Photoshop Elements lists Color Halftone, Crystallize, Facet,
+          Fragment, Mezzotint, Mosaic and Pointillize under its Pixelate filters. Picstea has all of
+          those except Facet. Adobe describes Pointillize as using the background colour from the
+          toolbox between the dots; Picstea gives you a choice of white, black or transparent
+          instead. Shape Mosaic is an extra that isn&apos;t in Adobe&apos;s list.
+        </p>
+        <p>
+          GIMP organises these effects differently. Its 3.0 manual puts Mosaic, which cuts the image
+          into raised tiles, under <strong>Filters → Distorts → Mosaic…</strong>, next to a halftone
+          filter called Newsprint. The manual has no filters called Crystallize or Pointillize. If
+          you are choosing between editors more generally, see the{" "}
+          <Link href="/photoshop-alternative">Photoshop comparison</Link> and the{" "}
+          <Link href="/gimp-alternative">GIMP comparison</Link>.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Why does Crystallize look different every time?</h3>
+        <p>
+          The cell layout is random, with a new seed each time you open the dialog. A smart filter
+          keeps its layout when you edit its settings.
+        </p>
+        <h3>Can I make a black and white mezzotint?</h3>
+        <p>
+          Yes. Make the image grey first, as described above, and choose one of the stroke types.
+        </p>
+        <h3>Do these filters work on PSD files?</h3>
+        <p>
+          Yes, on any pixel layer or smart object in them. If you export back to PSD, smart filters
+          are flattened into pixels, so keep the <code>.picstea</code> project for later changes.
+        </p>
+        <h3>Is the photo uploaded anywhere?</h3>
+        <p>
+          No. Picstea opens, filters and exports the image in your browser and has no server for
+          images.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Crystallize on one of your own photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
