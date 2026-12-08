@@ -7001,6 +7001,205 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "give-a-photo-a-vintage-film-look",
+    title: "Give a photo a vintage film look",
+    description:
+      "Make a phone photo look like an old film print in Picstea: faded blacks with Levels, a warm Photo Filter, Gradient Map split toning, grain and a vignette.",
+    published: "2026-12-08",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a digital photo look like an old film print, you lift the blacks so they fade to
+          grey, warm the colours, tint the shadows and highlights in different directions, take some
+          saturation out, and add grain and darker corners. In Picstea each of those is one
+          adjustment layer or one smart filter: <strong>Levels</strong>,{" "}
+          <strong>Photo Filter</strong>, <strong>Gradient Map</strong>,{" "}
+          <strong>Hue/Saturation</strong>, <strong>Add Noise</strong> and{" "}
+          <strong>Lens Correction</strong>. None of them changes the photo itself, so you can adjust
+          or remove any step later.
+        </p>
+        <p>
+          The example here is a phone photo of a seaside street on a sunny afternoon: blue sky,
+          white walls, a red door and deep shadows under the balconies. The goal is something that
+          looks like a print from a shoebox. Everything runs in your browser and the photo stays on
+          your device; nothing is uploaded.
+        </p>
+        <h2>How should I set up the layers?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the Picstea editor</EditorLink>.
+          </li>
+          <li>
+            With the photo layer selected, choose{" "}
+            <strong>Layer → Smart Object → Convert to Smart Object</strong>. Filters you run on a
+            smart object become smart filters, which you can change or delete later. The{" "}
+            <Link href="/docs/smart-objects-and-smart-filters">smart objects docs</Link> explain how
+            they work.
+          </li>
+          <li>
+            Add the colour steps below as adjustment layers. Each one sits above the photo and
+            affects everything under it. <strong>Layer → New Adjustment Layer</strong> and{" "}
+            <strong>Image → Adjustments</strong> list the same items, and both add an adjustment
+            layer.
+          </li>
+        </ol>
+        <h2>How do I fade the blacks?</h2>
+        <p>
+          Of all the steps, this one does the most. A faded print has no true black, so its darkest
+          shadows sit at a soft charcoal.
+        </p>
+        <ol>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Levels…</strong>.
+          </li>
+          <li>
+            In the Properties panel, raise <strong>Output black</strong> to around 30. Shadows that
+            were at 0 now come out at 30.
+          </li>
+          <li>
+            Lower <strong>Output white</strong> to about 240 so the white walls lose a little of
+            their glare.
+          </li>
+        </ol>
+        <p>
+          If the photo looks flat after this, add a <strong>Curves</strong> layer above it with a
+          gentle S shape: click on the curve to add a point, drag a point near the shadows down a
+          little and one near the highlights up a little. Drag a point off the graph to remove it.
+          The <Link href="/blog/levels-and-curves-explained">Levels and Curves post</Link> covers
+          both in more depth.
+        </p>
+        <h2>How do I warm the colours?</h2>
+        <p>
+          Choose <strong>Layer → New Adjustment Layer → Photo Filter…</strong>. A new Photo Filter
+          starts with an orange <strong>Filter colour</strong> (#ec8a00) at a{" "}
+          <strong>Density</strong> of 25% with <strong>Preserve luminosity</strong> on, which is
+          already a warming filter. For this street, 20 to 30% is plenty; at higher values the blue
+          sky turns grey-green.
+        </p>
+        <p>
+          Keep Preserve luminosity on so the photo doesn&apos;t get darker as you add colour. Click
+          the colour swatch to pick another tint. A dusty yellow gives a 1970s snapshot feel, and a
+          pale cyan gives a cooler, overcast look.
+        </p>
+        <h2>How do I tint shadows and highlights differently?</h2>
+        <p>
+          A lot of old colour film shows bluish or teal shadows and yellowish, creamy highlights.
+          You can get that with a single Gradient Map layer.
+        </p>
+        <ol>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Gradient Map…</strong>. The new gradient
+            runs from your foreground colour to your background colour, so with the default colours
+            the photo turns black and white.
+          </li>
+          <li>
+            In the Properties panel, click the first stop&apos;s swatch and pick a dark teal such as
+            #1f3a4a. Click the second stop&apos;s swatch and pick a warm cream such as #f2e2c4.
+            Shadows take the left colour and highlights the right; <strong>Reverse</strong> swaps
+            them.
+          </li>
+          <li>
+            Set the layer&apos;s <strong>Blend</strong> to <strong>Soft Light</strong> and its{" "}
+            <strong>Opacity</strong> to 20 to 35%. The photo keeps its own colours with a tint laid
+            over them, cooler in the shade under the balconies and warmer on the sunlit walls.
+          </li>
+        </ol>
+        <p>
+          <strong>Add stop</strong> puts a new stop halfway along the widest gap, up to 16 stops,
+          and each stop has a position slider. A muted orange in the middle at around 50% gives a
+          stronger, more colourful grade. Try <strong>Color</strong> as the blend mode instead of
+          Soft Light if you want the tint without the extra contrast.
+        </p>
+        <h2>How much should I lower the saturation?</h2>
+        <p>
+          Add <strong>Layer → New Adjustment Layer → Hue/Saturation…</strong> and set{" "}
+          <strong>Saturation</strong> to somewhere between -10 and -25. The red door should still
+          read as red, just a little faded. A <strong>Vibrance</strong> layer with a negative
+          Vibrance value is the other option; the{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">post on Vibrance</Link>{" "}
+          explains how it differs from Saturation.
+        </p>
+        <h2>How do I add film grain?</h2>
+        <ol>
+          <li>Select the smart object (the photo layer), not one of the adjustment layers.</li>
+          <li>
+            Choose <strong>Filter → Noise → Add Noise…</strong>. The dialog notes that it is a smart
+            filter you can change or remove later.
+          </li>
+          <li>
+            Set <strong>Amount</strong> to 4 to 8% and turn on both{" "}
+            <strong>Gaussian distribution</strong> and <strong>Monochromatic</strong>. Monochromatic
+            adds the same amount to red, green and blue, so the grain has no coloured speckles.
+            Gaussian spreads the values on a bell curve, so most pixels change a little and a few
+            change more.
+          </li>
+        </ol>
+        <p>
+          Check the grain at 100% zoom, since a zoomed-out view hides it. A small image for social
+          media needs less than a full-size phone photo.
+        </p>
+        <h2>How do I darken the corners?</h2>
+        <p>
+          With the smart object still selected, choose <strong>Filter → Lens Correction…</strong>.
+          Move <strong>Vignette amount</strong> to the left, to around -40, to darken the corners;
+          positive values lighten them. <strong>Vignette midpoint</strong> (0 to 100, default 50)
+          controls how far in the darkening reaches; lower values start it closer to the centre.
+          Leave the other sliders at 0 and Scale at 100% so the image doesn&apos;t shift.
+        </p>
+        <p>
+          Both filters are listed under <strong>Smart filters</strong> in the Properties panel.
+          Click a name to change its settings, hide one to compare, or change the order. The
+          adjustment layers sit above the smart object, so the grain and the vignette get the same
+          fade and tint as the rest of the photo.
+        </p>
+        <h2>How do I compare before and after, and save the result?</h2>
+        <p>
+          Select the adjustment layers (Cmd/Ctrl-click them in the Layers panel) and press{" "}
+          <strong>Cmd/Ctrl+G</strong> or choose <strong>Layer → Group Layers</strong>. Hiding the
+          group shows the original colours, and you can lower the group&apos;s opacity to make the
+          whole grade weaker. The <Link href="/docs/layers-groups-and-masks">layers docs</Link>{" "}
+          cover groups and blend modes.
+        </p>
+        <p>
+          When it looks right, use <strong>File → Export As…</strong> and pick JPEG for sharing. To
+          keep every layer editable, use <strong>File → Save Project As…</strong> to save a{" "}
+          <code>.picstea</code> file, or export a PSD; in a PSD the smart filters are rasterised
+          with a notice, so the <code>.picstea</code> file is the one to keep for later changes.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Is there a one-click vintage preset?</h3>
+        <p>
+          No. Picstea has no preset filter looks. You build the look from the layers above, which
+          takes a few minutes the first time, and then you can reuse it as an action.
+        </p>
+        <h3>Can I apply the same look to a folder of photos?</h3>
+        <p>
+          Yes. Adjustment layers and filters can be recorded in an action, and{" "}
+          <strong>File → Automate → Batch…</strong> runs an action over up to 200 files and gives
+          you a ZIP. Record the filters on the photo layer itself, because Convert to Smart Object
+          is not one of the steps an action records. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions and batch docs</Link> show
+          how.
+        </p>
+        <h3>Why does my grain look coloured?</h3>
+        <p>
+          Monochromatic is off. Click <strong>Add Noise</strong> under Smart filters in the
+          Properties panel and turn it on.
+        </p>
+        <h3>Can I fade only part of the photo?</h3>
+        <p>
+          Yes. Select the area, then with an adjustment layer active choose{" "}
+          <strong>Layer → Raster Mask → Add Layer Mask</strong>. The mask is made from the
+          selection, and you can paint on it in black and white to refine it.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try the look on one of your own photos.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

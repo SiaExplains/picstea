@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.25] — 2026-12-08
+
+### Added
+
+- Blog post **Give a photo a vintage film look**: faded blacks with Levels, a warm Photo Filter,
+  Gradient Map split toning in Soft Light, lower saturation, grain with Add Noise and a vignette
+  with Lens Correction as smart filters, and reusing the look in a batch.
+
 ## [0.50.24] — 2026-12-07
 
 ### Added
