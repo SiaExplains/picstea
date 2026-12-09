@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.26] — 2026-12-09
+
+### Added
+
+- Blog post **Undo, the History panel and autosave explained**: what counts as one undo step, jumping
+  back in the History panel, the 200-step and memory limits, autosave in the browser, `.picstea`
+  backups, and how Photoshop and GIMP compare.
+
 ## [0.50.25] — 2026-12-08
 
 ### Added

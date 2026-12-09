@@ -79,6 +79,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "make-a-zoom-burst-effect-with-radial-blur": "published",
   "crystallize-pointillize-mezzotint-filters-explained": "published",
   "give-a-photo-a-vintage-film-look": "published",
+  "undo-history-panel-and-autosave-explained": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */
