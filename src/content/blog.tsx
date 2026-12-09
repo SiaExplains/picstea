@@ -7200,6 +7200,172 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "undo-history-panel-and-autosave-explained",
+    title: "Undo, the History panel and autosave explained",
+    description:
+      "How undo works in Picstea: up to 200 steps per document, jumping back in the History panel, autosave in your browser, and what to do so you never lose an edit.",
+    published: "2026-12-09",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Picstea keeps up to 200 undo steps for each open document. Press{" "}
+          <strong>Cmd/Ctrl+Z</strong> to undo and <strong>Cmd/Ctrl+Shift+Z</strong> (or{" "}
+          <strong>Cmd/Ctrl+Y</strong>) to redo, or open <strong>Window → History</strong> and click
+          any step to jump straight to it. Your work is also saved on its own: about a second and a
+          half after you stop editing, Picstea stores the document in your browser, and it saves
+          again before a tab closes. The undo history itself is not saved, though, so it is gone
+          once you close the document or reload the page.
+        </p>
+        <p>
+          The example here is a café menu photo I was editing for a flyer: a crop, a Curves layer,
+          some text, three filters I wasn&apos;t sure about, and a lot of small nudges. Everything
+          happens in your browser, so the photo and its history stay on your device and nothing is
+          uploaded.
+        </p>
+        <h2>What counts as one undo step?</h2>
+        <p>
+          Each change to the document is one step, and the <strong>Edit</strong> menu names it:{" "}
+          <strong>Undo</strong> and <strong>Redo</strong> show the name of the step they will take
+          back or bring back. A brush stroke is one step from the moment you press until you let go.
+          Dragging a layer with the Move tool, a free transform, a warp, a whole typing session in a
+          text layer and a filter applied with <strong>OK</strong> are each one step too.
+        </p>
+        <p>
+          Some changes merge to keep the list short. If you change the same thing again within one
+          second, such as a layer&apos;s opacity, the settings of one adjustment layer, one layer
+          effect or the position of one guide, Picstea folds it into the step before. Nudging pixels
+          with the arrow keys works the same way, so tapping the right arrow ten times in a row
+          becomes one step. Wait more than a second and the next change starts a new step. A played
+          action is always a single step, however many operations it contains.
+        </p>
+        <p>
+          Selections are part of the history, so <strong>Select → Deselect</strong> can be undone.
+          Tool settings, the foreground and background colours, zoom and panning are not, so undo
+          leaves your brush size and your view alone.
+        </p>
+        <h2>How do I go back several steps at once?</h2>
+        <p>
+          Choose <strong>Window → History</strong>. The History panel shares its tabs with Swatches
+          and Actions on the right. The first row is &ldquo;Opened&rdquo; followed by the document
+          name, the state when you opened it, and every row after it is one step, oldest at the top.
+        </p>
+        <p>
+          On the menu photo I had tried Oil Paint, then Posterize, then a Gaussian Blur, and none of
+          them worked. Clicking the row just above Oil Paint took the photo back to how it was
+          before all three. The later rows stay in the list, dimmed, so you can click one of them to
+          go forward again. They stay until you make a new change: at that point the dimmed steps
+          are dropped and your new edit becomes the latest step.
+        </p>
+        <p>
+          The panel works from the keyboard too. Click into the list, then use the up and down
+          arrows to move one step, <strong>Home</strong> to go back to the opened state and{" "}
+          <strong>End</strong> to go to the newest step. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">history docs</Link> cover the panel
+          next to actions and swatches.
+        </p>
+        <h2>Why did my oldest undo steps disappear?</h2>
+        <p>
+          There are two limits. The first is the count: each document keeps its newest 200 steps,
+          and once there are more, the oldest one is dropped. The second is memory. Undo steps that
+          changed pixels keep a copy of those pixels, and large images add up fast. Picstea gives
+          the open documents and their undo history a memory budget of a quarter of the
+          device&apos;s memory, between 256 MB and 1.5 GB, when the browser reports how much memory
+          the device has. When it doesn&apos;t, the budget is 768 MB.
+        </p>
+        <p>
+          When the budget is exceeded, Picstea drops old undo steps, one at a time, from the open
+          document with the longest history, until it fits again. The current state of every
+          document is always kept, so you only lose the ability to go back that far. If you work on
+          a 24-megapixel photo with many brush strokes, expect the history to reach back fewer steps
+          than on a small graphic. Closing documents you&apos;re not using frees memory for the
+          others.
+        </p>
+        <h2>Is my work saved if I close the tab?</h2>
+        <p>
+          Yes, in this browser. Picstea autosaves every open document 1.5 seconds after your last
+          edit, into the browser&apos;s own storage (IndexedDB) on your device. The status bar at
+          the bottom tells you where you stand: <strong>Not saved yet</strong>,{" "}
+          <strong>Unsaved changes</strong> or <strong>Saved in this browser</strong>. You can save
+          by hand at any time with <strong>File → Save to Browser</strong> (
+          <strong>Cmd/Ctrl+S</strong>).
+        </p>
+        <p>
+          Closing a document tab with <strong>File → Close</strong> saves it first. If you try to
+          leave the page with changes that haven&apos;t been stored yet, Picstea starts saving them
+          and the browser asks whether you really want to leave. If the editor itself runs into an
+          error, it tries to store every open document before it shows the error screen.
+        </p>
+        <p>
+          To come back to a project, open the editor: <strong>Recent in this browser</strong> on the
+          start screen lists your saved projects with their size, layer count and when they were
+          last changed. Click one to open it. The trash icon next to it deletes it from this
+          browser, after asking, and that cannot be undone.
+        </p>
+        <h2>When should I save a .picstea file as well?</h2>
+        <p>
+          Browser storage belongs to one browser on one device. It doesn&apos;t sync, and the
+          browser can clear it, for example in a private window or when the disk is nearly full. If
+          the browser doesn&apos;t allow storage at all, as some private windows don&apos;t, Picstea
+          warns you on the start screen and the status bar says{" "}
+          <strong>Saved for this session only</strong>: the work will be gone when the tab closes.
+        </p>
+        <p>
+          For anything you care about, choose <strong>File → Save Project As…</strong> (
+          <strong>Cmd/Ctrl+Shift+S</strong>). It saves a <code>.picstea</code> file with every
+          layer, mask, adjustment and smart object, which you can keep with your other files, back
+          up or open in another browser. It doesn&apos;t include the undo history, so if you might
+          want an earlier version later, duplicate the layer or the document before a big change.
+          The <Link href="/docs/privacy-and-storage">storage docs</Link> explain where projects
+          live.
+        </p>
+        <h2>How does this compare with Photoshop and GIMP?</h2>
+        <p>
+          Photoshop keeps 50 history states by default. You can raise that to as many as 1,000 in{" "}
+          <strong>Preferences → Performance</strong>, under History States, and Adobe suggests lower
+          numbers to save memory. Its History panel can also take snapshots, saved states you can
+          return to even after the steps that led there have been dropped. Picstea has no snapshots
+          yet and no setting for the number of steps; it keeps up to 200 and trims by memory.
+        </p>
+        <p>
+          GIMP&apos;s approach is closer to Picstea&apos;s. Each image has its own undo history with
+          a memory cap set in <strong>Preferences → System Resources</strong>, and when the history
+          goes over it the oldest steps are dropped, though GIMP always keeps a minimum number of
+          recent steps that you choose. If you are coming from either program, the{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> and{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> pages compare the rest.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Can I undo after reopening a project?</h3>
+        <p>
+          No. The history lives with the open document. When you open a project again from Recent in
+          this browser or from a <code>.picstea</code> file, its History panel starts fresh at
+          &ldquo;Opened&rdquo;.
+        </p>
+        <h3>Does each tab have its own history?</h3>
+        <p>
+          Yes. Every open document keeps its own undo steps, and switching tabs doesn&apos;t touch
+          them. The History panel always shows the document in the active tab.
+        </p>
+        <h3>Why is Undo greyed out?</h3>
+        <p>
+          Either nothing has changed since the document was opened, or you are already at the oldest
+          step left. Changing a tool option or a colour doesn&apos;t create a step, so it can&apos;t
+          be undone.
+        </p>
+        <h3>Is anything sent to a server when Picstea autosaves?</h3>
+        <p>
+          No. Autosave writes to storage inside your browser on your device. Picstea has no server
+          that receives your images or projects.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and keep the History panel open while you try things
+          out.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
