@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.27] — 2026-12-10
+
+### Added
+
+- Blog post **Make a sale badge with Star and Custom Shapes**: a starburst from the Polygon tool's
+  Sides and Star settings, a Banner custom shape, sale text, Stroke, Satin and Drop Shadow layer
+  styles, and a transparent PNG export, with how Photoshop's Star tool compares.
+
 ## [0.50.26] — 2026-12-09
 
 ### Added

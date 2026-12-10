@@ -7366,6 +7366,201 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-sale-badge-with-star-and-custom-shapes",
+    title: "Make a sale badge with Star and Custom Shapes",
+    description:
+      "Build a starburst sale badge in Picstea: a Polygon star, a Banner custom shape, text, Stroke, Satin and Drop Shadow styles, then a transparent PNG to reuse.",
+    published: "2026-12-10",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a sale badge in Picstea, pick the Shape tool (U), switch it to{" "}
+          <strong>Polygon</strong>, set <strong>Sides</strong> to about 16 and <strong>Star</strong>{" "}
+          to around 15%, and drag out a starburst. Add a <strong>Banner</strong> from the{" "}
+          <strong>Custom Shape</strong> list for a ribbon, type the offer on top, give the pieces a
+          Stroke, Satin and Drop Shadow in the Layer Style dialog, and export a PNG with a
+          transparent background. The shapes stay editable vectors and the text stays live, so
+          changing the discount next week means retyping one number.
+        </p>
+        <p>
+          The example here is a round &ldquo;&minus;30%&rdquo; badge for a small shop&apos;s product
+          photos, with a red ribbon across it that says &ldquo;WINTER SALE&rdquo;. It runs in your
+          browser, so the badge and the photos you put it on stay on your device and nothing is
+          uploaded.
+        </p>
+
+        <h2>How do I start a badge with a transparent background?</h2>
+        <p>
+          Open <EditorLink>the editor</EditorLink> and choose <strong>File → New…</strong>. Type
+          1000 in both <strong>Width (px)</strong> and <strong>Height (px)</strong>, set{" "}
+          <strong>Background</strong> to <strong>Transparent</strong> and click{" "}
+          <strong>Create</strong>. A square canvas leaves room for the starburst&apos;s points and
+          for a shadow, and the transparent background means the exported PNG drops onto any photo
+          without a white box around it. You can trim the empty edges at the end.
+        </p>
+
+        <h2>How do I draw a starburst shape?</h2>
+        <p>
+          Press <strong>U</strong> for the Shape tool. The options bar along the top has five
+          buttons: <strong>Rectangle</strong>, <strong>Ellipse</strong>, <strong>Polygon</strong>,{" "}
+          <strong>Line</strong> and <strong>Custom Shape</strong>. Click <strong>Polygon</strong>{" "}
+          and two extra fields appear:
+        </p>
+        <ul>
+          <li>
+            <strong>Sides</strong> sets how many corners the shape has, from 3 to 64. With a star
+            setting above zero, each side becomes a point, so 16 gives you 16 spikes.
+          </li>
+          <li>
+            <strong>Star</strong> sets how far the inner corners are pulled towards the middle, from
+            0% (a plain polygon) to 95% (thin needles). For a price-tag burst, 10 to 20% looks
+            right; around 50% gives you a classic five-pointed star when Sides is 5.
+          </li>
+        </ul>
+        <p>
+          Tick <strong>Fill</strong> and pick a colour (I used a bright yellow), and leave{" "}
+          <strong>Stroke</strong> off for now. Hold <strong>Shift</strong> while you drag to keep
+          the burst even, and <strong>Alt</strong> to draw it out from the centre. The Layers panel
+          names the new layer &ldquo;Star&rdquo;.
+        </p>
+        <p>
+          The result is a path shape layer, not pixels. Select it and the Properties panel shows its
+          Fill, Stroke and Width, so you can recolour it later without redrawing. If you want to
+          tweak a single point, the Direct Selection tool moves its anchors; the{" "}
+          <Link href="/docs/paths-and-the-pen-tool">paths and Pen tool docs</Link> cover that.
+        </p>
+
+        <h2>Which custom shapes does Picstea have?</h2>
+        <p>
+          The <strong>Custom Shape</strong> button in the same options bar adds a{" "}
+          <strong>Shape</strong> list with 17 built-in shapes: Arrow right, Arrow left, Arrow up,
+          Arrow down, Curved arrow, Speech bubble, Thought bubble, Star, Heart, Check mark, Cross,
+          Plus, Location pin, Cloud, Lightning, Tag and Banner. The list is fixed; Photoshop{" "}
+          <code>.csh</code> shape files can&apos;t be imported yet.
+        </p>
+        <p>
+          For the ribbon, choose <strong>Banner</strong>, set the fill to a deep red and drag a
+          wide, flat box across the middle of the star. The Banner has notched ends, so it reads as
+          a ribbon even without shading. The <strong>Tag</strong> shape, with its punched hole, is a
+          good alternative if you want a swing-tag look, and <strong>Speech bubble</strong> works
+          for &ldquo;New!&rdquo; call-outs. Like the polygon, every custom shape is an editable path
+          shape layer, named after the shape.
+        </p>
+
+        <h2>How do I add the price text?</h2>
+        <p>
+          Press <strong>T</strong> for the Type tool, set the font, size and bold in the options
+          bar, and click on the star to type &ldquo;&minus;30%&rdquo;. Text takes the foreground
+          colour, so set that first; dark red on yellow is easy to read at small sizes. Click again
+          on the ribbon for a second text layer with &ldquo;WINTER SALE&rdquo; in white. Both layers
+          stay editable, and the <Link href="/add-text-to-photo">add text to a photo</Link> guide
+          covers fonts and spacing.
+        </p>
+        <p>
+          To line things up, Cmd/Ctrl-click the star and both text layers in the Layers panel, then
+          choose <strong>Layer → Align → Align Horizontal Centers</strong>. With several layers
+          selected, Picstea aligns them to each other, using the box around all of them. Snapping to
+          other layers&apos; centres also helps while you drag with the Move tool (V).
+        </p>
+
+        <h2>How do I style the badge with layer effects?</h2>
+        <p>
+          Double-click the star layer in the Layers panel, or choose{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>. The dialog lists all ten effects
+          on the left; tick one to turn it on and click its name to see its settings. The preview
+          updates on the canvas while you work, and <strong>OK</strong> keeps the whole set as one
+          undo step. For the badge I used three:
+        </p>
+        <ol>
+          <li>
+            <strong>Stroke</strong> with a white colour and a size of about 8 px, position{" "}
+            <strong>Outside</strong>. The white edge keeps the burst readable on a busy product
+            photo.
+          </li>
+          <li>
+            <strong>Satin</strong>, which shades the inside of the shape with soft bands that follow
+            its outline. The default is black in Multiply at 50% opacity, which looks muddy on
+            yellow; drop the opacity to about 20% and raise <strong>Size</strong> until the bands
+            blur into a gentle sheen. On a star the bands follow every point.
+          </li>
+          <li>
+            <strong>Drop Shadow</strong> with the default Multiply blend, a larger{" "}
+            <strong>Size</strong> and a little more distance, so the badge lifts off the photo.
+          </li>
+        </ol>
+        <p>
+          Give the ribbon its own Drop Shadow so it seems to sit on top of the star. If you like the
+          star&apos;s look, click <strong>New Style…</strong> in the dialog to save it; saved styles
+          stay in this browser and apply to any layer later. The{" "}
+          <Link href="/blog/layer-styles-blend-if-and-the-image-menu">
+            layer styles and Blend If post
+          </Link>{" "}
+          goes through every effect in more depth.
+        </p>
+
+        <h2>How do I tilt the badge and export it?</h2>
+        <p>
+          Select all the badge layers and press <strong>Cmd/Ctrl+G</strong> to group them. With the
+          group selected, press <strong>Cmd/Ctrl+T</strong> for Free Transform and drag outside a
+          corner to rotate, or type an angle such as &minus;12 in the &deg; field of the Properties
+          panel&apos;s Transform section. Shapes and text stay sharp because Picstea redraws them
+          from their paths.
+        </p>
+        <p>
+          Then choose <strong>Image → Trim…</strong> to cut away the empty transparent border, and{" "}
+          <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E), pick <strong>PNG</strong> and click{" "}
+          <strong>Export</strong>. PNG keeps the transparent background. To use the badge on a
+          product photo, open the photo and choose{" "}
+          <strong>File → Place → Place Image as Layer…</strong> with the PNG, or use{" "}
+          <strong>Place Embedded…</strong> to bring it in as a smart object you can resize without
+          losing quality. Save the badge itself with <strong>File → Save Project As…</strong> as a{" "}
+          <code>.picstea</code> file so the shapes and text stay editable for the next sale.
+        </p>
+
+        <h2>How does this compare with Photoshop?</h2>
+        <p>
+          Recent Photoshop versions have a separate Star tool with a number of points plus inner and
+          outer radius settings, in the options and on the canvas. Picstea folds the star into the
+          Polygon option with one Star percentage, which covers the same range of starbursts with
+          fewer controls but without on-canvas handles for the points. Photoshop also ships a much
+          larger custom shape library and lets you load more; Picstea has its 17 shapes and the Pen
+          tool for anything else. The Layer Style dialog has the same ten effects with
+          Photoshop&apos;s options, though Picstea&apos;s Satin and Bevel are approximations, and a
+          badge saved as PSD keeps its shapes and styles as editable Photoshop data. The{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> page compares the rest.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I change the number of points after drawing the star?</h3>
+        <p>
+          Not with a field. Sides and Star apply when you drag a new shape, so draw a new one with
+          the settings you want and delete the old layer. Colours and stroke width can be changed on
+          the existing layer in the Properties panel.
+        </p>
+        <h3>Why does my star look like a plain polygon?</h3>
+        <p>
+          The <strong>Star</strong> field is at 0%. Any value above zero pulls the inner corners in;
+          try 15% for a sale burst or 50% for a classic star.
+        </p>
+        <h3>Can I export the badge as SVG?</h3>
+        <p>
+          Yes, <strong>SVG</strong> is one of the formats in the Export dialog, and shapes and text
+          without effects are written as vectors. A layer with effects, like the styled star, goes
+          into the SVG as an embedded PNG image of that layer, so for a styled badge a plain PNG
+          export is usually simpler.
+        </p>
+        <h3>Do I need an account?</h3>
+        <p>
+          No. Picstea runs in your browser without sign-up, and projects are stored on your device.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and draw your first starburst.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
