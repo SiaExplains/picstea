@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.29] — 2026-12-13
+
+### Added
+
+- Blog post **Emboss, Solarize and Wind filters explained**: what Emboss, Solarize, Trace Contour,
+  Wind and Diffuse in Filter → Stylize do, what each setting changes, and how to keep the colour
+  under an embossed layer with a blend mode.
+
 ## [0.50.28] — 2026-12-11
 
 ### Added
