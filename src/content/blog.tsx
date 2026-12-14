@@ -7745,6 +7745,220 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "emboss-solarize-and-wind-filters-explained",
+    title: "Emboss, Solarize and Wind filters explained",
+    description:
+      "What Picstea's Stylize filters do to a photo: Emboss, Solarize, Trace Contour, Wind and Diffuse, what each setting changes, and how to keep the colour.",
+    published: "2026-12-13",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          The Stylize filters in Picstea live under <strong>Filter → Stylize</strong>. Emboss turns
+          a photo into grey relief, as if it were pressed into metal. Solarize flips every colour
+          above mid-grey into its negative, which gives the look of film that was flashed with light
+          while it developed. Trace Contour draws thin lines where the brightness crosses a level
+          you pick, a bit like the lines on a hiking map. Wind drags bright pixels sideways into
+          streaks, and Diffuse shuffles pixels by a couple of pixels so edges look grainy or
+          frosted. Each one works on a pixel layer or a smart object, and the ones with settings
+          show a live preview before you commit.
+        </p>
+        <p>
+          The example in this post is a photo of an old carved wooden door with an iron handle. It
+          has deep grooves, strong shadows and a bright sky reflected in the metal, which gives
+          every filter something to work with. Picstea runs in your browser, so the photo stays on
+          your device and nothing is uploaded.
+        </p>
+        <h2>Where is the Stylize menu, and why is it greyed out?</h2>
+        <p>
+          Open the photo in <EditorLink>the Picstea editor</EditorLink>, select its layer in the
+          Layers panel and choose <strong>Filter → Stylize</strong>. The submenu has eight entries:
+          Diffuse, Emboss, Find Edges, Oil Paint, Solarize, Trace Contour, Wind and Chromatic
+          Aberration. This post covers the five that the blog hasn&apos;t explained yet. Find Edges
+          and Oil Paint are in the{" "}
+          <Link href="/blog/filter-gallery-and-oil-paint-explained">Filter Gallery post</Link>, and
+          Chromatic Aberration shows up in the{" "}
+          <Link href="/blog/make-a-zoom-burst-effect-with-radial-blur">zoom burst post</Link>.
+        </p>
+        <p>
+          Filters only run on a pixel layer or a smart object that isn&apos;t locked, so the menu
+          items are greyed out when a text, shape or adjustment layer is selected. If you have an
+          active selection, the filter changes only the selected area. Every filter you apply is one
+          undo step.
+        </p>
+        <p>
+          Entries with three dots open a dialog: <strong>Diffuse…</strong>, <strong>Emboss…</strong>
+          , <strong>Trace Contour…</strong> and <strong>Wind…</strong>. <strong>Solarize</strong>{" "}
+          has no settings, so it runs as soon as you click it.
+        </p>
+        <h2>Should I filter a copy or a smart object?</h2>
+        <p>
+          On a plain pixel layer, a filter rewrites the pixels. Before trying these, press{" "}
+          <strong>Layer → Duplicate Layer</strong> (Cmd/Ctrl+J) so the original stays underneath.
+          You&apos;ll need that copy for the Emboss trick below anyway.
+        </p>
+        <p>
+          If you&apos;d rather change your mind later, choose{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong> first. Filters then go on
+          as smart filters and appear in the <strong>Smart filters</strong> list in the Properties
+          panel, where you can hide one, open its settings again, move it up or down, or delete it.
+          The <Link href="/docs/smart-objects-and-smart-filters">smart objects docs page</Link> has
+          the details.
+        </p>
+        <h2>How does Emboss work, and how do I keep the colour?</h2>
+        <p>
+          <strong>Filter → Stylize → Emboss…</strong> compares the brightness of each pixel&apos;s
+          neighbours on either side, along the light direction, and writes the difference onto a
+          mid-grey base. Flat areas come out plain grey. Edges that face the light turn lighter and
+          edges that face away turn darker, so the door&apos;s carvings look raised. The dialog has
+          three settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Angle</strong> (−180° to 180°, default 135°) is the direction the light comes
+            from. Turning it by 180° swaps raised and sunken.
+          </li>
+          <li>
+            <strong>Height</strong> (1 to 10 px, default 3) is how far apart the compared pixels
+            are. Low values pick out fine wood grain; high values give thick, soft ridges.
+          </li>
+          <li>
+            <strong>Amount</strong> (1% to 500%, default 100%) scales the contrast of the relief.
+          </li>
+        </ul>
+        <p>
+          Emboss keeps only grey, though transparent areas stay transparent. To get carved relief on
+          top of the original colours, run Emboss on the duplicate layer, then set that layer&apos;s{" "}
+          <strong>Blend</strong> mode in the Properties panel to <strong>Overlay</strong> or{" "}
+          <strong>Hard Light</strong>. Both modes leave mid-grey alone, so only the ridges show, as
+          light and dark edges over the colour below. Lower the layer&apos;s opacity if the effect
+          is too strong. The{" "}
+          <Link href="/blog/layers-and-masks-explained">layers and masks post</Link> explains blend
+          modes if they&apos;re new to you.
+        </p>
+        <h2>What does Solarize do to a photo?</h2>
+        <p>
+          <strong>Filter → Stylize → Solarize</strong> looks at the red, green and blue values of
+          every pixel separately. Any channel brighter than mid-grey is inverted and the rest are
+          left alone. On the door, the dark wood barely changes, while the bright sky in the handle
+          turns dark and its blue shifts toward orange. Because a channel can&apos;t end up above
+          mid-grey after the filter, solarized images look dark and flat.
+        </p>
+        <p>
+          <strong>Image → Auto Contrast</strong> stretches the result back over the full range. It
+          adds a Levels adjustment layer, so you can open it in the Properties panel and tune it
+          further, as the{" "}
+          <Link href="/blog/levels-and-curves-explained">levels and curves post</Link> describes.
+        </p>
+        <h2>How do I draw contour lines with Trace Contour?</h2>
+        <p>
+          <strong>Filter → Stylize → Trace Contour…</strong> turns the layer white and draws a
+          one-pixel line wherever a channel crosses the <strong>Level</strong> you set (0 to 255,
+          default 128). <strong>Edge</strong> chooses which side of the crossing gets the line:{" "}
+          <strong>Upper</strong> (the default) outlines the side brighter than the level,{" "}
+          <strong>Lower</strong> the side darker than it.
+        </p>
+        <p>
+          The filter checks each colour channel on its own, so lines come out coloured where only
+          one or two channels cross the level. A line where only red crosses is cyan, for example.
+          On the door, a level below the default leaves the mid-tone panels empty and outlines only
+          the darker grooves. For black lines only, add{" "}
+          <strong>Layer → New Adjustment Layer → Black &amp; White</strong> above the traced layer.
+          Try a few levels with the preview on: moving it by 20 or 30 can change the drawing a lot.
+        </p>
+        <h2>How do I add streaks with Wind?</h2>
+        <p>
+          <strong>Filter → Stylize → Wind…</strong> finds bright pixels and pulls streaks of their
+          colour across the darker pixels next to them. It only ever lightens, so dark areas stay
+          clean behind the trails. <strong>Method</strong> picks the style:
+        </p>
+        <ul>
+          <li>
+            <strong>Wind</strong> makes short streaks from almost every bright edge.
+          </li>
+          <li>
+            <strong>Blast</strong> makes longer, stronger streaks.
+          </li>
+          <li>
+            <strong>Stagger</strong> starts streaks from only a few bright pixels, so they come out
+            sparse and uneven.
+          </li>
+        </ul>
+        <p>
+          <strong>Direction</strong> is <strong>From the right</strong> or{" "}
+          <strong>From the left</strong>. Wind only blows sideways. For vertical streaks, such as
+          light dripping down the door, choose{" "}
+          <strong>Image → Image Rotation → 90° Clockwise</strong>, run Wind, then turn the image
+          back with <strong>90° Counter-Clockwise</strong>. The streaks are random, but the result
+          you get on <strong>OK</strong> matches the preview you saw in the dialog.
+        </p>
+        <h2>What is Diffuse for?</h2>
+        <p>
+          <strong>Filter → Stylize → Diffuse…</strong> gives each pixel the colour of a random
+          neighbour up to 2 pixels away. On a large photo it is subtle: edges get a rough, sandy
+          look, a bit like seeing the door through frosted glass. <strong>Mode</strong> has four
+          options:
+        </p>
+        <ul>
+          <li>
+            <strong>Normal</strong> accepts any neighbour.
+          </li>
+          <li>
+            <strong>Darken only</strong> keeps the change only when the neighbour is darker, so dark
+            edges spread.
+          </li>
+          <li>
+            <strong>Lighten only</strong> does the opposite and spreads bright edges.
+          </li>
+          <li>
+            <strong>Anisotropic</strong> tries four neighbours and takes the one closest in
+            brightness, which roughens edges less and keeps them readable.
+          </li>
+        </ul>
+        <p>
+          To make it stronger, repeat it. <strong>Filter → Last Filter</strong>{" "}
+          (Cmd/Ctrl+Option/Alt+F) runs Diffuse again with the same mode on a pixel layer, and each
+          run scatters the pixels a little further.
+        </p>
+        <h2>Can I apply the same Stylize look to many photos?</h2>
+        <p>
+          Yes. Filters are recorded in actions, so you can record Duplicate Layer, Emboss and the
+          blend mode change once and play them on other images, or run the action over a folder of
+          files with Batch. The{" "}
+          <Link href="/blog/record-actions-and-batch-process-images">actions and batch post</Link>{" "}
+          walks through it, and the <Link href="/docs/filters">filters docs page</Link> lists every
+          filter in each submenu.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Does Picstea have Extrude or Tiles in the Stylize menu?</h3>
+        <p>
+          No. Picstea&apos;s Stylize submenu has Diffuse, Emboss, Find Edges, Oil Paint, Solarize,
+          Trace Contour, Wind and Chromatic Aberration. Glowing Edges is in the Filter Gallery
+          instead.
+        </p>
+        <h3>Why is my embossed photo grey?</h3>
+        <p>
+          Emboss always outputs grey relief. Run it on a copy of the layer and set the copy&apos;s
+          blend mode to Overlay or Hard Light to see the relief over the original colours.
+        </p>
+        <h3>Can I change a Stylize filter after applying it?</h3>
+        <p>
+          Only on a smart object. Convert the layer first, and the filter appears in the Smart
+          filters list in the Properties panel, where you can edit, hide, reorder or delete it. On a
+          pixel layer, use undo.
+        </p>
+        <h3>Is my photo uploaded when I use these filters?</h3>
+        <p>
+          No. The filters run in your browser, in a background worker, and Picstea has no server
+          that receives images.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Emboss on a photo with some texture in it.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
