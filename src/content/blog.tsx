@@ -7959,6 +7959,198 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "blur-sharpen-and-smudge-tools-explained",
+    title: "Blur, Sharpen and Smudge tools explained",
+    description:
+      "How Picstea's Blur, Sharpen and Smudge brushes work, what Strength and Size change, when a filter is the better choice, and how Photoshop and GIMP compare.",
+    published: "2026-12-14",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          The Blur tool softens the pixels you paint over, the Sharpen tool makes their edges
+          crisper, and the Smudge tool drags colour along the direction of your stroke. In Picstea
+          they are one tool: press R, then choose <strong>Blur</strong>, <strong>Sharpen</strong> or{" "}
+          <strong>Smudge</strong> in the options bar, or press Shift+R to cycle through them. Each
+          has a <strong>Size</strong>, a <strong>Hardness</strong> and a <strong>Strength</strong>.
+          They suit small, local fixes. For the whole photo, a filter from the Filter menu is
+          quicker and easier to control.
+        </p>
+        <p>
+          My example is a photo of a bowl of ramen for a small restaurant&apos;s menu. The
+          chopsticks and the egg in front are a little soft, a bottle of soy sauce at the back edge
+          is sharper than I&apos;d like, and there is a hard line where I patched the tablecloth
+          earlier. The photo stays on your device the whole time, because Picstea runs in the
+          browser and nothing is uploaded.
+        </p>
+
+        <h2>Where is the tool and what are its options?</h2>
+        <p>
+          Press R, or right-click or hold the toolbar button to open the flyout with Blur, Sharpen
+          and Smudge. The options bar shows:
+        </p>
+        <ul>
+          <li>
+            <strong>Focus mode</strong>: <strong>Blur</strong>, <strong>Sharpen</strong> or{" "}
+            <strong>Smudge</strong>. Blur is the default.
+          </li>
+          <li>
+            <strong>Size</strong>, from 1 to 1000 px, starting at 40 px. [ and ] change it while you
+            work.
+          </li>
+          <li>
+            <strong>Hardness</strong>, from 0 to 100%, starting at 0, a fully soft edge.
+          </li>
+          <li>
+            <strong>Strength</strong>, from 1 to 100%, starting at 50%.
+          </li>
+        </ul>
+        <p>
+          The tool paints on the active pixel layer. If a selection is active, only the selected
+          area changes, which is handy when the brush is bigger than the thing you want to touch.
+        </p>
+
+        <h2>How strong is the Blur tool?</h2>
+        <p>
+          Picstea makes a blurred copy of the layer close to a Gaussian blur and mixes it in where
+          you paint. Strength sets the mix: at 100% the painted pixels take on the blurred copy
+          fully, and at 50% they move halfway. The blur radius grows with the brush. It is about a
+          twelfth of the Size, at least 1 px and at most 8 px, so the default 40 px brush blurs by
+          about 3 px, and any brush of roughly 90 px or more reaches the 8 px limit.
+        </p>
+        <p>
+          Within one stroke the effect never goes past the Strength you set, so scrubbing back and
+          forth without letting go adds nothing. Release the mouse and paint again to blur the
+          result further. For the soy sauce bottle I used a 120 px brush at 100% and painted four or
+          five separate strokes until its label stopped catching the eye. Blur softens transparency
+          too, so on a cut-out it also feathers the edge.
+        </p>
+        <p>
+          If you want the whole background out of focus, the brush is slow work. Select the
+          background and use <strong>Filter → Blur → Gaussian Blur…</strong> instead, or follow the{" "}
+          <Link href="/blur-background">blur background guide</Link>.
+        </p>
+
+        <h2>What does the Sharpen tool do?</h2>
+        <p>
+          Sharpen works like a small unsharp mask painted by hand. It compares each pixel with the
+          same blurred copy the Blur tool uses and pushes it away from that copy, which raises the
+          contrast along edges. The radius follows the brush size in the same way. Strength sets how
+          much of the sharpened result you get, and again one stroke never goes past it.
+        </p>
+        <p>
+          On the ramen I sharpened the tips of the chopsticks and the edge of the egg with a 30 px
+          brush at about 30%. Sharpening goes wrong fast: light halos appear along dark edges and
+          any noise turns gritty. Low Strength and a second stroke are easier to judge than one
+          strong pass. Sharpen changes colour only and leaves transparency alone, so painting along
+          the border of a cut-out doesn&apos;t add a bright fringe.
+        </p>
+        <p>
+          For a whole photo, <strong>Filter → Sharpen → Unsharp Mask…</strong> gives you Amount,
+          Radius and Threshold with a live preview. The{" "}
+          <Link href="/sharpen-image">sharpen image guide</Link> covers that route.
+        </p>
+
+        <h2>How does Smudge move colour?</h2>
+        <p>
+          When you press down, Smudge picks up the colours under the tip. As you drag, it lays them
+          down along the path and slowly takes on the colours it passes over, like a finger in wet
+          paint. Strength sets how far the colour travels. At 100% the starting colour is dragged
+          all the way along the stroke; at lower values it fades sooner and the smear is shorter.
+          Smudge moves transparency as well as colour, so dragging from an empty area into a shape
+          pulls a gap into it.
+        </p>
+        <p>
+          The patched tablecloth had a straight seam between two slightly different whites. A 60 px
+          soft brush at 40%, dragged across the seam in short strokes, blended it so it no longer
+          reads as a line. Smudge is also good for pulling a stray hair back into a hairline, or for
+          blending painted colours in a sky. It smears texture, so on a detailed area such as skin
+          or fabric the clone or healing tools usually give a cleaner result.
+        </p>
+
+        <h2>How do I keep the original safe?</h2>
+        <p>
+          All three modes paint directly into the pixels. Before you start, press Cmd/Ctrl+J (
+          <strong>Layer → Duplicate Layer</strong>) and work on the copy. Click the eye on the copy
+          in the Layers panel to compare, lower its opacity if you went too far, or delete it and
+          start over. Each stroke is one undo step, so Cmd/Ctrl+Z takes back exactly one stroke, and
+          the History panel lets you jump back several at once.
+        </p>
+
+        <h2>How does this compare with Photoshop and GIMP?</h2>
+        <p>
+          In Photoshop, Blur, Sharpen and Smudge are three separate tools with a blend Mode,
+          Strength and a <strong>Sample All Layers</strong> option. Adobe&apos;s help says the
+          Sharpen effect builds with each stroke, and the tool has a <strong>Protect Detail</strong>{" "}
+          option to reduce artifacts. Its Smudge tool has <strong>Finger Painting</strong>, which
+          starts each stroke with the foreground colour instead of the colour under the pointer.
+          Picstea has no blend mode, no Protect Detail and no Finger Painting, and it only reads the
+          active layer. To blur or smudge what several layers show together, merge them first or
+          work on a merged copy.
+        </p>
+        <p>
+          GIMP has a Blur / Sharpen tool under <strong>Tools → Paint Tools → Blur / Sharpen</strong>{" "}
+          (Shift+U) with a <strong>Convolve Type</strong> option and a <strong>Rate</strong> that
+          builds up with repeated passes; holding Ctrl switches between blur and sharpen. Its Smudge
+          tool (S) has Rate, <strong>Flow</strong>, which mixes in the foreground colour, and{" "}
+          <strong>No erasing effect</strong>, and GIMP 3 adds <strong>Sample merged</strong>.
+          Picstea has no modifier key to flip modes; press Shift+R or click the mode. The{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> and{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> pages compare the editors more
+          broadly.
+        </p>
+
+        <h2>What are the limits?</h2>
+        <ul>
+          <li>
+            The tool works on pixel layers only. On a text, shape or smart object layer Picstea
+            tells you so; choose <strong>Layer → Rasterize Layer</strong> first or paint on a
+            duplicate. Locked and hidden layers can&apos;t be painted.
+          </li>
+          <li>There is no pen pressure, so the only controls are Strength and repeated strokes.</li>
+          <li>
+            Retouching strokes aren&apos;t recorded in actions, so they can&apos;t be batched.
+          </li>
+        </ul>
+        <p>
+          The <Link href="/docs/retouching">retouching guide</Link> lists the other tools in the
+          group, and the{" "}
+          <Link href="/blog/dodge-burn-and-sponge-tools-explained">
+            Dodge, Burn and Sponge explainer
+          </Link>{" "}
+          covers the tool next to this one.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Why doesn&apos;t painting over the same spot blur it more?</h3>
+        <p>
+          Within one stroke the effect stops at the Strength you set. Let go of the mouse and paint
+          another stroke to blur or sharpen further.
+        </p>
+        <h3>Can the Sharpen tool fix a blurry photo?</h3>
+        <p>
+          It can make slightly soft edges look crisper, but it can&apos;t bring back detail the
+          camera never recorded. On a badly out-of-focus photo it mostly adds harshness.
+        </p>
+        <h3>Should I use the Blur tool or the Gaussian Blur filter?</h3>
+        <p>
+          Use the brush for small spots such as a distracting highlight or a busy corner. For a
+          large area, a selection and <strong>Filter → Blur → Gaussian Blur…</strong> is faster and
+          gives an even result. On a smart object the filter stays editable as a smart filter.
+        </p>
+        <h3>Does Smudge work on an empty layer?</h3>
+        <p>
+          Smudge only moves pixels that are already on the layer, so on a fully transparent layer
+          there is nothing to drag. Paint some colour first or work on the photo layer.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink>, press R and try a few soft strokes on your next
+          photo.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
