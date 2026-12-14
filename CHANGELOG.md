@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.30] — 2026-12-14
+
+### Added
+
+- Blog post **Blur, Sharpen and Smudge tools explained**: the options of the Blur, Sharpen and Smudge
+  tool, how Strength and Size set the effect, when a Blur or Sharpen filter works better, and how
+  Photoshop and GIMP compare.
+
 ## [0.50.29] — 2026-12-13
 
 ### Added
