@@ -7561,6 +7561,190 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "expand-contract-and-transform-a-selection",
+    title: "Expand, Contract and Transform a Selection",
+    description:
+      "Change a selection after you draw it in Picstea: Expand, Contract, Feather, Transform Selection, Reselect, Edit → Stroke and Crop to Selection, step by step.",
+    published: "2026-12-11",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          In Picstea you change a selection after drawing it from the <strong>Select</strong> menu.{" "}
+          <strong>Select → Modify → Expand…</strong> and <strong>Contract…</strong> move the edge
+          out or in by a number of pixels, <strong>Feather…</strong> softens it, and{" "}
+          <strong>Select → Transform Selection</strong> gives the outline handles so you can move,
+          scale and rotate it without touching any pixels. If you deselect by accident,{" "}
+          <strong>Select → Reselect</strong> (<strong>Cmd/Ctrl+Shift+D</strong>) brings the last
+          outline back. Once the selection is right, <strong>Edit → Stroke…</strong> paints a line
+          along its edge and <strong>Image → Crop to Selection</strong> crops the canvas to it.
+        </p>
+        <p>
+          My example is a set of photos for selling a used camera online. One photo needs a red ring
+          around a scratch on the top plate so buyers can see it, and another needs a tight crop of
+          the lens. All of it happens in your browser: the photos stay on your device and nothing is
+          uploaded.
+        </p>
+        <h2>How do I fit an oval selection to something that&apos;s tilted?</h2>
+        <p>
+          The scratch runs diagonally, and the Elliptical Marquee only draws ovals that are level.
+          Press <strong>M</strong> for the marquee (<strong>Shift+M</strong> switches between
+          rectangle and ellipse) and drag an oval roughly the size of the scratch. Hold Alt to draw
+          from the centre if that&apos;s easier.
+        </p>
+        <p>
+          Then choose <strong>Select → Transform Selection</strong>. A box with handles appears
+          around the selection, the same handles Free Transform uses. Drag inside the box to move
+          the outline, drag a handle to scale it, and drag just outside a corner to rotate it. Hold
+          Shift while scaling to keep the proportions, Alt to scale from the centre, and Shift while
+          rotating to step in 15° increments. Press <strong>Enter</strong> to apply or{" "}
+          <strong>Esc</strong> to cancel. Only the marching ants move, and the whole transform is
+          one undo step.
+        </p>
+        <h2>How do I make a selection bigger or smaller by an exact amount?</h2>
+        <p>
+          I wanted a small gap between the ring and the scratch. With the oval still active, choose{" "}
+          <strong>Select → Modify → Expand…</strong> and type a value in <strong>By (px)</strong>. I
+          used 15. <strong>Contract…</strong> works the other way and pulls the edge in. Both accept
+          1 to 250 pixels.
+        </p>
+        <p>
+          Picstea grows and shrinks the edge with a square radius. On a straight-sided selection
+          that makes no visible difference; on a large expand around a small round shape, the result
+          leans slightly towards a rounded square. For a big change to an oval, drawing a new oval
+          or using Transform Selection keeps the shape cleaner.
+        </p>
+        <p>
+          Contract has one behaviour worth knowing: the canvas edge doesn&apos;t count as an edge.
+          After <strong>Select → All</strong>, Contract leaves the selection the same size. If
+          Contract eats the whole selection, Picstea tells you that nothing is left selected.
+        </p>
+        <h2>How do I draw a ring around a selection?</h2>
+        <p>
+          Edit → Stroke paints pixels, so it needs a pixel layer. Choose{" "}
+          <strong>Layer → New → New Layer</strong> (<strong>Cmd/Ctrl+Shift+N</strong>) so the ring
+          sits on its own layer above the photo. Keep that layer active and choose{" "}
+          <strong>Edit → Stroke…</strong>. The dialog has three settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Width (px)</strong>: a whole number from 1 to 250. The default is 3.
+          </li>
+          <li>
+            <strong>Colour</strong>: the foreground colour to start with. I picked a bright red.
+          </li>
+          <li>
+            <strong>Location</strong>: <strong>Inside</strong>, <strong>Center</strong> or{" "}
+            <strong>Outside</strong> the edge. Center is the default and splits the width across the
+            edge.
+          </li>
+        </ul>
+        <p>
+          I used 8 px, Center. The stroke is ordinary pixels on the new layer, so you can lower the
+          layer&apos;s opacity or erase part of it later. Because it lives on its own layer, hiding
+          that layer gives you the clean photo back. If you&apos;d rather have an outline that stays
+          editable, the Stroke effect in the Layer Style dialog works on a layer&apos;s content
+          instead of a selection.
+        </p>
+        <h2>How do I get a selection back after deselecting?</h2>
+        <p>
+          I pressed <strong>Cmd/Ctrl+D</strong> too early and lost the oval. Choose{" "}
+          <strong>Select → Reselect</strong> or press <strong>Cmd/Ctrl+Shift+D</strong>. Picstea
+          remembers the last selection you deselected in each open document, and Reselect puts it
+          back as an undoable step.
+        </p>
+        <p>
+          Reselect is only available while nothing is selected, it brings back the outline from your
+          last Deselect (not older ones), and it won&apos;t run if the canvas size has changed
+          since, because the outline would no longer line up. Selections are also not saved with a
+          project, so Reselect doesn&apos;t survive a reload. To keep a selection longer, choose{" "}
+          <strong>Layer → Raster Mask → Add Layer Mask</strong> while it&apos;s active, or turn it
+          into a path with <strong>Select → Make Work Path from Selection…</strong>.
+        </p>
+        <h2>How do I select exactly what&apos;s on a layer?</h2>
+        <p>
+          For the lens close-up I had already cut the lens onto its own layer. Choose{" "}
+          <strong>Select → Select Pixels</strong>, or right-click the layer in the Layers panel and
+          pick <strong>Select Pixels</strong>. Picstea selects the layer&apos;s pixels by their
+          transparency: solid pixels are fully selected and semi-transparent ones partly. The
+          layer&apos;s opacity, blend mode and effects are ignored, so a faded layer still gives a
+          solid selection.
+        </p>
+        <p>
+          From there, Expand and Contract are useful in both directions. A 2 px Contract before a
+          Hue/Saturation adjustment keeps the change off the soft fringe of a cut-out. An Expand
+          followed by <strong>Edit → Fill with Foreground</strong> (Shift+F5) on a layer underneath
+          gives a solid backing shape that follows the subject.
+        </p>
+        <h2>How do I crop the canvas to a selection?</h2>
+        <p>
+          For the lens shot I drew a rectangle around the lens, used{" "}
+          <strong>Select → Modify → Expand…</strong> by 40 px to leave some breathing room, and
+          chose <strong>Image → Crop to Selection</strong>. The canvas is cropped to the rectangle
+          that encloses the selection, so an oval or a lasso shape gives a rectangular crop. The
+          selection is cleared afterwards.
+        </p>
+        <p>
+          Cropping this way moves the layers instead of cutting them, so the parts outside the new
+          canvas are still there. <strong>Image → Reveal All</strong> grows the canvas back until
+          every layer fits. Crop to Selection and the Modify commands can also be recorded as action
+          steps, which is handy for cropping a series of photos the same way; the{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions docs</Link> explain how to
+          record and batch them.
+        </p>
+        <h2>What do Grow and Similar do?</h2>
+        <p>
+          These two select by colour. <strong>Select → Grow</strong> adds neighbouring pixels whose
+          colour matches colours already in the selection; <strong>Select → Similar</strong> adds
+          matching pixels anywhere in the image. Both use the Magic Wand&apos;s{" "}
+          <strong>Tolerance</strong> and sample-all-layers setting from its options bar, so set
+          those first.
+        </p>
+        <p>
+          If you&apos;re coming from GIMP, the names are easy to mix up. GIMP&apos;s{" "}
+          <strong>Select → Grow</strong> and <strong>Shrink</strong> change the edge by a number of
+          pixels, which is what Expand and Contract do in Picstea. The{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> page covers other differences.
+        </p>
+        <h2>What&apos;s missing compared with Photoshop?</h2>
+        <p>
+          Photoshop&apos;s Select → Modify menu also has <strong>Border</strong>, which turns a
+          selection into a band along its edge, and <strong>Smooth</strong>. Picstea&apos;s Modify
+          submenu has Feather, Expand and Contract only. For a visible band, Edit → Stroke on an
+          empty layer gets you the same pixels in one step. Quick Mask and Refine Edge are planned
+          but not in Picstea yet, and selections aren&apos;t saved in project files. The{" "}
+          <Link href="/docs/selections">selections docs</Link> list every selection tool, and the{" "}
+          <Link href="/photoshop-alternative">Photoshop comparison</Link> covers what else differs.
+        </p>
+        <h2>Questions people ask</h2>
+        <h3>Does Transform Selection move the pixels too?</h3>
+        <p>
+          No, only the outline. To move or scale the selected pixels, use{" "}
+          <strong>Edit → Free Transform</strong> (<strong>Cmd/Ctrl+T</strong>) on a pixel layer
+          while the selection is active.
+        </p>
+        <h3>Why is Edit → Stroke greyed out?</h3>
+        <p>
+          It needs an active selection and an unlocked pixel layer. Text, shape, smart object and
+          adjustment layers can&apos;t take a stroke, so add a new layer first.
+        </p>
+        <h3>What&apos;s the difference between Feather and Expand?</h3>
+        <p>
+          Feather softens the edge so it fades over the radius you set (Shift+F6 opens it). Expand
+          keeps the edge as it is and moves it outward. You can use both, Expand first.
+        </p>
+        <h3>Is there a keyboard shortcut for Expand or Contract?</h3>
+        <p>
+          Not yet. Feather has Shift+F6 and Reselect has Cmd/Ctrl+Shift+D; Expand, Contract and
+          Transform Selection are in the Select menu.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try it on your next selection.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

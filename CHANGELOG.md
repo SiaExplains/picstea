@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.28] — 2026-12-11
+
+### Added
+
+- Blog post **Expand, Contract and Transform a Selection**: Select → Modify, Transform Selection,
+  Reselect, Select Pixels, Edit → Stroke and Crop to Selection, with how GIMP and Photoshop name
+  the same commands.
+
 ## [0.50.27] — 2026-12-10
 
 ### Added
