@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.31] — 2026-12-15
+
+### Added
+
+- Blog post **Put a product photo on a pure white background**: correcting the colour with Auto Color,
+  selecting the backdrop with the Magic Wand, Select → Grow and the Polygonal Lasso, Layer via Copy,
+  cleaning the edge with the Background Eraser, a white fill layer, and how remove.bg (now Canva) and
+  Photoshop compare.
+
 ## [0.50.30] — 2026-12-14
 
 ### Added
