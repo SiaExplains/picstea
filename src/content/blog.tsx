@@ -8151,6 +8151,204 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "product-photo-on-a-white-background",
+    title: "Put a product photo on a pure white background",
+    description:
+      "How to cut a product out of a grey backdrop in Picstea and set it on pure white, using Auto Color, the Magic Wand, Polygonal Lasso and Background Eraser.",
+    published: "2026-12-15",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To put a product on a pure white background in Picstea, select the backdrop with the Magic
+          Wand and the Polygonal Lasso, copy the product to its own layer with{" "}
+          <strong>Layer → New → Layer via Copy</strong>, clean the leftover edge with the Background
+          Eraser, and put a white fill layer underneath. Fix the colour first with{" "}
+          <strong>Image → Auto Color</strong>, square the canvas with{" "}
+          <strong>Image → Canvas Size…</strong>, and export a JPEG. Picstea has no one-click AI
+          background remover, so you make the cut-out yourself, which on a plain backdrop takes a
+          few minutes.
+        </p>
+        <p>
+          My example is a handmade ceramic mug for a small online shop. I shot it by a window on a
+          sheet of light grey card, and the photo came out slightly blue. The mug has a straight
+          base, a round body and a handle with grey showing through the gap. The photo stays on your
+          device the whole time, because Picstea runs in the browser and nothing is uploaded.
+        </p>
+
+        <h2>How do I fix the colour cast first?</h2>
+        <p>
+          Open the photo in the <EditorLink>editor</EditorLink> and choose{" "}
+          <strong>Image → Auto Color</strong>. Picstea reads the histogram, ignores the darkest and
+          lightest 0.1% of pixels, stretches each colour channel and sets each channel&apos;s
+          midtone so the average colour becomes neutral grey. You get a Levels adjustment layer
+          called &quot;Auto Color&quot; at the top of the Layers panel, which you can change in the
+          Properties panel or hide later. If the photo already uses the full range, Picstea says so
+          and adds nothing.
+        </p>
+        <p>
+          On my mug the blue cast went and the glaze looked right again. Auto Color only moves the
+          input points and midtones of Levels and leaves the output points alone, so pure white
+          stays pure white once the white background goes in under it.
+        </p>
+
+        <h2>How do I select the backdrop?</h2>
+        <p>
+          Click the photo layer in the Layers panel first. The selection tools read the active
+          layer, and right now that is the Auto Color layer.
+        </p>
+        <p>
+          Press W for the <strong>Magic Wand</strong>. It starts at a <strong>Tolerance</strong> of
+          32 (0 to 255) with <strong>Contiguous</strong> on and <strong>Sample all layers</strong>{" "}
+          off. Click the grey card and the wand selects connected pixels close to that colour. Hold
+          Shift and click any parts it missed.
+        </p>
+        <p>
+          <strong>Select → Grow</strong> adds neighbouring pixels close in colour to the selection,
+          using the wand&apos;s Tolerance and Sample all layers settings.{" "}
+          <strong>Select → Similar</strong> does the same across the whole image, connected or not,
+          which picked up the grey inside the handle for me. If Grow spills onto the product, undo,
+          lower the wand&apos;s Tolerance and try again.
+        </p>
+
+        <h2>When is the Polygonal Lasso better?</h2>
+        <p>
+          The base of the mug sits in a soft shadow, and the wand either stops short of it or eats
+          into the base. Press Shift+L until the <strong>Polygonal Lasso</strong> is active, or
+          right-click the lasso button and pick it from the flyout.
+        </p>
+        <p>
+          Hold Shift for the first click so the shape adds to the selection (Alt subtracts), then
+          click once at each corner along the base. Close the shape by clicking the first point,
+          double-clicking or pressing Enter. Backspace removes the last point and Escape cancels the
+          shape.
+        </p>
+        <p>
+          Then choose <strong>Select → Inverse</strong> (Cmd/Ctrl+Shift+I) so the selection covers
+          the mug. The <Link href="/docs/selections">selections guide</Link> lists every selection
+          tool, and{" "}
+          <Link href="/blog/expand-contract-and-transform-a-selection">
+            Expand, Contract and Transform a Selection
+          </Link>{" "}
+          shows how to pull the edge in by a pixel or two before you copy.
+        </p>
+
+        <h2>How do I lift the product onto its own layer?</h2>
+        <p>
+          Choose <strong>Layer → New → Layer via Copy</strong>, or press Cmd/Ctrl+J while the
+          selection is active. Picstea copies the selected pixels to a new layer in the same place,
+          named after the photo layer with &quot;copy&quot; on the end. Click the eye on the
+          original to hide it. The original stays there if you need to select again.
+        </p>
+
+        <h2>How do I clean up the leftover edge?</h2>
+        <p>
+          A thin grey rim usually survives along the body and in the corners of the handle. Switch
+          to the <strong>Background Eraser</strong> with Shift+E, or right-click the eraser button
+          and pick it from the flyout, and make sure the copy layer is active. Its options are:
+        </p>
+        <ul>
+          <li>
+            <strong>Size</strong>, from 1 to 1000 px, starting at 40 px.
+          </li>
+          <li>
+            <strong>Hardness</strong>, from 0 to 100%, starting at 80%.
+          </li>
+          <li>
+            <strong>Tolerance</strong>, from 0 to 255, starting at 40.
+          </li>
+        </ul>
+        <p>
+          When you press down, the tool takes the colour under that first spot. For the rest of the
+          stroke it makes pixels close to that colour transparent and leaves everything else under
+          the brush alone. Tolerance is the largest difference allowed in any one channel, and
+          colours just past it fade out partly instead of leaving a hard fringe.
+        </p>
+        <p>
+          Start each stroke on the grey and run the brush along the edge; the glaze is far enough
+          from grey to stay. The sample is taken once per stroke, so lift the mouse and start again
+          where the leftover colour changes. I used a 25 px brush at the default Tolerance for the
+          rim and about 60 for the darker grey in the handle. The tool works on pixel layers only,
+          and each stroke is one undo step.
+        </p>
+
+        <h2>How do I add the pure white background?</h2>
+        <p>
+          Press D to reset the colours to black and white, then X to swap them so white is the
+          foreground colour. Choose <strong>Layer → New → New Fill Layer</strong>. Picstea adds it
+          above the active layer, so drag it below the copy in the Layers panel. A fill layer always
+          covers the whole canvas, including space you add later.
+        </p>
+        <p>
+          If the mug looks pasted on, double-click its layer to open the Layer Style dialog and add
+          a soft <strong>Drop Shadow</strong>.
+        </p>
+
+        <h2>How do I make it square and export it?</h2>
+        <p>
+          My photo was 3000 × 2000 px. <strong>Image → Canvas Size…</strong> with Width and Height
+          set to 3000 and the centre <strong>Anchor</strong> gives a square with the mug in the
+          middle, and the fill layer grows with it. Tick{" "}
+          <strong>Relative (add to the current size)</strong> to type how much to add instead.{" "}
+          <strong>Image → Image Size…</strong> scales the document down afterwards if you need a
+          smaller file.
+        </p>
+        <p>
+          Then use <strong>File → Export As…</strong> and pick JPEG. Quality starts at 90%. JPEG has
+          no transparency, so the white is part of the file. For a cut-out you can reuse, hide the
+          fill layer and export a PNG too; the{" "}
+          <Link href="/make-background-transparent">transparent background guide</Link> covers that
+          version.
+        </p>
+
+        <h2>How does this compare with remove.bg, Canva and Photoshop?</h2>
+        <p>
+          Canva&apos;s help centre says that as of 1 December 2026 remove.bg&apos;s background
+          removal moved to Canva, and its self-serve API stopped taking requests that day. It now
+          lives on as Canva&apos;s Background Remover, which Canva says is included with paid plans
+          and which works on images in your Canva account. Picstea has nothing like it. The{" "}
+          <Link href="/canva-alternative">Canva alternative</Link> page compares the two editors
+          more broadly.
+        </p>
+        <p>
+          Photoshop&apos;s Background Eraser has Sampling, Limits and Tolerance settings and a{" "}
+          <strong>Protect Foreground Color</strong> option, according to Adobe&apos;s help.
+          Picstea&apos;s always samples at the start of the stroke, has only Tolerance, and has no
+          Protect Foreground Color, so with a product close in colour to its backdrop you will rely
+          on the lasso more. The <Link href="/photoshop-alternative">Photoshop alternative</Link>{" "}
+          page has the wider comparison.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Does Picstea have a one-click background remover?</h3>
+        <p>
+          No. There is no AI subject detection, and Object Selection is still planned. You have the
+          Magic Wand, Color Range, the lassos and the Background Eraser, which work best on a plain
+          backdrop.
+        </p>
+        <h3>Will the Auto Color layer tint my white background?</h3>
+        <p>
+          No, pure white stays pure white under it. To limit it to the product, move it directly
+          above the product layer and choose <strong>Layer → Create Clipping Mask</strong>.
+        </p>
+        <h3>Why did the Background Eraser remove part of my product?</h3>
+        <p>
+          Either the stroke started on the product or the Tolerance is too high for a product close
+          in colour to the backdrop. Undo, lower the Tolerance and start the next stroke on the
+          backdrop.
+        </p>
+        <h3>Should I save the JPEG or a project?</h3>
+        <p>
+          Both, if you might come back to it. <strong>File → Save Project As…</strong> keeps every
+          layer in a .picstea file, so you can change the shadow or canvas size and export again.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try it on your next product shot.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
