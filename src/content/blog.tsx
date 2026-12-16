@@ -8349,6 +8349,212 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "maximum-minimum-dither-and-hsb-hsl-filters",
+    title: "Maximum, Minimum, Dither and HSB/HSL explained",
+    description:
+      "What Picstea's Maximum, Minimum, Dither and HSB/HSL filters do, with settings for thickening thin lines in a scan, removing specks and a retro dithered look.",
+    published: "2026-12-16",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Maximum, Minimum, Dither and HSB/HSL sit in Picstea&apos;s <strong>Filter → Other</strong>{" "}
+          submenu. <strong>Maximum</strong> makes every pixel take the lightest value around it,
+          which spreads light areas and thins dark lines. <strong>Minimum</strong> takes the darkest
+          value, which thickens dark lines. <strong>Dither</strong> cuts the image down to a few
+          levels per channel and fakes the missing tones with dot patterns. <strong>HSB/HSL</strong>{" "}
+          stores hue, saturation and brightness in the red, green and blue channels, and converts
+          back. Below I use the first three on one scanned ink drawing with thin lines and dust
+          specks, headed for a two-tone flyer.
+        </p>
+
+        <h2>Where are these filters and how do they apply?</h2>
+        <p>
+          Open the scan in the <EditorLink>editor</EditorLink>, select its layer and choose{" "}
+          <strong>Filter → Other</strong>. The <Link href="/docs/filters">filters guide</Link> lists
+          the rest of the menu. Each of the four opens a dialog with a <strong>Preview</strong>{" "}
+          checkbox, then <strong>Cancel</strong> and <strong>OK</strong>.
+        </p>
+        <p>
+          Filters work on pixel layers. On a pixel layer the result replaces the pixels, as one undo
+          step, and only inside the selection if there is one. Text and shape layers can&apos;t be
+          filtered. On a smart object the filter becomes a smart filter you can change or remove
+          later, so if you want to experiment, choose{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong> first. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects guide</Link> explains how
+          those work. Like the rest of Picstea, all of this runs in your browser and the scan is
+          never uploaded.
+        </p>
+
+        <h2>How do I make thin lines in a scan thicker?</h2>
+        <p>
+          Choose <strong>Filter → Other → Minimum…</strong>. It has two settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Radius</strong>, from 1 to 100 px, starting at 1 px.
+          </li>
+          <li>
+            <strong>Preserve</strong>: <strong>Squareness</strong> (the default) or{" "}
+            <strong>Roundness</strong>.
+          </li>
+        </ul>
+        <p>
+          For each pixel, Minimum looks at the pixels within the radius and keeps the darkest value
+          it finds, separately for red, green and blue. On dark ink over white paper every line
+          grows by the radius on each side, so a radius of 1 adds about 2 px to a line&apos;s width.
+          Try 1 first and check the preview at 100% before going higher; past 2 or 3, small gaps
+          between lines and the insides of letters start to close up.
+        </p>
+        <p>
+          Squareness looks at a square around each pixel and is the faster option, but line ends and
+          curves pick up square corners at larger radii. Roundness uses a disc, so the grown lines
+          keep round ends. For ink drawings I&apos;d pick Roundness whenever the radius is above 1.
+        </p>
+        <p>
+          <strong>Filter → Other → Maximum…</strong> has the same two settings and does the
+          opposite: it keeps the lightest value, so light areas grow and dark lines get thinner. Use
+          it when a scan is too heavy, or on white lines over a dark background, where it thickens
+          them.
+        </p>
+
+        <h2>How do I remove small specks without losing the lines?</h2>
+        <p>
+          Run the two filters one after the other. First <strong>Maximum</strong> with a radius of
+          1: any dark speck or line up to about 2 px wide disappears, and everything thicker gets
+          thinner. Then <strong>Minimum</strong> with the same radius and the same Preserve option:
+          the lines that survived grow back to roughly their old width, and the specks don&apos;t
+          return because nothing is left of them to grow.
+        </p>
+        <p>
+          This also deletes real detail as fine as the specks, such as hairline hatching, so keep
+          the radius at 1 or 2. I work on a duplicate (Cmd/Ctrl+J) and toggle its eye in the Layers
+          panel to compare. Running the pair the other way round, Minimum and then Maximum, fills
+          small light holes in dark areas instead. After a Maximum,{" "}
+          <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Option/Alt+F) repeats the previous filter
+          with the same settings, which helps when you have several pages to clean.
+        </p>
+        <p>
+          Both filters change only the colour channels and leave transparency as it was, so use them
+          on an opaque layer such as a scan, not on a cut-out. They also can&apos;t run on a layer
+          mask, because masks aren&apos;t pixel layers. To grow or shrink a selection by a few
+          pixels, see{" "}
+          <Link href="/blog/expand-contract-and-transform-a-selection">
+            Expand, Contract and Transform a Selection
+          </Link>
+          .
+        </p>
+
+        <h2>How do I give the drawing a retro dithered look?</h2>
+        <p>
+          Choose <strong>Filter → Other → Dither…</strong>. Its settings are:
+        </p>
+        <ul>
+          <li>
+            <strong>Levels per channel</strong>, from 2 to 64, starting at 4.
+          </li>
+          <li>
+            <strong>Pattern</strong>: <strong>Diffusion (Floyd–Steinberg)</strong>,{" "}
+            <strong>Ordered (Bayer)</strong> or <strong>Noise</strong>.
+          </li>
+        </ul>
+        <p>
+          Levels applies to red, green and blue separately. At 2 each channel is either fully on or
+          off, which leaves eight colours: black, white, red, green, blue, cyan, magenta and yellow.
+          At 4 you get 64 colours. Diffusion pushes the rounding error of each pixel onto its
+          neighbours and gives an even, grainy scatter. Ordered uses a repeating 4 × 4 grid and
+          gives the crosshatch look of old computer graphics. Noise adds random variation before
+          rounding.
+        </p>
+        <p>
+          For a true black-and-white result, the layer needs to be grey first. Dither reads the
+          layer&apos;s own pixels and ignores adjustment layers above it, so add{" "}
+          <strong>Image → Adjustments → Black &amp; White…</strong>, then select that adjustment
+          layer and choose <strong>Layer → Merge Down</strong> (Cmd/Ctrl+E) to bake it into the
+          drawing. Now Dither at 2 levels with Diffusion or Ordered gives pure black and white
+          pixels. Noise is the exception: it picks a random value for each channel separately, so
+          even a grey layer comes out with coloured specks.
+        </p>
+        <p>
+          The Noise pattern keeps the same random seed while the dialog is open, so the result
+          matches the preview. Open the dialog again and Noise starts from a new random pattern. If
+          you want hard black and white with no dot pattern at all, Threshold is the tool; see{" "}
+          <Link href="/blog/turn-a-photo-into-a-stencil-with-threshold">
+            Turn a photo into a stencil with Threshold
+          </Link>
+          .
+        </p>
+        <p>
+          Picstea has no GIF export, so save a dithered image as PNG. JPEG compression smears the
+          single-pixel dots.
+        </p>
+
+        <h2>What does HSB/HSL do?</h2>
+        <p>
+          <strong>Filter → Other → HSB/HSL…</strong> has one setting, <strong>Conversion</strong>,
+          with four choices: <strong>RGB to HSB</strong>, <strong>RGB to HSL</strong>,{" "}
+          <strong>HSB to RGB</strong> and <strong>HSL to RGB</strong>. RGB to HSB writes each
+          pixel&apos;s hue into the red channel, its saturation into green and its brightness into
+          blue. The image turns into false colours: greys become shades of blue, and the red channel
+          jumps wherever the hue changes.
+        </p>
+        <p>
+          The idea is to run another filter while the image is in that form, then convert back with
+          the matching choice. A blur at that point softens hue, saturation and brightness rather
+          than red, green and blue. Few people will need it. Picstea has no Channels panel yet, so
+          you can&apos;t filter one of those channels on its own, and the round trip isn&apos;t
+          exact: hue is stored in 256 steps instead of 360 degrees, so colours can shift slightly.
+          Convert back with the same model you converted to; HSB to RGB on an HSL image gives wrong
+          colours.
+        </p>
+
+        <h2>How do these compare with Photoshop and GIMP?</h2>
+        <p>
+          Adobe&apos;s Photoshop Elements help describes Maximum and Minimum the same way: each
+          replaces a pixel&apos;s brightness with the highest or lowest value of the pixels within
+          the radius. The <Link href="/photoshop-alternative">Photoshop alternative</Link> page
+          covers the wider differences.
+        </p>
+        <p>
+          GIMP keeps its Dither filter under <strong>Colors → Dither…</strong>. It has separate
+          level sliders for red, green, blue and alpha and more methods, among them Floyd–Steinberg,
+          Bayer, random, arithmetic and blue noise, plus a seed you can change. Picstea&apos;s
+          Dither has one level setting for all three colour channels, three patterns, and leaves
+          alpha alone. The <Link href="/gimp-alternative">GIMP alternative</Link> page compares the
+          two editors more broadly.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Which one thickens black lines, Maximum or Minimum?</h3>
+        <p>
+          Minimum. It keeps the darkest value within the radius, so dark lines spread. Maximum keeps
+          the lightest value and thins them.
+        </p>
+        <h3>Can I undo a filter or change it later?</h3>
+        <p>
+          Each filter is one undo step (Cmd/Ctrl+Z). To change the settings later, convert the layer
+          to a smart object before filtering, and the filter is added as a smart filter.
+        </p>
+        <h3>Why does my dithered image have coloured dots?</h3>
+        <p>
+          Either the layer still has colour, or you chose the Noise pattern, which varies each
+          channel on its own. Merge a Black &amp; White adjustment into the layer and use Diffusion
+          or Ordered at 2 levels.
+        </p>
+        <h3>Can I use these filters in an action or batch?</h3>
+        <p>
+          Yes. Filters are recorded in actions with their settings, so you can record a Maximum and
+          Minimum pair once and play it over up to 200 scans with Batch. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions guide</Link> shows how.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try the Maximum and Minimum pair on your next
+          scan.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

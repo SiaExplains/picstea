@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.32] — 2026-12-16
+
+### Added
+
+- Blog post **Maximum, Minimum, Dither and HSB/HSL explained**: what the Filter → Other filters
+  Maximum, Minimum, Dither and HSB/HSL do, thickening and cleaning a scanned drawing, a dithered
+  two-tone look, and how Photoshop Elements and GIMP describe the same filters.
+
 ## [0.50.31] — 2026-12-15
 
 ### Added
