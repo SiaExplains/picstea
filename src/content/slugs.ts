@@ -86,6 +86,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "blur-sharpen-and-smudge-tools-explained": "published",
   "product-photo-on-a-white-background": "published",
   "maximum-minimum-dither-and-hsb-hsl-filters": "published",
+  "restore-an-old-photo-picstea-vs-photoshop-gimp": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */
