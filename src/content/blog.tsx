@@ -8555,6 +8555,200 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "restore-an-old-photo-picstea-vs-photoshop-gimp",
+    title: "Restore an old photo: Picstea vs Photoshop, GIMP",
+    description:
+      "Clean dust, scratches and faded colour from a scanned family photo in your browser, and how the same job goes in Photoshop and GIMP.",
+    published: "2026-12-17",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To restore an old scanned photo in Picstea, duplicate the scan layer, run{" "}
+          <strong>Filter → Noise → Dust &amp; Scratches…</strong> on the background and other quiet
+          areas, paint over the larger scratches and cracks with the{" "}
+          <strong>Spot Healing Brush</strong>, and add <strong>Image → Auto Color</strong> to bring
+          back the faded colour. Photoshop has the same filter and brush, plus an AI Photo
+          Restoration neural filter. GIMP has Despeckle and a Heal tool.
+        </p>
+        <p>
+          The example in this post is a 1970s colour print of two people at a lake, scanned at 600
+          ppi. It has white dust specks everywhere, a long scratch across the sky, a crease near one
+          corner and the orange-pink cast that old colour prints often get.
+        </p>
+
+        <h2>Which scan files can I open?</h2>
+        <p>
+          Scanners usually save JPEG, PNG or TIFF, and Picstea opens all three in{" "}
+          <EditorLink>the editor</EditorLink>. TIFF files can be 1, 8 or 16 bits per channel, grey,
+          RGB or palette, and 16-bit scans are brought down to 8 bits per channel when they open.
+          CMYK, floating-point and BigTIFF files are refused with a message saying so. The{" "}
+          <Link href="/docs/file-formats">file formats guide</Link> has the full list.
+        </p>
+        <p>
+          A document can be up to 12,000 px on a side and 36 megapixels. A 6 × 4 inch print at 600
+          ppi is 3600 × 2400 px, well inside that. The scan is read by your browser and nothing is
+          uploaded. If the photo went in a little crooked, straighten it first with the Crop tool,
+          as the{" "}
+          <Link href="/blog/straighten-document-photo-picstea-vs-photoshop-gimp">
+            straightening post
+          </Link>{" "}
+          shows.
+        </p>
+
+        <h2>How do I remove dust specks without blurring faces?</h2>
+        <p>
+          Press <strong>Cmd/Ctrl+J</strong> to duplicate the layer and work on the copy, so you can
+          compare with the original by hiding it. Then choose{" "}
+          <strong>Filter → Noise → Dust &amp; Scratches…</strong>. It has two settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Radius</strong> (1 to 100 px, default 1): how far around each pixel the filter
+            looks. It works out the median colour of that area.
+          </li>
+          <li>
+            <strong>Threshold</strong> (0 to 255 levels, default 0): how far a pixel has to be from
+            that median before it gets replaced. At 0, every pixel that differs is replaced, and the
+            filter acts like a plain Median filter.
+          </li>
+        </ul>
+        <p>
+          Dust specks are much lighter or darker than their surroundings, so they cross the
+          threshold, while film grain and fine detail usually stay below it. With{" "}
+          <strong>Preview</strong> on, set Radius a little wider than the largest specks (2 to 4 px
+          is a good start at 600 ppi), raise Threshold until the grain in the water comes back, then
+          lower it a few levels until the specks are gone again.
+        </p>
+        <p>
+          The filter still softens eyelashes, catchlights and small lettering, so keep it off faces
+          by selecting first. Draw around the sky, water and grass with the Lasso, soften the edge
+          with <strong>Select → Modify → Feather…</strong> (8 px is a good start), and the filter
+          only changes the selected area, fading out at the feathered edge. The faces can get a
+          gentler second pass with Radius 1, or be cleaned by hand.
+        </p>
+        <p>
+          The <Link href="/blog/reduce-noise-and-grain-in-a-night-photo">noise post</Link> compares
+          Dust &amp; Scratches with Despeckle, Median and Reduce Noise for scans that are grainy all
+          over.
+        </p>
+
+        <h2>How do I fix scratches and creases?</h2>
+        <p>
+          The filter can&apos;t remove a long scratch without wiping out the detail around it. Pick
+          the <strong>Spot Healing Brush</strong> (press Shift+J until it is active, or hold the
+          healing group in the toolbar). It has only <strong>Size</strong> and{" "}
+          <strong>Hardness</strong>; [ and ] change the size. Make the brush slightly wider than the
+          scratch and drag along it.
+        </p>
+        <p>
+          When you press, the brush looks at eight patches around the spot, about one and a half
+          brush widths away, and picks the one whose average colour best matches the ring right
+          around the brush. It copies texture from there for the whole stroke and adjusts the tone
+          to fit the surroundings. The source is chosen once per stroke, so use short strokes: a
+          long drag that crosses from sky into trees keeps copying sky.
+        </p>
+        <p>
+          The crease near the corner ran through a tree line, and the Spot Healing Brush kept
+          picking sky. For that I switched to the <strong>Healing Brush</strong>, Alt-clicked
+          (Option-clicked on a Mac) on a clean stretch of the same trees to set the source, and
+          painted over the crease. With <strong>Aligned</strong> on, the source moves with your
+          brush from stroke to stroke. <strong>Sample</strong> can be <strong>Current layer</strong>{" "}
+          or <strong>All layers</strong>. Where a piece of the print was missing entirely, the{" "}
+          <strong>Clone Stamp</strong> (S) copies pixels exactly, without the tone matching. The{" "}
+          <Link href="/docs/retouching">retouching guide</Link> covers all three tools.
+        </p>
+        <p>
+          The healing and clone tools paint on pixel layers only. Each stroke is one undo step, so
+          if one picks the wrong texture, press Cmd/Ctrl+Z and try a shorter one.
+        </p>
+
+        <h2>How do I bring back faded colour?</h2>
+        <p>
+          Choose <strong>Image → Auto Color</strong>. Picstea measures the image&apos;s red, green
+          and blue histograms, ignoring the darkest and lightest 0.1% of pixels so a few stray
+          specks don&apos;t throw it off. It stretches each channel to the full range, then sets
+          each channel&apos;s midtone so the average colour comes out neutral grey. On a print with
+          an even orange cast, that pulls the colours back toward neutral.
+        </p>
+        <p>
+          The result is added as a Levels adjustment layer named Auto Color, so the pixels
+          underneath stay as they are. Hide it to compare, and edit its per-channel settings in the
+          Properties panel if skin tones go too cool. If the photo was meant to look warm,{" "}
+          <strong>Image → Auto Tone</strong> (Cmd/Ctrl+Shift+L) stretches each channel without the
+          grey balancing, and <strong>Image → Auto Contrast</strong> stretches all channels together
+          so the colour balance stays. If the image already uses the full range, Picstea says so and
+          adds nothing. The{" "}
+          <Link href="/blog/levels-and-curves-explained">Levels and Curves post</Link> explains the
+          sliders.
+        </p>
+        <p>
+          When you&apos;re done, <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) saves a JPEG
+          or PNG for sharing or printing. Save a .picstea project as well if you want to come back
+          to the layers later.
+        </p>
+
+        <h2>How does Photoshop do it?</h2>
+        <p>
+          Photoshop has the same filter at <strong>Filter → Noise → Dust &amp; Scratches</strong>,
+          with Radius and Threshold, and Adobe describes it as reducing noise by changing dissimilar
+          pixels. Its Spot Healing Brush has a choice of types: Adobe recommends Content-Aware for
+          areas with a repeating pattern and Proximity Match for areas with more uniform detail and
+          colour. Picstea&apos;s Spot Healing Brush has one mode, closer to Proximity Match.
+        </p>
+        <p>
+          The bigger difference is <strong>Filter → Neural Filters → Photo Restoration</strong>, an
+          AI filter Adobe made for fixing old family photos and restoring prints. Most neural
+          filters have to be downloaded before first use, and Adobe says an internet connection is
+          needed to get the full benefit from them. Picstea has nothing like it. Each step above is
+          a filter or brush you set yourself. The{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> page compares the two
+          more broadly.
+        </p>
+
+        <h2>How does GIMP do it?</h2>
+        <p>
+          GIMP&apos;s closest filter is <strong>Filters → Enhance → Despeckle…</strong>. Its manual
+          says it is meant for dust and scratches on scans and replaces each pixel with the median
+          of its neighbours, with Median and Adaptive types and a Recursive option. The manual also
+          advises selecting the defects first, the same reason I selected around the faces above.
+          For scratches, GIMP&apos;s Heal tool takes its source from a Ctrl-click, much like
+          Picstea&apos;s Healing Brush with Alt-click. Picstea&apos;s Despeckle, by contrast, has no
+          settings at all, so for scans Dust &amp; Scratches is the one to use. More in the{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> comparison.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can Picstea restore an old photo automatically?</h3>
+        <p>
+          No. There is no AI restoration filter. Auto Color handles the colour in one click, but
+          dust, scratches and creases are fixed with Dust &amp; Scratches and the healing brushes.
+        </p>
+        <h3>Why does Dust &amp; Scratches make my photo blurry?</h3>
+        <p>
+          The Threshold is too low or the Radius too high. Raise Threshold until grain comes back,
+          keep Radius just above the size of the specks, and select around faces before you run it.
+        </p>
+        <h3>Can I undo the Auto Color change later?</h3>
+        <p>
+          Yes. It is a Levels adjustment layer, so you can hide it, delete it or change its levels
+          at any time, also after reopening a .picstea project.
+        </p>
+        <h3>Can I restore a black-and-white photo the same way?</h3>
+        <p>
+          Yes, the dust and scratch steps are the same. Skip Auto Color and use Auto Contrast or
+          Levels for a faded print. The{" "}
+          <Link href="/black-and-white-photo">black and white photo</Link> guide covers tone control
+          and a sepia look with Gradient Map.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and start with Dust &amp; Scratches on your own
+          scan.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

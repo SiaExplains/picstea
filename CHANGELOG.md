@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.33] — 2026-12-17
+
+### Added
+
+- Blog post **Restore an old photo: Picstea vs Photoshop, GIMP**: cleaning dust, scratches and
+  faded colour from a scanned print with Dust & Scratches, the Spot Healing and Healing Brushes and
+  Auto Color, and how Photoshop and GIMP handle the same job.
+
 ## [0.50.32] — 2026-12-16
 
 ### Added
