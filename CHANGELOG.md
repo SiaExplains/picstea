@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.34] — 2026-12-18
+
+### Added
+
+- Blog post **Add, delete and convert anchor points**: tidying a path traced from a selection with
+  the Add Anchor Point, Delete Anchor Point, Convert Point and Path Selection tools, turning it into
+  a vector mask, and how Photoshop and GIMP name the same tools.
+
 ## [0.50.33] — 2026-12-17
 
 ### Added

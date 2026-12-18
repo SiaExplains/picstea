@@ -8749,6 +8749,182 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "edit-anchor-points-on-a-path",
+    title: "Add, delete and convert anchor points",
+    description:
+      "How Picstea's Add Anchor Point, Delete Anchor Point, Convert Point and Path Selection tools fix a path, using a traced product cut-out as the example.",
+    published: "2026-12-18",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To change the shape of a path in Picstea after it is drawn, use the four tools that share
+          the Pen and Direct Selection slots in the toolbar. <strong>Add Anchor Point</strong> puts
+          a new point on a segment where you click. <strong>Delete Anchor Point</strong> removes the
+          point you click. <strong>Convert Point</strong> turns a corner into a smooth curve, or
+          back. <strong>Path Selection</strong> moves a whole path. I&apos;ll use them on one job: a
+          phone photographed on a plain grey table, where a path traced from a quick selection needs
+          tidying before it becomes a clean cut-out.
+        </p>
+
+        <h2>Where are the anchor point tools?</h2>
+        <p>
+          In the <EditorLink>editor</EditorLink>, the Pen slot holds <strong>Pen</strong>,{" "}
+          <strong>Add Anchor Point</strong>, <strong>Delete Anchor Point</strong> and{" "}
+          <strong>Convert Point</strong>. The slot below it holds <strong>Path Selection</strong>{" "}
+          and <strong>Direct Selection</strong>. Right-click a slot, or hold the mouse button on it,
+          to open the flyout with the other tools. Each slot shows the tool you used last. From the
+          keyboard, P picks the Pen slot and Shift+P steps through its four tools; A picks the other
+          slot and Shift+A switches between Path Selection and Direct Selection.
+        </p>
+        <p>
+          Each tool shows a short hint in the options bar, next to four buttons for the work path:{" "}
+          <strong>Selection</strong>, <strong>Mask</strong>, <strong>Shape</strong> and{" "}
+          <strong>Delete Path</strong>. The tools work on three kinds of path: the work path, a path
+          shape layer and a layer&apos;s vector mask. For a shape or a mask, the layer has to be the
+          active one and unlocked. Drawing paths from scratch is covered in{" "}
+          <Link href="/blog/how-to-use-the-pen-tool">How to use the Pen tool</Link>. Like the rest
+          of Picstea, all of this runs in your browser and the photo is never uploaded.
+        </p>
+
+        <h2>How do I turn a selection into a path?</h2>
+        <p>
+          For the phone, tracing a selection is quicker than drawing every point by hand. Press W
+          for the Magic Wand and click the grey table. With its default Tolerance of 32 and
+          Contiguous on, it picks up the even background. Choose <strong>Select → Inverse</strong>{" "}
+          so the phone is selected instead.
+        </p>
+        <p>
+          Then choose <strong>Select → Make Work Path from Selection…</strong>. The dialog asks for
+          a <strong>Tolerance (px)</strong> between 0.5 and 10, starting at 1. Lower values follow
+          the selection more closely and give you more points. For a product with smooth edges, 2 or
+          3 is a good start, because you will clean up the outline anyway. Click <strong>OK</strong>{" "}
+          and the selection turns into the work path, an outline that is not a layer but is saved
+          with the project.
+        </p>
+        <p>
+          Every traced point is a corner point, so the rounded corners of the phone come out as
+          short straight steps. If the selection is very detailed, Picstea refuses with &quot;The
+          selection is too detailed for a path. Try a larger tolerance.&quot; A path holds up to
+          4,096 points in total.
+        </p>
+
+        <h2>How do I delete extra points?</h2>
+        <p>
+          A traced path usually has a few points along edges that should be straight, and each one
+          adds a small kink. Pick <strong>Delete Anchor Point</strong> and click those points. The
+          neighbours on either side join up, so a long side of the phone with three stray points
+          becomes one clean line once you remove them.
+        </p>
+        <p>
+          A part of the path left with fewer than two points disappears. If that would leave a path
+          shape layer with no path at all, Picstea stops and shows &quot;A shape needs at least one
+          point. Delete the layer instead.&quot; With <strong>Direct Selection</strong> you can do
+          the same by clicking a point and pressing Delete or Backspace, which is handy when you are
+          already moving points around.
+        </p>
+
+        <h2>How do I make a sharp corner smooth?</h2>
+        <p>
+          Use <strong>Convert Point</strong>. Click a corner point and Picstea gives it two handles
+          pointing along the line between its neighbours, each a quarter of that distance long, so
+          the path bends smoothly through it. Click a smooth point and it goes back to a sharp
+          corner with no handles.
+        </p>
+        <p>
+          On the phone, delete the extra steps on each rounded corner first, leaving one point near
+          the middle of the curve, then click that point with Convert Point. If the curve is too
+          tight or too loose, drag out of the point instead of clicking: the handles follow the
+          pointer, both the same length and pointing in opposite directions. Drag a single handle
+          with Convert Point to move it on its own and give the point an uneven curve, for example
+          where a rounded corner meets a straight side.
+        </p>
+        <p>
+          With <strong>Direct Selection</strong> you can do this without switching tools: Alt-click
+          a point to switch it between corner and smooth, and Alt-drag a handle to move it without
+          its partner.
+        </p>
+
+        <h2>When should I add an anchor point?</h2>
+        <p>
+          Add a point when one segment has to follow a shape it can&apos;t make on its own, such as
+          the camera bump on the back of the phone. Pick <strong>Add Anchor Point</strong> and click
+          a segment. The new point lands where you click, and the curve keeps its exact shape: on a
+          curved segment it becomes a smooth point, on a straight one it is a corner. Then drag it
+          into place with Direct Selection. Two or three well-placed points usually work better than
+          many close together.
+        </p>
+
+        <h2>How do I move the whole path?</h2>
+        <p>
+          Pick <strong>Path Selection</strong> and drag anywhere on the path. Every part of it moves
+          together, which helps if the outline sits a pixel or two off the edge. Each drag is one
+          undo step. Clicking a path and then pressing the arrow keys nudges the part you clicked by
+          1 px, or 10 px with Shift. Direct Selection works the other way round: dragging a line
+          between two points moves just that part of the path.
+        </p>
+
+        <h2>How do I turn the path into a cut-out?</h2>
+        <p>
+          With the photo layer active, click <strong>Mask</strong> in the options bar, or choose{" "}
+          <strong>Layer → Vector Mask → Add Vector Mask from Path</strong>. The table disappears and
+          the phone stays, with edges as smooth as the path. Nothing is deleted, and the mask moves,
+          scales and rotates with the layer.
+        </p>
+        <p>
+          The mask takes a copy of the path, so the work path is still there afterwards. Click{" "}
+          <strong>Delete Path</strong> to remove it, so that the anchor point tools only show the
+          mask&apos;s points and you edit the right outline. You can switch the mask off and on in{" "}
+          <strong>Layer → Vector Mask</strong> to compare. For a PNG with a transparent background,
+          choose <strong>File → Export As…</strong> and pick PNG. The{" "}
+          <Link href="/docs/paths-and-the-pen-tool">paths and the Pen tool</Link> guide lists the
+          other path commands, including <strong>Shape from Path</strong>.
+        </p>
+
+        <h2>How does this compare with Photoshop and GIMP?</h2>
+        <p>
+          Photoshop has the same three tools in its Pen group, and its help pages describe them in
+          the same terms: Add Anchor Point adds points to an existing path, Delete Anchor Point
+          removes them, and Convert Point switches a point between straight and curved. The{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> page covers the wider
+          differences.
+        </p>
+        <p>
+          GIMP has a single Paths tool with three modes, Design, Edit and Move, and you switch
+          between them with modifier keys or the tool options. Move mode is the closest match to
+          Path Selection. See the <Link href="/gimp-alternative">GIMP alternative</Link> comparison
+          for more.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Is there a Paths panel?</h3>
+        <p>
+          Not yet. Each document keeps one work path. To keep an outline, turn it into a vector mask
+          or a shape layer before you draw or trace a new one.
+        </p>
+        <h3>Can I edit the points of a rectangle or ellipse shape?</h3>
+        <p>
+          Not those two. Rectangles, rounded rectangles, ellipses and lines are their own kind of
+          shape layer. Polygons, stars and custom shapes are drawn as path shapes, like Pen shapes
+          and <strong>Shape from Path</strong>, so their points can be edited.
+        </p>
+        <h3>Why don&apos;t the anchor point tools show my vector mask?</h3>
+        <p>
+          The mask&apos;s layer has to be the active layer, and it can&apos;t be locked. Select it
+          in the Layers panel, or unlock it, and its points appear.
+        </p>
+        <h3>Can I undo an anchor point change?</h3>
+        <p>
+          Yes. Every add, delete, convert or drag is one undo step, and you can go back further in
+          the History panel.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Convert Point on a traced path of your own.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
