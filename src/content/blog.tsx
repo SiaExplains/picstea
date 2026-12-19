@@ -8925,6 +8925,209 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-normal-map-from-a-photo",
+    title: "Make a normal map from a photo",
+    description:
+      "Turn a brick or stone texture into a normal map in your browser with Picstea: Strength, Blur and Invert height, maps that still tile, and flipping green.",
+    published: "2026-12-19",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a normal map from a photo in Picstea, open the texture, duplicate its layer and
+          choose <strong>Filter → 3D → Normal Map…</strong>. Set <strong>Strength</strong> for the
+          depth, raise <strong>Blur</strong> until the photo&apos;s noise disappears, tick{" "}
+          <strong>Invert height</strong> if the dark parts should stick out, and export a PNG. The
+          green channel points up (OpenGL style), which is what Blender, Godot and Unity expect.
+        </p>
+        <p>
+          The example is a 1024 × 1024 px photo texture of a wall, red bricks with pale mortar, that
+          already tiles. If yours doesn&apos;t tile yet, start with{" "}
+          <Link href="/blog/make-a-seamless-texture-picstea-vs-photoshop-gimp">
+            the seamless texture post
+          </Link>
+          . Everything runs in your browser, so the photo stays on your device and nothing is
+          uploaded.
+        </p>
+
+        <h2>What does the filter read from the photo?</h2>
+        <p>
+          A normal map tells a 3D program which way each point of a surface faces, so a flat wall
+          can catch light as if it had depth. Picstea&apos;s filter treats brightness as height:
+          bright pixels are high, dark pixels are low. For each pixel it compares the neighbours to
+          the left and right and the ones above and below, and writes the slope into the red and
+          green channels. A flat area comes out as RGB 128, 128, 255, the light blue you see in most
+          normal maps.
+        </p>
+        <p>
+          The guess is wrong wherever brightness and height disagree. A dark stain becomes a dent
+          and a painted white line becomes a ridge. A slow change in light across the wall does
+          little harm, because the difference between neighbouring pixels is tiny. Hard shadows do
+          show up, so a photo taken on an overcast day works better than one in low sun.
+        </p>
+
+        <h2>Which settings work for a brick wall?</h2>
+        <p>
+          Open the texture in <EditorLink>the editor</EditorLink>, press Cmd/Ctrl+J to duplicate the
+          layer, and run <strong>Filter → 3D → Normal Map…</strong> on the copy. The dialog has
+          three settings and a <strong>Preview</strong> box:
+        </p>
+        <ul>
+          <li>
+            <strong>Strength</strong> (0.1 to 50, default 4): how steep the slopes get. Red and
+            green move further from 128 as it goes up.
+          </li>
+          <li>
+            <strong>Blur</strong> (0 to 50 px, default 1): smooths the height before the slopes are
+            measured. At 0, camera noise and JPEG blocks turn into grit on the surface.
+          </li>
+          <li>
+            <strong>Invert height</strong> (off by default): makes dark pixels high and bright
+            pixels low.
+          </li>
+        </ul>
+        <p>
+          On this wall the mortar is paler than the bricks, so with the default settings the mortar
+          stands out and the bricks sink in. Tick <strong>Invert height</strong> and the bricks come
+          forward. Then try Blur at 2 px and raise Strength until the brick edges read clearly. More
+          Blur also makes the slopes gentler, so the two usually go up together.
+        </p>
+        <p>
+          The size of the texture matters too. The filter compares pixels that sit next to each
+          other, and in a larger version of the same photo those pixels are more alike. A 2048 px
+          texture therefore needs a higher Strength than a 1024 px one for the same look. The same
+          thing affects the preview: layers above 2 megapixels are previewed at a reduced size, and
+          the preview can look stronger than the final map. Press <strong>OK</strong>, check the
+          result at 100%, and undo with Cmd/Ctrl+Z if you want another go.
+        </p>
+        <p>
+          The filter reads the layer&apos;s own pixels and ignores adjustment layers above it. If
+          you want to darken a stain with Levels or Curves first, choose{" "}
+          <strong>Layer → Merge Down</strong> (Cmd/Ctrl+E) on the adjustment before you run Normal
+          Map.
+        </p>
+
+        <h2>How do I keep the normal map tileable?</h2>
+        <p>
+          The filter doesn&apos;t wrap around. At the border it repeats the edge pixel instead of
+          looking at the opposite side, so a texture that tiles perfectly can give a normal map with
+          a thin line at every join. A higher Blur makes that line wider. The fix is to let the
+          filter see the neighbouring tiles:
+        </p>
+        <ol>
+          <li>
+            Choose <strong>Image → Canvas Size…</strong>, enter 2048 × 2048 and set the{" "}
+            <strong>Anchor</strong> to the top left.
+          </li>
+          <li>
+            Press Cmd/Ctrl+J and choose <strong>Layer → Align → Align Right Edges</strong>. Press
+            Cmd/Ctrl+J again and choose <strong>Align Bottom Edges</strong>. Press it a third time
+            and choose <strong>Align Left Edges</strong>. The four copies now fill the canvas.
+          </li>
+          <li>
+            Choose <strong>Layer → Flatten Image</strong>, duplicate the result and run Normal Map
+            on the copy.
+          </li>
+          <li>
+            Choose <strong>Image → Canvas Size…</strong> again, enter 1024 × 1024 and set the Anchor
+            to the centre.
+          </li>
+        </ol>
+        <p>
+          The canvas now shows the middle of the four tiles, where every pixel had real neighbours.
+          The picture is shifted by half a tile compared with the file you started from, so export
+          the colour texture from this document as well. The two layers line up with each other, and
+          both tile.
+        </p>
+        <p>
+          A document can have at most 36 megapixels, so the largest square texture you can double
+          this way is 3000 × 3000 px. The layer also has to be exactly as big as the canvas before
+          you start. If you cropped the photo earlier without <strong>Delete cropped pixels</strong>
+          , the hidden part is still there and the copies won&apos;t meet.
+        </p>
+
+        <h2>How do I export it, and do I need to flip green?</h2>
+        <p>
+          With the normal map layer on top, choose <strong>File → Export As…</strong> and pick PNG.
+          JPEG compression changes pixel values, which would tilt the directions stored in the map.
+          Then hide that layer and export the colour texture. Picstea works in 8 bits per channel,
+          so very smooth, shallow curves can show faint steps; bricks, stone and fabric hide them.
+        </p>
+        <p>
+          Whether you need to flip green depends on the program. Picstea writes OpenGL style, where
+          green points up. DirectX style has it pointing down.
+        </p>
+        <ul>
+          <li>
+            <strong>Blender</strong> uses OpenGL style by default. Set the image texture to
+            Non-Color, as its manual says, or the shading comes out wrong.
+          </li>
+          <li>
+            <strong>Godot</strong> and <strong>Unity</strong> both ask for Y+ maps, another name for
+            OpenGL style.
+          </li>
+          <li>
+            <strong>Unreal Engine</strong> has a <strong>Flip Green Channel</strong> setting in its
+            texture editor, for maps that arrive the other way round.
+          </li>
+        </ul>
+        <p>
+          To make a DirectX-style file yourself, select the normal map layer and add{" "}
+          <strong>Image → Adjustments → Channel Mixer…</strong>. In the Properties panel set the
+          output channel to <strong>Green</strong>, move the <strong>Green</strong> slider to −100%
+          and <strong>Constant</strong> to 100%. <strong>Invert height</strong> won&apos;t do this,
+          because it flips red as well as green and turns bumps into dents. The{" "}
+          <Link href="/blog/channel-mixer-explained">Channel Mixer post</Link> covers the other
+          sliders.
+        </p>
+
+        <h2>What is Texture Dilation for?</h2>
+        <p>
+          The other filter in the 3D menu helps with texture sheets, where separate pieces sit on a
+          transparent background. When a 3D program draws the model from far away it shrinks the
+          texture, and the empty gaps can bleed into the edges of the pieces as dark lines.{" "}
+          <strong>Filter → 3D → Texture Dilation…</strong> spreads each piece&apos;s edge colours
+          outward by <strong>Distance</strong> (1 to 256 px, default 16) to fill the gaps.
+        </p>
+        <p>
+          Run it before Normal Map. Otherwise the empty pixels count as black, which the filter
+          reads as a deep drop around every piece. The filled pixels are fully opaque, so keep a
+          copy of the original layer if your material also needs the transparency. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the rest of the menu.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Why do my bricks look sunken?</h3>
+        <p>
+          Either the mortar is brighter than the bricks, which <strong>Invert height</strong> fixes,
+          or the program expects the other green direction. If only the light from above and below
+          looks wrong, it&apos;s the green channel.
+        </p>
+        <h3>Can GIMP make a normal map too?</h3>
+        <p>
+          Yes, with <strong>Filters → Generic → Normal Map…</strong>. It works from a height map and
+          has a Scale setting and Flip X and Flip Y options, so you can turn green around in the
+          filter itself. The <Link href="/gimp-alternative">GIMP alternative</Link> page compares
+          the two editors.
+        </p>
+        <h3>Can I convert a whole folder of textures?</h3>
+        <p>
+          Yes. Normal Map is recorded in actions with its settings, and Batch can play the action
+          over up to 200 files. See the{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions guide</Link>.
+        </p>
+        <h3>Is this as good as a map baked from a 3D model?</h3>
+        <p>
+          No. A baked map measures real geometry, and this one estimates it from brightness. It
+          suits walls, floors, bark and fabric that need some surface detail.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Normal Map on a photo of a wall near you.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
