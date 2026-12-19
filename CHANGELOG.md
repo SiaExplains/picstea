@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.35] — 2026-12-19
+
+### Added
+
+- Blog post **Make a normal map from a photo**: turning a brick texture into a normal map with the
+  Normal Map filter, keeping the result tileable, flipping the green channel with the Channel Mixer,
+  and what Texture Dilation does.
+
 ## [0.50.34] — 2026-12-18
 
 ### Added
