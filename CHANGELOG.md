@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.36] — 2026-12-20
+
+### Added
+
+- Blog post **Edit photos offline: Picstea vs Photopea, Canva**: setting Picstea up for offline use,
+  which features have to be used once online first, and how offline work compares in Photopea, Canva
+  and Photoshop.
+
 ## [0.50.35] — 2026-12-19
 
 ### Added
