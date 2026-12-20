@@ -9128,6 +9128,217 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "edit-photos-offline-picstea-vs-photopea-canva",
+    title: "Edit photos offline: Picstea vs Photopea, Canva",
+    description:
+      "How to edit photos without internet in Picstea, which features to open once before you go, and how offline work compares in Photopea, Canva and Photoshop.",
+    published: "2026-12-20",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Yes, you can edit photos offline in a browser. Open Picstea once while you are online and
+          it opens again without a connection, with your saved projects. Some parts, such as the
+          Type tool and PSD support, are only downloaded the first time you use them, so use each
+          one once before you leave. Photopea also works offline after it has loaded. Canva can edit
+          designs you marked for offline use beforehand, but it can&apos;t create or export them
+          without internet.
+        </p>
+        <p>
+          The example here is a long train ride with patchy signal and a folder of holiday photos on
+          the laptop: crop them, fix the brightness, put a caption on one and save JPEGs to send
+          later.
+        </p>
+
+        <h2>How do I set up Picstea for offline use?</h2>
+        <p>
+          Open <EditorLink>the editor</EditorLink> at home and give it a few seconds to finish
+          loading. The browser then keeps a copy of the app&apos;s own files: code, styles, icons
+          and fonts it has loaded. That copy never contains your photos. Those are read from your
+          disk, and your projects are kept in separate browser storage on the same device. Nothing
+          is uploaded, online or offline.
+        </p>
+        <p>
+          Installing is optional, but it gives Picstea its own window and icon. Choose{" "}
+          <strong>Help → Install Picstea…</strong>, or click <strong>Install Picstea</strong> on the
+          start screen if your browser shows it. The steps depend on the browser:
+        </p>
+        <ul>
+          <li>
+            <strong>Chrome or Edge:</strong> the install icon at the right of the address bar, or
+            the browser menu.
+          </li>
+          <li>
+            <strong>Safari on a Mac:</strong> File → Add to Dock.
+          </li>
+          <li>
+            <strong>iPhone or iPad:</strong> Share → Add to Home Screen.
+          </li>
+          <li>
+            <strong>Firefox:</strong> there is no install option, but Picstea still opens offline in
+            a normal tab once you have visited it.
+          </li>
+        </ul>
+
+        <h2>Which features should I open before I go offline?</h2>
+        <p>
+          In a test of version 0.50.35 in Chromium, with the editor opened once and the connection
+          then cut, these worked straight away:
+        </p>
+        <ul>
+          <li>creating a document and opening PNG files</li>
+          <li>
+            adding a Levels adjustment layer and opening the Gaussian Blur filter with its preview
+          </li>
+          <li>exporting PNG and JPEG</li>
+          <li>
+            saving a <code>.picstea</code> file with <strong>File → Save Project As…</strong>
+          </li>
+        </ul>
+        <p>These need files that only arrive the first time you use them with a connection:</p>
+        <ul>
+          <li>
+            the Type tool, the <strong>Character</strong> panel, <strong>Image Size…</strong> and{" "}
+            <strong>Canvas Size…</strong>
+          </li>
+          <li>opening PSD, PDF and HEIC files</li>
+          <li>exporting PDF and PSD</li>
+          <li>
+            <strong>Edit → Transform → Warp</strong>
+          </li>
+        </ul>
+        <p>
+          Be careful with the first four. Opening any of them offline for the first time stops the
+          editor with the message &ldquo;The editor ran into a problem&rdquo;. It saves your open
+          documents in the browser before it shows that screen, and <strong>Reload editor</strong>{" "}
+          brings you back, but the feature stays unavailable until you are online again. After one
+          use online, everything on both lists worked offline.
+        </p>
+
+        <h2>A five-minute check before the trip</h2>
+        <p>Do this the evening before, while you still have a connection:</p>
+        <ol>
+          <li>
+            Open Picstea the way you will open it on the train. If you installed it, use the
+            installed window.
+          </li>
+          <li>
+            Open one photo of each type you are taking. iPhone photos are often HEIC, and the HEIC
+            decoder is one of the parts that loads on first use.
+          </li>
+          <li>
+            Click with the Type tool, type a word and pick the font you want for the caption. The
+            bundled Google Fonts are downloaded one style at a time, when a layer uses them, so
+            choose bold or italic now if you need it.
+          </li>
+          <li>
+            Open <strong>Image → Image Size…</strong> and <strong>Image → Canvas Size…</strong>,
+            then cancel.
+          </li>
+          <li>
+            Export once with <strong>File → Export As…</strong> in each format you plan to use.
+          </li>
+          <li>
+            Turn off Wi-Fi, reload and repeat the steps. Anything that fails now can be fixed by
+            going back online and using it once.
+          </li>
+        </ol>
+        <p>
+          Don&apos;t do it weeks ahead. An update to Picstea can replace some of these files, and
+          the new ones have to be downloaded again. Clearing the browser&apos;s site data removes
+          them too, along with your saved projects.
+        </p>
+
+        <h2>Where does my work go while I am offline?</h2>
+        <p>
+          Picstea saves each open document in your browser shortly after you stop editing, and{" "}
+          <strong>Recent in this browser</strong> on the start screen lists them, also without a
+          connection. There is nothing to sync when you are back online, which also means the
+          project won&apos;t appear on your other computer by itself.
+        </p>
+        <p>
+          To move or back up a project, use <strong>File → Save Project As…</strong> and keep the{" "}
+          <code>.picstea</code> file. Avoid private windows for this kind of work, because the
+          browser can clear their storage. The{" "}
+          <Link href="/docs/privacy-and-storage">privacy and storage guide</Link> has the details,
+          and the{" "}
+          <Link href="/blog/undo-history-panel-and-autosave-explained">undo and autosave post</Link>{" "}
+          explains what is and isn&apos;t kept.
+        </p>
+
+        <h2>How does Photopea work offline?</h2>
+        <p>
+          Photopea also edits on your own device. Its site says you can load Photopea.com,
+          disconnect from the internet and keep using it completely offline, including opening and
+          saving files. You can install it with <strong>More → Install Photopea</strong>, and the
+          installed version still runs through the browser you installed it from.
+        </p>
+        <p>
+          Photopea&apos;s help also warns that work is lost if you close it without saving, so save
+          often on a train. The <Link href="/photopea-alternative">Photopea alternative</Link> page
+          compares the two editors beyond offline use.
+        </p>
+
+        <h2>How does Canva work offline?</h2>
+        <p>
+          Canva keeps designs in your account, so offline work has to be prepared design by design.
+          While online, you choose <strong>Make available offline</strong>. After that you can edit
+          text, move elements, change colours and add your own images, and the changes sync when you
+          reconnect.
+        </p>
+        <p>
+          According to Canva&apos;s help pages, you can&apos;t start a new design offline, and
+          exporting, AI features and the template library need a connection. Offline editing covers
+          Chrome, Edge and Safari on a computer, the desktop app and the Android app, but not the
+          iPhone and iPad apps. Offline access also runs out after a set number of days without
+          connecting. Canva is the better fit if several people work on one design, since the edits
+          end up in the shared copy. See also the{" "}
+          <Link href="/canva-alternative">Canva alternative</Link> comparison.
+        </p>
+
+        <h2>What about Photoshop?</h2>
+        <p>
+          Desktop Photoshop is installed on your computer, so you need internet to install it and
+          then for licence checks. Adobe says the apps try to validate the licence every 30 days,
+          with an offline grace period of 99 days for annual members and 30 days for month-to-month
+          members. If you already subscribe, it is the most complete editor of the four to have
+          offline. Picstea has no account or licence to check. The{" "}
+          <Link href="/photoshop-alternative">Photoshop alternative</Link> page lists what it
+          doesn&apos;t have.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Do I have to install Picstea to use it offline?</h3>
+        <p>
+          No. One online visit is enough for the editor to open offline in a normal tab. Installing
+          adds a separate window and an icon.
+        </p>
+        <h3>Can I open iPhone HEIC photos offline?</h3>
+        <p>
+          Yes, if you have opened at least one HEIC photo in Picstea while online. The{" "}
+          <Link href="/blog/convert-heic-to-jpg-without-uploading">HEIC to JPG post</Link> covers
+          the conversion itself.
+        </p>
+        <h3>Why do I see a &ldquo;You&apos;re offline&rdquo; page?</h3>
+        <p>
+          You opened a page of the site, such as a guide, that you hadn&apos;t visited before. The
+          page links to the editor, which opens if you have used it online. To read a guide on the
+          train, open it once before you leave.
+        </p>
+        <h3>Can I use my own fonts offline?</h3>
+        <p>
+          Yes. A font file you upload is stored with the project on your device. Open the project
+          once online first so the Type tool is available. The{" "}
+          <Link href="/blog/paragraph-text-and-custom-fonts">fonts post</Link> shows how to add one.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> while you have a connection, run through the check
+          above, and it will be ready for the train.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
