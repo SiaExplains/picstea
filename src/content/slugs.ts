@@ -90,6 +90,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "edit-anchor-points-on-a-path": "published",
   "make-a-normal-map-from-a-photo": "published",
   "edit-photos-offline-picstea-vs-photopea-canva": "published",
+  "make-a-youtube-thumbnail": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */

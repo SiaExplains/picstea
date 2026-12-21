@@ -9339,6 +9339,189 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-youtube-thumbnail",
+    title: "How to make a YouTube thumbnail in your browser",
+    description:
+      "Make a YouTube thumbnail in Picstea: start from the 1280 × 720 preset, clip a screenshot into a rounded frame, add outlined text and export a JPEG.",
+    published: "2026-12-21",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a YouTube thumbnail in Picstea, choose <strong>File → New…</strong>, search the
+          size presets for <strong>YouTube thumbnail</strong> (1280 × 720 px) and click{" "}
+          <strong>Create</strong>. Place a photo as the background, clip a screenshot into a rounded
+          rectangle with <strong>Layer → Create Clipping Mask</strong>, type a short title with a
+          Stroke layer style so it stays readable at small sizes, and export a JPEG with{" "}
+          <strong>File → Export As…</strong>. Save the project as well, and the next thumbnail is a
+          copy with a new photo and new words.
+        </p>
+        <p>
+          The example here is a thumbnail for a tutorial called &ldquo;Fix a slow laptop&rdquo;: a
+          darkened photo of a laptop, a framed screenshot of the settings screen on the right, and
+          three big words on the left. The photo and screenshot stay on your device while you work;
+          nothing is uploaded until you send the finished file to YouTube yourself.
+        </p>
+
+        <h2>What size should a YouTube thumbnail be?</h2>
+        <p>
+          YouTube&apos;s help page asks for a 16:9 image in a format such as JPG or PNG, at least
+          640 pixels wide. At the time of writing it recommends 3840 × 2160 pixels for videos and
+          allows files up to 50 MB. Picstea&apos;s preset is the older standard size, 1280 × 720,
+          which has the right shape, is twice the minimum width and keeps the file small.
+        </p>
+        <p>
+          Open <EditorLink>the editor</EditorLink> and choose <strong>File → New…</strong>{" "}
+          (Ctrl+Alt+N, or Cmd+Alt+N on a Mac). Type &ldquo;youtube&rdquo; into{" "}
+          <strong>Search sizes</strong>, or open the <strong>Social</strong> category, and click{" "}
+          <strong>YouTube thumbnail</strong>. The dialog fills in 1280 and 720 for{" "}
+          <strong>Width (px)</strong> and <strong>Height (px)</strong> at 72 ppi. If your photos are
+          large and you want the size YouTube recommends, type 3840 and 2160 into those two fields
+          instead; the steps below are the same, with every pixel value multiplied by three. Leave{" "}
+          <strong>Background</strong> on <strong>White</strong> and click <strong>Create</strong>.
+          The sizes you create show up under <strong>Recent</strong> the next time.
+        </p>
+
+        <h2>How do I add and darken the background photo?</h2>
+        <p>
+          Choose <strong>File → Place → Place Image as Layer…</strong> and pick the photo. It
+          arrives centred at its original pixel size, so a phone photo will be much larger than the
+          canvas. Press <strong>Cmd/Ctrl+T</strong> for Free Transform, hold <strong>Shift</strong>{" "}
+          to keep the proportions and drag a corner handle until the photo just covers the canvas.
+          Drag inside the frame to choose which part shows.
+        </p>
+        <p>
+          White text on a bright photo is hard to read, so darken the photo first. Choose{" "}
+          <strong>Layer → New Adjustment Layer → Brightness/Contrast…</strong> and pull{" "}
+          <strong>Brightness</strong> (−100 to 100) down to about −40 in the Properties panel. An
+          adjustment layer changes everything below it and nothing above, so the screenshot and text
+          you add next keep their full brightness.
+        </p>
+
+        <h2>How do I put a screenshot in a rounded frame?</h2>
+        <p>
+          The frame is two rounded rectangles and a clipping mask. Right-click the Shape tool in the
+          toolbar (or press <strong>Shift+U</strong> until it comes up) and choose{" "}
+          <strong>Rounded Rectangle</strong>. In the options bar, tick <strong>Fill</strong>, set
+          the colour to white and set <strong>Radius</strong> to 24 px; the field starts at 16 and
+          goes up to 5000.
+        </p>
+        <ol>
+          <li>
+            Drag a box on the right half of the canvas, about 560 × 330 px. This white shape is the
+            border.
+          </li>
+          <li>
+            Change the fill to any other colour and drag a second box inside the first, leaving
+            about 8 px of white showing on every side. Snapping pulls the new box towards the first
+            one&apos;s centre and edges as you drag.
+          </li>
+          <li>
+            Choose <strong>File → Place → Place Image as Layer…</strong> again and pick the
+            screenshot. It lands above the second shape in the Layers panel. Scale it with{" "}
+            <strong>Cmd/Ctrl+T</strong> until it covers the inner box.
+          </li>
+          <li>
+            With the screenshot layer selected, choose <strong>Layer → Create Clipping Mask</strong>{" "}
+            (Cmd/Ctrl+Alt+G).
+          </li>
+        </ol>
+        <p>
+          A clipped layer only shows where the layer directly below it has pixels, so the screenshot
+          now has the inner box&apos;s rounded corners. The Layers panel indents it with ↳ and
+          underlines the shape it is clipped to. The screenshot itself isn&apos;t cropped: pick the
+          Move tool (V) and drag it to show a different part, or choose{" "}
+          <strong>Layer → Release Clipping Mask</strong> to get the whole image back. A clipping
+          mask needs a layer below it in the same group, so keep the screenshot right above its
+          shape. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks guide</Link> covers
+          the other kinds of mask.
+        </p>
+
+        <h2>How do I add a title that reads at small sizes?</h2>
+        <p>
+          Thumbnails are shown much smaller than 1280 pixels wide in search results and sidebars, so
+          use three or four words in a heavy font. Press <strong>T</strong> for the Type tool and
+          choose a font in the options bar; <strong>Anton</strong> and <strong>Bebas Neue</strong>{" "}
+          are two condensed display faces among the 27 bundled fonts. Set <strong>Size</strong> to
+          about 150, click on the left side of the canvas and type &ldquo;FIX A SLOW LAPTOP&rdquo;,
+          pressing Enter where you want a line break. New text takes the foreground colour, so set
+          that to white or a bright yellow first.
+        </p>
+        <p>
+          Then give the text an outline. Double-click the text layer in the Layers panel, or choose{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>, tick <strong>Stroke</strong>,
+          set the colour to black, the size to about 6 px and the position to{" "}
+          <strong>Outside</strong>. Add a <strong>Drop Shadow</strong> if the photo behind is busy.
+          The text stays editable, and the{" "}
+          <Link href="/add-text-to-photo">add text to a photo</Link> guide has more on fonts and
+          spacing.
+        </p>
+
+        <h2>How do I keep the same colours for every thumbnail?</h2>
+        <p>
+          If you want every thumbnail to use the same two or three colours, save them as swatches.
+          Click the foreground colour in the toolbar, type your colour into the <strong>Hex</strong>{" "}
+          field of the colour picker and click <strong>OK</strong>. Then choose{" "}
+          <strong>Window → Swatches</strong> and click <strong>Add Foreground</strong>. The colour
+          joins the palette; clicking a swatch makes it the foreground colour and Alt-clicking makes
+          it the background colour. Swatches are remembered in this browser, so they are there for
+          next week&apos;s video, though not on another computer.
+        </p>
+
+        <h2>How do I export the thumbnail and reuse the layout?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E), pick <strong>JPEG</strong>{" "}
+          and leave <strong>Quality</strong> at 90%. The dialog shows the file name and the pixel
+          size before you click <strong>Export</strong>. A 1280 × 720 JPEG is far below
+          YouTube&apos;s limit. PNG is also accepted and is lossless, which suits thumbnails that
+          are mostly flat colour and text; the{" "}
+          <Link href="/blog/png-vs-jpeg-vs-webp">PNG vs JPEG vs WebP post</Link> explains the
+          trade-off. YouTube only lets verified accounts upload a custom thumbnail.
+        </p>
+        <p>
+          For the next video, choose <strong>File → Save Project As…</strong> to keep a{" "}
+          <code>.picstea</code> file with every layer, or open the saved project and choose{" "}
+          <strong>Image → Duplicate</strong>, which opens a copy in a new tab with
+          &ldquo;copy&rdquo; added to its name. In the copy, place the new photo and screenshot,
+          delete the old ones and double-click the text to retype it.
+        </p>
+
+        <h2>What does Picstea not do here?</h2>
+        <p>
+          Picstea has size presets but no ready-made thumbnail layouts to fill in, and the Export
+          dialog doesn&apos;t estimate the file size before saving. If you would rather start from a
+          template, the <Link href="/canva-alternative">Picstea vs Canva</Link> page compares the
+          two approaches. Cutting a person out of their background takes a selection and a mask in
+          Picstea; the <Link href="/make-background-transparent">transparent background guide</Link>{" "}
+          shows how.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Should I make the thumbnail 1280 × 720 or 3840 × 2160?</h3>
+        <p>
+          Both are 16:9 and both are above YouTube&apos;s 640-pixel minimum width. Use 3840 × 2160
+          if your photos and screenshots are large enough to fill it without being stretched;
+          otherwise 1280 × 720 gives a smaller file from the same layout.
+        </p>
+        <h3>Can I clip a photo into text instead of a shape?</h3>
+        <p>
+          Yes. Put the photo directly above the text layer and choose{" "}
+          <strong>Layer → Create Clipping Mask</strong>. The photo shows only inside the letters,
+          and you can still retype the text.
+        </p>
+        <h3>Do I need an account to make a thumbnail?</h3>
+        <p>
+          Not for Picstea. It runs in your browser without sign-up, and projects are stored on your
+          device.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and start from the YouTube thumbnail preset.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
