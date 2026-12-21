@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.37] — 2026-12-21
+
+### Added
+
+- Blog post **How to make a YouTube thumbnail in your browser**: starting from the YouTube thumbnail
+  size preset, clipping a screenshot into a rounded rectangle, outlined title text, saved swatches,
+  and exporting a JPEG.
+
 ## [0.50.36] — 2026-12-20
 
 ### Added
