@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.38] — 2026-12-22
+
+### Added
+
+- Blog post **Unsharp Mask vs Smart Sharpen vs High Pass**: what the five Sharpen filters and High
+  Pass do, their settings and ranges, and which one to use on a soft, grainy portrait.
+
 ## [0.50.37] — 2026-12-21
 
 ### Added
