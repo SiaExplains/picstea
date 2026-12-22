@@ -9522,6 +9522,225 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "unsharp-mask-vs-smart-sharpen-vs-high-pass",
+    title: "Unsharp Mask vs Smart Sharpen vs High Pass",
+    description:
+      "What Picstea's five Sharpen filters and High Pass do, which one to pick for a soft photo, and settings that keep halos and extra grain out of the result.",
+    published: "2026-12-22",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Use <strong>Unsharp Mask</strong> for most photos, <strong>Smart Sharpen</strong> when the
+          softness comes from a lens or from movement, and <strong>High Pass</strong> on a duplicate
+          layer when you want to change the strength afterwards. Picstea also has three one-click
+          filters, <strong>Sharpen</strong>, <strong>Sharpen Edges</strong> and{" "}
+          <strong>Sharpen More</strong>, that apply fixed settings with no dialog. Below I run all
+          of them on one photo: a portrait taken indoors that came out slightly soft, with some
+          grain in the dark background.
+        </p>
+
+        <h2>Where are the sharpening filters?</h2>
+        <p>
+          Open the photo in the <EditorLink>editor</EditorLink> and select its layer. Five filters
+          sit under <strong>Filter → Sharpen</strong>, and High Pass is under{" "}
+          <strong>Filter → Other</strong>. Before opening any of them, choose{" "}
+          <strong>View → 100%</strong> (Cmd/Ctrl+1) so one image pixel is one screen pixel. Zoomed
+          out, sharpening looks weaker than it is and halos are easy to miss.
+        </p>
+        <p>
+          Unsharp Mask, Smart Sharpen and High Pass open a dialog with sliders, a{" "}
+          <strong>Preview</strong> checkbox, <strong>Cancel</strong> and <strong>OK</strong>. The
+          preview is drawn on the canvas itself, so untick the box to see the photo as it was. On a
+          pixel layer the result replaces the pixels as one undo step, and only inside the selection
+          if there is one. For the portrait I draw a rough lasso around each eye first, so the eyes
+          get sharpened and the skin is left alone. Everything runs in your browser, so the photo
+          stays on your device and nothing is uploaded.
+        </p>
+
+        <h2>What do Amount, Radius and Threshold do in Unsharp Mask?</h2>
+        <p>
+          <strong>Filter → Sharpen → Unsharp Mask…</strong> blurs a hidden copy of the layer,
+          measures how far each pixel is from that blurred copy, and pushes the pixel further in the
+          same direction. Light sides of an edge get lighter and dark sides get darker. It has three
+          settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Amount</strong>, 1 to 500%, starting at 100%. How much of the difference is
+            added back.
+          </li>
+          <li>
+            <strong>Radius</strong>, 0.1 to 100 px, starting at 1.5 px. How strong the hidden blur
+            is, which sets how wide the brightened and darkened band along each edge becomes.
+          </li>
+          <li>
+            <strong>Threshold</strong>, 0 to 255 levels, starting at 0. Pixels that differ from the
+            blurred copy by less than this are left untouched.
+          </li>
+        </ul>
+        <p>
+          On the portrait I leave Radius near 1.5 px and raise Amount to about 150%. A large radius
+          is what produces the bright outline around hair and shoulders, so if you see halos, lower
+          Radius before you lower Amount. The grain in the background gets sharper too, which is
+          where Threshold comes in: at 4 to 8 levels the faint speckle falls under the limit and
+          stays as it was, while eyelashes and hair, which differ by much more, are still sharpened.
+          The filter works on red, green and blue separately and skips fully transparent pixels.
+        </p>
+
+        <h2>When is Smart Sharpen the better choice?</h2>
+        <p>
+          <strong>Filter → Sharpen → Smart Sharpen…</strong> does the same kind of correction, but
+          lets you choose which blur it compares against. Its settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Amount</strong>, 1 to 500%, starting at 200%.
+          </li>
+          <li>
+            <strong>Radius</strong>, 0.1 to 64 px, starting at 1 px.
+          </li>
+          <li>
+            <strong>Reduce noise</strong>, 0 to 100%, starting at 10%.
+          </li>
+          <li>
+            <strong>Remove</strong>: <strong>Gaussian Blur</strong>, <strong>Lens Blur</strong> (the
+            default) or <strong>Motion Blur</strong>.
+          </li>
+          <li>
+            <strong>Motion angle</strong>, −180 to 180°, starting at 0°.
+          </li>
+        </ul>
+        <p>
+          Lens Blur compares each pixel with a disc-shaped blur, the shape a slightly missed focus
+          makes, and it suits most camera softness. Its radius is rounded to whole pixels, with 1 px
+          as the smallest. Motion Blur compares along a line twice as long as the radius, at the
+          angle you set. Use it when the camera moved during the shot, and turn{" "}
+          <strong>Motion angle</strong> until it follows the direction of the smear. The angle has
+          no effect with the other two choices. Gaussian Blur is the same blur Unsharp Mask uses.
+        </p>
+        <p>
+          Reduce noise plays the part of Threshold on a gentler scale: at 100% it ignores
+          differences smaller than 24 levels, and the default 10% ignores those under about 2.4. For
+          the portrait I use Lens Blur at 1 px, Amount 180% and Reduce noise around 30%, which keeps
+          the background grain quiet. Picstea&apos;s Smart Sharpen has no separate shadow and
+          highlight controls. It also can&apos;t rebuild detail that was never recorded, so a badly
+          shaken or out-of-focus photo will stay that way. If the grain is the bigger problem, deal
+          with it first; see{" "}
+          <Link href="/blog/reduce-noise-and-grain-in-a-night-photo">
+            Reduce noise and grain in a night photo
+          </Link>
+          .
+        </p>
+
+        <h2>What do Sharpen, Sharpen Edges and Sharpen More do?</h2>
+        <p>
+          These three have no settings and apply as soon as you pick them from the menu.{" "}
+          <strong>Sharpen</strong> compares each pixel with the four pixels touching its sides and
+          raises the difference. <strong>Sharpen More</strong> uses all eight neighbours and a
+          stronger weight, so it is clearly harsher. <strong>Sharpen Edges</strong> is Unsharp Mask
+          with fixed values: Amount 100%, Radius 1 px and Threshold 12, so flat areas such as sky or
+          a plain wall are skipped.
+        </p>
+        <p>
+          They are handy for a small image that only needs a touch. To apply the same one again,
+          choose <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Option/Alt+F), which repeats the
+          previous filter with the same settings on a pixel layer. On the portrait, Sharpen Edges
+          came close to what I got by hand, though it gave me nothing to adjust.
+        </p>
+
+        <h2>How do I sharpen with High Pass?</h2>
+        <ol>
+          <li>
+            Select the photo layer and press Cmd/Ctrl+J (<strong>Layer → Duplicate Layer</strong>).
+          </li>
+          <li>
+            With the copy selected, choose <strong>Filter → Other → High Pass…</strong>. Its one
+            setting is <strong>Radius</strong>, 0.1 to 250 px, starting at 10 px. The copy turns
+            mid-grey with only the edges showing.
+          </li>
+          <li>
+            Lower Radius until you see thin outlines and no shading in the larger shapes. For
+            sharpening that is usually 1 to 3 px. Press <strong>OK</strong>.
+          </li>
+          <li>
+            In the Properties panel set <strong>Blend</strong> to <strong>Overlay</strong>. Mid-grey
+            does nothing in Overlay, so only the edges change the photo below.
+          </li>
+          <li>
+            Lower the copy&apos;s <strong>Opacity</strong> to tune the strength, or hide the layer
+            to compare.
+          </li>
+        </ol>
+        <p>
+          <strong>Soft Light</strong> gives a milder result than Overlay and{" "}
+          <strong>Hard Light</strong> a stronger one. Picstea&apos;s blend list has no Linear Light
+          or Vivid Light. What you gain over the other filters is that the sharpening sits on its
+          own layer. The original pixels are untouched, and you can change the opacity or delete the
+          layer next week. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks guide</Link> covers
+          blend modes and opacity.
+        </p>
+
+        <h2>Can I change the sharpening later?</h2>
+        <p>
+          Yes, in two ways. The High Pass layer above is one. The other is to choose{" "}
+          <strong>Layer → Smart Object → Convert to Smart Object</strong> before filtering. Any
+          filter you then pick is added as a smart filter, listed in the Properties panel, where you
+          can open it again and change its values or remove it. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart objects guide</Link> has the
+          details. Filters can&apos;t run on text or shape layers. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the whole Filter menu, and the{" "}
+          <Link href="/sharpen-image">sharpen image guide</Link> is the short version of this post.
+        </p>
+        <p>
+          To sharpen small areas by hand, the Sharpen tool paints the effect with a brush; see{" "}
+          <Link href="/blog/blur-sharpen-and-smudge-tools-explained">
+            Blur, Sharpen and Smudge tools explained
+          </Link>
+          .
+        </p>
+
+        <h2>How does this compare with GIMP?</h2>
+        <p>
+          GIMP&apos;s manual lists the same filter under{" "}
+          <strong>Filters → Enhance → Sharpen (Unsharp Mask)…</strong> with Radius, Amount and
+          Threshold, and a High Pass filter under <strong>Filters → Enhance → High Pass…</strong>{" "}
+          with Std. Dev. and Contrast settings. Its High Pass page describes the same
+          duplicate-layer method with the Soft light or Hard light mode. The technique carries over.
+          Picstea&apos;s High Pass has a single Radius and no Contrast setting. The{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> page compares the two more broadly.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Which sharpening filter should I start with?</h3>
+        <p>
+          Unsharp Mask at Amount 100%, Radius 1.5 px and Threshold 0, viewed at 100%. Move to Smart
+          Sharpen if the softness looks like missed focus or camera movement.
+        </p>
+        <h3>Why do I get bright halos around edges?</h3>
+        <p>
+          The Radius is too large for the size of the detail, or the Amount is too high. Lower
+          Radius first, then Amount.
+        </p>
+        <h3>Why did the photo get grainier?</h3>
+        <p>
+          Sharpening raises every small difference, and grain is one of them. Raise Threshold in
+          Unsharp Mask or Reduce noise in Smart Sharpen, or sharpen only a selected area.
+        </p>
+        <h3>Can sharpening be part of an action?</h3>
+        <p>
+          Yes. Filters are recorded in actions with their settings, so one recorded Unsharp Mask can
+          be played over up to 200 files with Batch. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions guide</Link> shows how.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Unsharp Mask on a photo at 100% zoom.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
