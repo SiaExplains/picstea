@@ -9741,6 +9741,211 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-photo-collage-in-your-browser",
+    title: "How to make a photo collage in your browser",
+    description:
+      "Make a photo collage in Picstea: draw a frame for each photo on a 10 px grid, even out the gaps with Distribute, clip the photos in and export a JPEG.",
+    published: "2026-12-24",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a photo collage in Picstea, create a canvas with <strong>File → New…</strong>,
+          draw one rectangle for each photo, place a photo directly above each rectangle and choose{" "}
+          <strong>Layer → Create Clipping Mask</strong> so the photo shows only inside its
+          rectangle. A 10 px grid and <strong>Layer → Distribute</strong> keep the gaps equal, and
+          locking the rectangles stops them from moving while you reframe the photos. When it looks
+          right, <strong>File → Export As…</strong> saves the collage as a JPEG.
+        </p>
+        <p>
+          The example here uses four photos from a weekend trip on a 1080 × 1080 square: one wide
+          photo across the top and three square ones below, with 30 px of white between them and
+          around the edge. Your browser reads the photos from your disk and they stay on your
+          device; nothing is uploaded.
+        </p>
+
+        <h2>How do I set up the canvas and a grid?</h2>
+        <p>
+          Open <EditorLink>the editor</EditorLink> and choose <strong>File → New…</strong>{" "}
+          (Ctrl+Alt+N, or Cmd+Alt+N on a Mac). Type &ldquo;instagram&rdquo; into{" "}
+          <strong>Search sizes</strong> and click <strong>Instagram post</strong>, which is 1080 ×
+          1080 px. Leave <strong>Background</strong> on <strong>White</strong> and click{" "}
+          <strong>Create</strong>. The white background is what will show in the gaps. It arrives as
+          a layer called Background that is already locked.
+        </p>
+        <p>
+          Now choose <strong>View → Grid Size…</strong>, type 10 into{" "}
+          <strong>Grid every (px)</strong> and click <strong>OK</strong>. The field accepts 2 to
+          1000 and the dialog turns the grid on. <strong>View → Snap</strong> is ticked by default,
+          so with a line every 10 px, each edge you draw or drag lands on a multiple of 10. The
+          numbers for this layout are all multiples of 10: three squares of 320 px and four gaps of
+          30 px add up to 1080.
+        </p>
+
+        <h2>How do I draw the frames?</h2>
+        <p>
+          Each photo gets a rectangle that acts as its frame. Press <strong>U</strong> for the Shape
+          tool and click <strong>Rectangle</strong> in the options bar. Tick <strong>Fill</strong>{" "}
+          and leave the colour as it is, since the photos will cover it. Untick{" "}
+          <strong>Stroke</strong> and set <strong>Radius</strong> to 0.
+        </p>
+        <ol>
+          <li>
+            Drag a box across the top of the canvas. In the Properties panel, under{" "}
+            <strong>Transform</strong>, type 1020 into <strong>W</strong> and 670 into{" "}
+            <strong>H</strong>, then 30 into <strong>X</strong> and 30 into <strong>Y</strong>,
+            pressing Enter after each. Set the size first: W and H resize the shape around its
+            centre, which moves its corner.
+          </li>
+          <li>
+            Drag a small box in the bottom-left corner, holding <strong>Shift</strong> to keep it
+            square. Give it W 320, H 320, X 30 and Y 730.
+          </li>
+          <li>
+            With that square selected, press Cmd/Ctrl+J twice (
+            <strong>Layer → Duplicate Layer</strong>). Each copy sits exactly on top of the
+            original. Select one copy and type 730 into X to send it to the right-hand side. Drag
+            the other copy to somewhere near the middle.
+          </li>
+          <li>
+            Cmd-click (Ctrl-click) the three squares in the Layers panel and choose{" "}
+            <strong>Layer → Distribute → Distribute Horizontal Spacing</strong>. The two outer
+            squares stay where they are and the middle one moves until both gaps are the same, which
+            here is 30 px.
+          </li>
+        </ol>
+        <p>
+          With several layers selected, the Properties panel shows the same commands as buttons;
+          this one is labelled <strong>H spacing</strong>. Double-click a layer&apos;s name, or
+          press F2, to rename the four rectangles to something like &ldquo;Frame top&rdquo; and
+          &ldquo;Frame left&rdquo;. The post on{" "}
+          <Link href="/blog/select-align-and-distribute-several-layers">
+            selecting, aligning and distributing several layers
+          </Link>{" "}
+          has more on multi-layer selections.
+        </p>
+
+        <h2>How do I stop the frames from moving?</h2>
+        <p>
+          Click the first frame in the Layers panel, Shift-click the last one to select all four,
+          and choose <strong>Layer → Lock Layers</strong>. Clicking the padlock on any of the
+          selected rows does the same thing for all of them. A locked layer can&apos;t be dragged.
+          If you try, Picstea shows a message such as &ldquo;&quot;Frame top&quot; is locked. Unlock
+          it to move it.&rdquo; and the layer&apos;s settings in the Properties panel are greyed out
+          under the note <strong>Layer is locked.</strong> A photo can still be clipped to a locked
+          frame.
+        </p>
+
+        <h2>How do I put a photo in each frame?</h2>
+        <ol>
+          <li>Click the top frame in the Layers panel.</li>
+          <li>
+            Choose <strong>File → Place → Place Image as Layer…</strong> and pick the photo. It
+            arrives centred on the canvas at its original pixel size, directly above the layer you
+            had selected.
+          </li>
+          <li>
+            Choose <strong>Layer → Create Clipping Mask</strong> (Cmd/Ctrl+Alt+G). The photo now
+            shows only inside the frame, and the Layers panel indents it with ↳.
+          </li>
+          <li>
+            Press <strong>Cmd/Ctrl+T</strong> for Free Transform, hold <strong>Shift</strong> to
+            keep the proportions and drag a corner handle until the photo just covers the frame.
+            Drag inside the box to choose which part shows.
+          </li>
+        </ol>
+        <p>
+          Repeat this for the three squares. Each photo is larger than its frame, and the hidden
+          part still counts when the Move tool&apos;s <strong>Auto-select layer</strong> option
+          picks a layer under the pointer, so a click in one square can pick up the photo that
+          belongs to its neighbour. If that happens, untick <strong>Auto-select layer</strong> in
+          the options bar, select the photo you want in the Layers panel and drag again. The{" "}
+          <Link href="/blog/make-a-youtube-thumbnail">YouTube thumbnail post</Link> uses the same
+          clipping mask with a rounded frame and a border.
+        </p>
+
+        <h2>How do I keep track of eight layers?</h2>
+        <p>
+          Four frames and four photos are already a long list, and colour labels make it easier to
+          read. Select a frame and its photo, then choose{" "}
+          <strong>Layer → Colour Label → Blue</strong>. A blue bar appears at the left edge of both
+          rows. The choices are Red, Orange, Yellow, Green, Blue, Violet and Gray, plus{" "}
+          <strong>No Colour</strong> to remove the label, and the same list is under{" "}
+          <strong>Color</strong> when you right-click a layer. I give each frame and photo pair its
+          own colour. Labels don&apos;t change the image, and they are saved in projects and PSD
+          files.
+        </p>
+        <p>
+          You can also put each pair in a group. Select the frame and its photo and choose{" "}
+          <strong>Layer → Group Layers</strong> (Cmd/Ctrl+G). The group is named Group 1, Group 2
+          and so on, the layers keep their order inside it so the clipping mask still works, and the
+          group can be collapsed to one row. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks guide</Link> covers
+          groups in more detail.
+        </p>
+
+        <h2>How do I change the corners or the background colour?</h2>
+        <p>
+          For rounded corners, unlock a frame, select it and type a value into{" "}
+          <strong>Radius</strong> in the Properties panel. The clipped photo takes the new corners
+          at once. The field belongs to the active layer, so the four frames are changed one at a
+          time.
+        </p>
+        <p>
+          For gaps in another colour, click the padlock on the Background layer to unlock it and
+          pick a colour in the <strong>Color</strong> field of the Properties panel. To swap a
+          photo, delete it, select its frame, then place and clip the new one as before.
+        </p>
+
+        <h2>How do I export the collage?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E), pick <strong>JPEG</strong>{" "}
+          and leave <strong>Quality</strong> at 90%. The grid is never part of the exported image.
+          If you want to see the collage without it first, <strong>View → Show → Grid</strong>{" "}
+          (Cmd/Ctrl+&apos;) turns it off. The{" "}
+          <Link href="/docs/guides-grid-and-snapping">rulers, guides, grid and snapping guide</Link>{" "}
+          explains what else snaps.
+        </p>
+        <p>
+          Choose <strong>File → Save Project As…</strong> as well. The <code>.picstea</code> file
+          keeps the frames, labels and locks, so next month&apos;s collage only needs new photos.
+        </p>
+
+        <h2>What does Picstea not do here?</h2>
+        <p>
+          Picstea has no ready-made collage layouts and no command that arranges photos for you. You
+          draw the frames yourself, and changing the gap later means retyping the frame sizes. If
+          you would rather pick a layout and drop photos into it, the{" "}
+          <Link href="/canva-alternative">Picstea vs Canva</Link> page compares the two ways of
+          working.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I make a collage with more than four photos?</h3>
+        <p>
+          Yes. Draw one rectangle per photo. For a 3 × 3 grid on the same canvas, use nine 320 px
+          squares with rows at Y 30, 380 and 730. <strong>Distribute Vertical Spacing</strong> evens
+          out a column the way the horizontal command evens out a row.
+        </p>
+        <h3>Why is Distribute greyed out?</h3>
+        <p>
+          It needs three or more layers selected. With two, type their positions into X and Y in the
+          Properties panel instead.
+        </p>
+        <h3>Can the gaps be transparent?</h3>
+        <p>
+          Yes. Choose <strong>Transparent</strong> for <strong>Background</strong> in the New dialog
+          and export a PNG, because JPEG has no transparency. The{" "}
+          <Link href="/blog/png-vs-jpeg-vs-webp">PNG vs JPEG vs WebP post</Link> compares the
+          formats.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and start from the Instagram post preset.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
