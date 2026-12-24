@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-24
+
+### Added
+
+- Blog post **How to make a photo collage in your browser**: frames drawn on a 10 px grid, equal
+  gaps with Distribute, locked frames, photos clipped in, colour labels and groups, and JPEG export.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added
