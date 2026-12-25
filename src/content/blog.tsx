@@ -9741,6 +9741,203 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "watermark-a-photo-picstea-vs-gimp",
+    title: "Watermark a photo: Picstea vs GIMP",
+    description:
+      "Add a corner signature, an embossed mark or a repeated text watermark to a photo in Picstea, reuse it on other photos, and see how GIMP does the same.",
+    published: "2026-12-25",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To watermark a photo in Picstea, open it, type your name with the Type tool, line the text
+          up with a corner using <strong>Layer → Align</strong> and lower the layer&apos;s{" "}
+          <strong>Opacity</strong> in the Properties panel. To cover the whole photo, merge the text
+          into an empty layer and run <strong>Filter → Other → Repeat…</strong>, which tiles it in
+          rows and columns. GIMP can do both too, with its Text tool and its Tile filter. For a
+          folder of photos GIMP has the advantage, because it can be scripted and Picstea&apos;s
+          Batch can&apos;t add text or a logo.
+        </p>
+        <p>
+          The example is a 2400 × 1600 px photo that a photographer wants to send to a client as a
+          proof, marked &ldquo;© Studio North&rdquo;. Both programs work on your own computer. In
+          Picstea the photo is opened inside the browser and nothing is uploaded, so the unmarked
+          version stays with you.
+        </p>
+
+        <h2>How do I put a small watermark in the corner?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the editor</EditorLink> and press <strong>T</strong> for
+            the Type tool. Click on the photo, type the text and press Cmd/Ctrl+Enter to finish.
+            With a US keyboard, © is Option+G on a Mac; in Windows, hold Alt and type 0169 on the
+            number pad.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Size</strong> and <strong>Color</strong>. On this
+            photo I use 60 px and white.
+          </li>
+          <li>
+            Choose <strong>Layer → Align → Align Right Edges</strong>, then{" "}
+            <strong>Layer → Align → Align Bottom Edges</strong>. A single layer lines up with the
+            canvas, so the text lands in the bottom right corner, touching both edges.
+          </li>
+          <li>
+            Press <strong>V</strong> for the Move tool and nudge the text inwards. An arrow key
+            moves it 1 px, and Shift with an arrow key moves it 10 px.
+          </li>
+          <li>
+            Set <strong>Opacity</strong> to about 50%. If the corner is bright, tick{" "}
+            <strong>Drop shadow</strong> under Effects so white text still shows.
+          </li>
+        </ol>
+        <p>
+          The text stays editable, so next year&apos;s date is a quick change. The{" "}
+          <Link href="/add-text-to-photo">add text to a photo</Link> guide covers fonts and spacing.
+          If your mark is a logo, use <strong>File → Place → Place Embedded…</strong> with a
+          transparent PNG or an SVG and align it the same way.
+        </p>
+
+        <h2>How do I make an embossed, see-through watermark?</h2>
+        <p>
+          An embossed mark has no colour of its own. You see only the light and dark edges of the
+          letters, with the photo showing through. Select the text layer and choose{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>. Open the <strong>Styles</strong>{" "}
+          page and click <strong>Embossed</strong>, one of the built-in styles. Then go back to the{" "}
+          <strong>Blending Options</strong> page and drag <strong>Fill Opacity</strong> to 0.
+        </p>
+        <p>
+          Fill Opacity fades the letters but leaves the bevel around them, while{" "}
+          <strong>Opacity</strong> fades both. The Embossed style uses a 10 px bevel, which suits
+          text around 200 px tall. For smaller text, open <strong>Bevel and Emboss</strong> and
+          lower <strong>Size</strong>. To keep the look for other photos, click{" "}
+          <strong>New Style…</strong> and give it a name. Saved styles stay in this browser, but the
+          dialog applies them with one click, Fill Opacity included.
+        </p>
+
+        <h2>How do I repeat a watermark across the whole photo?</h2>
+        <p>
+          A corner mark can be cropped off. A repeated one is harder to remove, which is why proofs
+          often carry it. Picstea&apos;s Repeat filter shrinks a layer and tiles it inside the same
+          box, so the layer needs to be as large as the photo before you run it.
+        </p>
+        <ol>
+          <li>
+            Type the text and make it large, because it is about to shrink. I use 220 px. Set{" "}
+            <strong>°</strong> under Transform to −30 to tilt it.
+          </li>
+          <li>
+            Centre it with <strong>Layer → Align → Align Horizontal Centers</strong> and{" "}
+            <strong>Align Vertical Centers</strong>.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Layer</strong>, then{" "}
+            <strong>Layer → Arrange → Send Backward</strong>. The empty layer now sits between the
+            photo and the text.
+          </li>
+          <li>
+            Select the text layer again and choose <strong>Layer → Merge Down</strong> (Cmd/Ctrl+E).
+            The text is now pixels on a layer the size of the photo. Check that only the photo and{" "}
+            <strong>Layer 1</strong> are left; if you merged into the photo by mistake, undo.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Repeat…</strong>, set <strong>Columns</strong> and{" "}
+            <strong>Rows</strong> to 4 and leave <strong>Mirror</strong> off, or half the tiles will
+            read backwards. Click <strong>OK</strong>.
+          </li>
+          <li>
+            Lower the layer&apos;s <strong>Opacity</strong> to about 25%.
+          </li>
+        </ol>
+        <p>
+          With 4 columns and 4 rows the 220 px text comes out at 55 px, sixteen times over. Both
+          settings go from 1 to 50. Use the same number for each, since different numbers stretch
+          the letters. The wording is fixed once you merge, so before step 4 duplicate the text
+          layer and hide the copy if you expect to change it. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the other filters in that menu.
+        </p>
+
+        <h2>How do I use the same watermark on other photos?</h2>
+        <p>
+          Hide the photo layer by clicking its eye in the Layers panel, then choose{" "}
+          <strong>File → Export As…</strong> and <strong>PNG</strong>. You get a transparent file
+          with only the watermark in it. In the next photo, choose{" "}
+          <strong>File → Place → Place Embedded…</strong> and pick that PNG. It arrives centred at
+          its original size as a smart object. If the photo has other dimensions, drag a corner
+          handle with the Move tool and hold <strong>Shift</strong> to keep the proportions.
+        </p>
+        <p>
+          For several photos of the same size, one document is quicker. Select the photo layer and
+          choose <strong>File → Place → Place Image as Layer…</strong>; you can pick more than one
+          file. The new photos land above the first photo and below the watermark. Show one at a
+          time and export each. Give every export its own name, because the suggested file name
+          comes from the document.
+        </p>
+
+        <h2>Can Picstea watermark a whole folder at once?</h2>
+        <p>
+          No. <strong>File → Automate → Batch…</strong> plays a recorded action on up to 200 files,
+          but actions don&apos;t record typed text or placed images, so an action can&apos;t bring
+          in a watermark. Batch is still useful for steps that are recorded, such as filters and
+          adjustment layers. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions and batch guide</Link> has
+          the full list.
+        </p>
+
+        <h2>How do you add a watermark in GIMP?</h2>
+        <p>
+          GIMP is a desktop program, so you install it first. According to its 3.0 manual, the Text
+          tool (also <strong>T</strong>) puts text on a new layer that you can edit on the canvas,
+          and the Layers dialog has an Opacity slider and a Mode menu. A corner watermark therefore
+          takes about the same steps as in Picstea.
+        </p>
+        <p>
+          The repeated version works differently. <strong>Filters → Map → Tile…</strong> makes
+          copies of an image inside a new, bigger one. You make a small image holding one watermark,
+          then enter the new width and height. The manual suggests multiples of the original size so
+          no tile is cut off. After saving the result, <strong>File → Open as Layers…</strong> adds
+          it on top of the photo. Tile keeps the mark at its original size, where Picstea&apos;s
+          Repeat shrinks it to fit.
+        </p>
+        <p>
+          For a large set, GIMP can be started from the command line with <code>--batch</code> to
+          run a script, and with <code>--no-interface</code> to keep its window closed. You have to
+          write or find that script. The <Link href="/gimp-alternative">GIMP alternative</Link> page
+          compares the two programs more broadly.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>How visible should a watermark be?</h3>
+        <p>
+          I start at 50% opacity for a corner mark and 25% for a repeated one, then check it over
+          the lightest and darkest parts of the photo at <strong>View → 100%</strong>. White text
+          disappears on a pale sky, and a drop shadow or the embossed version helps there.
+        </p>
+        <h3>Can someone remove my watermark?</h3>
+        <p>
+          Yes, with enough effort. A corner mark can be cropped or retouched away, and a repeated
+          one takes longer. Sending a smaller copy also helps: <strong>Image → Image Size…</strong>{" "}
+          reduces the pixels before you export.
+        </p>
+        <h3>Should I export the marked photo as JPEG or PNG?</h3>
+        <p>
+          JPEG for photos, since the file is smaller. Both formats flatten the layers, so the client
+          can&apos;t switch the watermark off. Don&apos;t send a PSD or a <code>.picstea</code>{" "}
+          project, because those keep it on a separate layer.
+        </p>
+        <h3>Does Picstea add its own watermark?</h3>
+        <p>
+          No. Exports contain only what is in your document, and you don&apos;t need an account to
+          save them.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> with a photo you want to share and try the corner
+          version first.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
