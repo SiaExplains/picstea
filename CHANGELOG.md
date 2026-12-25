@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-25
+
+### Added
+
+- Blog post **Watermark a photo: Picstea vs GIMP**: a corner signature, an embossed mark and a
+  repeated text watermark, how to reuse one on other photos, and how GIMP does the same.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added
