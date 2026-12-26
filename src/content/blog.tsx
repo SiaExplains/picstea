@@ -9741,6 +9741,220 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-wood-texture-from-scratch",
+    title: "Make a wood texture from scratch in your browser",
+    description:
+      "Draw a wood grain background without a photo: Fibers for the grain, Displace to bend it, Gradient Map for the colour, then Offset and Stroke for floorboards.",
+    published: "2026-12-26",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a wood texture without a photo, fill a pixel layer and run{" "}
+          <strong>Filter → Render → Fibers…</strong> to get straight grey grain, bend the grain with{" "}
+          <strong>Filter → Distort → Displace…</strong>, and colour it with a{" "}
+          <strong>Gradient Map</strong> adjustment layer that runs from dark brown to tan. That
+          gives you one wide board. Offset and Stroke can then cut it into planks.
+        </p>
+        <p>
+          The example is a 1600 × 1200 px floor of four planks, to go behind a menu or a product
+          shot. It all runs in your browser, nothing is uploaded, and since no photo is involved you
+          have no stock licence to check.
+        </p>
+
+        <h2>How do I set up the canvas?</h2>
+        <ol>
+          <li>
+            Open the <EditorLink>editor</EditorLink>, choose <strong>File → New…</strong> and create
+            a 1600 × 1200 px document.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Layer</strong> (Cmd/Ctrl+Shift+N).
+          </li>
+          <li>
+            Press Cmd/Ctrl+A, choose <strong>Edit → Fill with Foreground</strong>, then press
+            Cmd/Ctrl+D to deselect.
+          </li>
+        </ol>
+        <p>
+          The colour of the fill makes no difference, because Fibers paints over it. The step is
+          there because filters need a pixel layer with something on it, and on an empty layer
+          Picstea shows a notice instead of opening the filter.
+        </p>
+
+        <h2>How do I draw the wood grain?</h2>
+        <p>
+          Choose <strong>Filter → Render → Fibers…</strong> and set <strong>Variance</strong> to 6
+          and <strong>Strength</strong> to 64. The layer fills with vertical grey strands. Both
+          sliders go from 1 to 64:
+        </p>
+        <ul>
+          <li>
+            <strong>Variance</strong> sets how fast the shade changes from left to right. Low values
+            give broad, soft bands like pine. The default of 16 gives fine, tight lines, and past 33
+            the slider has no further effect.
+          </li>
+          <li>
+            <strong>Strength</strong> sets how long each strand is. The default of 4 looks more like
+            cloth than wood, so I use the maximum.
+          </li>
+        </ul>
+        <p>
+          Fibers is random. The pattern stays the same while you move the sliders, and closing the
+          dialog and opening it again gives you a different one. On layers above 2 megapixels the
+          preview is calculated at a smaller size, so the strands you get after pressing{" "}
+          <strong>OK</strong> won&apos;t match the preview line for line. The 1600 × 1200 px layer
+          here is just under that limit.
+        </p>
+
+        <h2>How do I make the grain look less straight?</h2>
+        <p>
+          Real grain drifts sideways as it runs along the board. Choose{" "}
+          <strong>Filter → Distort → Displace…</strong> and use these settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Horizontal scale</strong> 50% and <strong>Vertical scale</strong> 0%, so the
+            strands only move left and right.
+          </li>
+          <li>
+            <strong>Displacement map</strong>: <strong>Clouds</strong>. This is soft random noise
+            that Picstea generates; you don&apos;t load a file.
+          </li>
+          <li>
+            <strong>Map size</strong> 500 px. A large map gives long, lazy bends. At 60 px, the
+            default, the grain looks shaky.
+          </li>
+          <li>
+            <strong>Undefined areas</strong>: <strong>Wrap around</strong>. The default,{" "}
+            <strong>Repeat edge pixels</strong>, can leave a flat smear along the left or right
+            edge.
+          </li>
+        </ul>
+        <p>
+          For calmer wood, lower the horizontal scale to about 25%. If you want the whole board to
+          bow in one direction, add <strong>Filter → Distort → Shear…</strong> with{" "}
+          <strong>Amount</strong> around 8%. It pushes the middle of the layer sideways and leaves
+          the top and bottom edges where they are.
+        </p>
+
+        <h2>How do I turn the grey grain brown?</h2>
+        <p>
+          Choose <strong>Layer → New Adjustment Layer → Gradient Map…</strong>. In the Properties
+          panel, click the first stop&apos;s swatch and set a dark brown such as #4a2a14, then set
+          the second stop to a light tan such as #e0b07a. The dark strands take the first colour and
+          the light strands the second.
+        </p>
+        <p>
+          The grain underneath is still grey, so you can change the wood whenever you like by
+          picking two other colours. Try #2b1a12 and #8a5a3a for something closer to walnut, or
+          #6b6660 and #cfc8bd for weathered grey boards. <strong>Add stop</strong> puts in a third
+          colour if two look too even. The{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">
+            adjustment layers post
+          </Link>{" "}
+          has more on Gradient Map.
+        </p>
+
+        <h2>How do I split the board into planks?</h2>
+        <p>
+          Each plank needs grain that doesn&apos;t continue into its neighbour, and a dark gap. Both
+          are done on the grain layer, so select it in the Layers panel first.
+        </p>
+        <ol>
+          <li>
+            Choose <strong>View → Grid Size…</strong> and enter 400. The grid switches on, and with{" "}
+            <strong>View → Snap</strong> ticked the marquee sticks to it.
+          </li>
+          <li>
+            Press <strong>M</strong> and drag a marquee over the second plank, from the top edge to
+            the bottom. The status bar should read 400 × 1200.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Offset…</strong>. Leave <strong>Horizontal</strong> at
+            0, set <strong>Vertical</strong> to 850 and keep <strong>Undefined areas</strong> on{" "}
+            <strong>Wrap around</strong>.
+          </li>
+          <li>
+            Choose <strong>Edit → Stroke…</strong>, set the width to 4 px, the colour to black and
+            the location to <strong>Center</strong>.
+          </li>
+          <li>
+            Repeat for the third and fourth planks with other vertical values, such as 300 and 700.
+          </li>
+        </ol>
+        <p>
+          The filter only changes what is inside the selection, so each plank slides down by its own
+          amount. Where the bottom of the grain wraps round to meet the top, you get a break across
+          the plank that looks like two boards laid end to end. Different vertical values stagger
+          those joints. The stroke is painted in black on the grey layer, and the Gradient Map turns
+          it into your darkest brown. Stroke draws nothing along the edges of the canvas, so the
+          texture has no frame around it. The <Link href="/docs/selections">selections guide</Link>{" "}
+          covers the marquee and its options.
+        </p>
+
+        <h2>How do I make the colour less even?</h2>
+        <p>
+          With the grain layer selected, add another new layer and fill it as before. It lands above
+          the grain and below the Gradient Map. Run <strong>Filter → Render → Clouds…</strong> with{" "}
+          <strong>Scale</strong> at 600 px, then set the layer&apos;s <strong>Blend</strong> to{" "}
+          <strong>Soft Light</strong> in the Properties panel. Some areas of the floor go darker and
+          others lighter, as if the boards had aged. Lower the <strong>Opacity</strong> if it looks
+          stained.
+        </p>
+
+        <h2>How do I turn the planks sideways and save the texture?</h2>
+        <p>
+          Fibers only draws vertical strands. For horizontal boards, choose{" "}
+          <strong>Image → Image Rotation → 90° Clockwise</strong> at the end, which turns the canvas
+          and every layer together. If you need a landscape result, start with a 1200 × 1600 px
+          document.
+        </p>
+        <p>
+          Save a copy with <strong>File → Save Project As…</strong> so the colours stay editable,
+          then use <strong>File → Export As…</strong>. JPEG or WebP suits a texture this detailed,
+          as a lossless PNG will be much larger. The{" "}
+          <Link href="/blog/png-vs-jpeg-vs-webp">PNG vs JPEG vs WebP post</Link> explains why.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I add knots to the wood?</h3>
+        <p>
+          There is no knot filter. <strong>Filter → Liquify…</strong> is the closest: use its Twirl
+          Clockwise and Bloat tools on the grain layer to swirl the strands around a point. The{" "}
+          <Link href="/liquify">Liquify guide</Link> shows how the tools work.
+        </p>
+        <h3>Does the texture tile without seams?</h3>
+        <p>
+          Not by itself. The{" "}
+          <Link href="/blog/make-a-seamless-texture-picstea-vs-photoshop-gimp">
+            seamless texture post
+          </Link>{" "}
+          shows how to move the seams to the middle and paint them out.
+        </p>
+        <h3>Can I change the grain settings later?</h3>
+        <p>
+          Only partly. After <strong>Layer → Smart Object → Convert to Smart Object</strong>, Fibers
+          and Displace are added as smart filters with settings you can reopen. But a smart object
+          is redrawn at the size it is shown, and Fibers draws a different pattern at each size, so
+          the grain changes when you zoom out or rasterize the layer. For this texture I stay on a
+          pixel layer and use undo.
+        </p>
+        <h3>Can I make several different boards quickly?</h3>
+        <p>
+          Yes. Record the fill, Fibers, Displace and Gradient Map steps as an action. The settings
+          are saved but the random pattern isn&apos;t, so every time you play it you get new grain.
+          The <Link href="/docs/actions-batch-colours-and-history">actions guide</Link> explains
+          recording.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink>, run Fibers at Variance 6 and Strength 64, and
+          change the two browns until it looks like your table.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

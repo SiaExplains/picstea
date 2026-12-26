@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-26
+
+### Added
+
+- Blog post **Make a wood texture from scratch in your browser**: drawing wood grain with Fibers, bending
+  it with Displace, colouring it with a Gradient Map, and cutting it into planks with Offset and Stroke.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added
