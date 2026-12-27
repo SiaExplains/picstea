@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-27
+
+### Added
+
+- Blog post **Glitch effect on a photo: Picstea vs GIMP**: tearing strips with Offset, splitting red
+  and blue with channel-limited layers, scan lines with Pattern Overlay, and how GIMP does each part.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added

@@ -9741,6 +9741,210 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "glitch-effect-on-a-photo-picstea-vs-gimp",
+    title: "Glitch effect on a photo: Picstea vs GIMP",
+    description:
+      "Make a glitch effect by hand in Picstea with shifted colour channels, torn strips and scan lines, and see which steps GIMP's own filters do faster.",
+    published: "2026-12-27",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a glitch effect in Picstea, shift a few horizontal strips of the photo sideways
+          with the <strong>Offset</strong> filter, add one copy of the layer that only changes red
+          and another that only changes blue, nudge those copies apart, and lay thin dark lines over
+          the top. Picstea has no one-click glitch filter. GIMP&apos;s <strong>Shift</strong> filter
+          tears a photo into random rows in one step, which Picstea can&apos;t do. The colour split
+          is easier in Picstea, because a layer can be limited to one channel and moved while you
+          watch.
+        </p>
+        <p>
+          The example is a 1600 × 1200 px portrait of a singer that should become a gig poster. The
+          pixel values below suit that size, so double them for a photo twice as wide. Picstea does
+          the work in your browser tab, so the photo stays on your device and nothing is uploaded.
+        </p>
+
+        <h2>How do I tear the photo into shifted strips?</h2>
+        <p>
+          Do this step first. The colour copies you make later are copies of this layer, so they
+          pick up the same tears.
+        </p>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the Picstea editor</EditorLink> and press Cmd/Ctrl+J (
+            <strong>Layer → Duplicate Layer</strong>). The bottom layer stays as your untouched
+            original.
+          </li>
+          <li>
+            Press M for the Rectangular Marquee and drag a wide, flat box across the whole photo,
+            about 80 px high, at the forehead.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Offset…</strong>. Set <strong>Horizontal</strong> to 60
+            and leave <strong>Undefined areas</strong> on <strong>Wrap around</strong>, then press{" "}
+            <strong>OK</strong>. Only the strip moves. What leaves on the right comes back in on the
+            left, so there is no hole.
+          </li>
+          <li>
+            Drag another box of a different height over the mouth and choose{" "}
+            <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Option/Alt+F) to repeat the same shift,
+            or open Offset again and enter a negative number to push the strip left.
+          </li>
+        </ol>
+        <p>
+          Three to five strips of uneven height are enough here. With a strip selected you can also
+          run <strong>Filter → Pixelate → Mosaic…</strong> at a <strong>Cell size</strong> of about
+          24 px, which looks like a badly compressed video frame. Press Cmd/Ctrl+D to deselect when
+          you finish. The <Link href="/docs/selections">selections guide</Link> covers the marquee
+          tools.
+        </p>
+
+        <h2>How do I split the red and blue channels?</h2>
+        <ol>
+          <li>
+            Select the torn layer and press Cmd/Ctrl+J. Double-click the copy&apos;s name and call
+            it Red.
+          </li>
+          <li>
+            Choose <strong>Layer → Layer Style → Blending Options…</strong>. Under{" "}
+            <strong>Advanced Blending</strong>, find <strong>Channels</strong>, untick{" "}
+            <strong>G</strong> and <strong>B</strong>, and press <strong>OK</strong>. The layer now
+            changes only the red part of the picture. Nothing looks different yet, because it sits
+            exactly on top of its twin.
+          </li>
+          <li>
+            Press V for the Move tool and use the arrow keys. Each press moves the layer 1 px, or 10
+            px with Shift. Go 12 px to the left and red fringes appear.
+          </li>
+          <li>
+            Select the torn layer again, press Cmd/Ctrl+J and name this copy Blue. In Blending
+            Options untick <strong>R</strong> and <strong>G</strong>, then move it 12 px to the
+            right.
+          </li>
+        </ol>
+        <p>
+          Go back to the torn layer for the second copy. A duplicate of Red would keep red&apos;s
+          channel setting. You can move each colour again whenever you like, and in any direction: a
+          few pixels up on Blue makes the split look less tidy. The{" "}
+          <Link href="/blog/layer-styles-blend-if-and-the-image-menu">layer styles post</Link>{" "}
+          describes the other controls in that dialog.
+        </p>
+
+        <h2>Is there a faster way to get the colour fringes?</h2>
+        <p>
+          Yes, <strong>Filter → Stylize → Chromatic Aberration…</strong> on the torn layer. Set{" "}
+          <strong>Mode</strong> to <strong>Linear</strong> and <strong>Amount</strong> to 12 px. At
+          an <strong>Angle</strong> of 0° red moves right and blue moves left by that amount, and
+          180° swaps them. It takes one dialog, but both colours always move the same distance in
+          opposite directions, and on a pixel layer the result is fixed once you press OK. For a
+          poster the two layers are worth the extra minute.
+        </p>
+
+        <h2>How do I add scan lines?</h2>
+        <ol>
+          <li>
+            Click the top layer in the Layers panel, then choose{" "}
+            <strong>Layer → New → New Fill Layer</strong>. It covers the photo for now, and its
+            colour doesn&apos;t matter.
+          </li>
+          <li>
+            Open <strong>Layer → Layer Style → Blending Options…</strong>, tick{" "}
+            <strong>Pattern Overlay</strong>, pick the horizontal stripes and set{" "}
+            <strong>Scale</strong> to 25%. That gives lines 2 px thick with 2 px between them.
+          </li>
+          <li>
+            Click <strong>Blending Options</strong> at the top of the list, set{" "}
+            <strong>Blend Mode</strong> to <strong>Multiply</strong> and <strong>Opacity</strong> to
+            40%, and press <strong>OK</strong>.
+          </li>
+        </ol>
+        <p>
+          The lines must sit above both colour copies. If Red ends up on top, red comes through at
+          full strength and the whole picture turns pink. Judge the lines at{" "}
+          <strong>View → 100%</strong> (Cmd/Ctrl+1), since lines this thin can blur or form bands
+          when you zoom out.
+        </p>
+        <p>
+          To finish, choose <strong>File → Export As…</strong>. PNG keeps the lines crisp, while
+          JPEG tends to smear thin lines and strong colour edges. Keep a layered copy with{" "}
+          <strong>File → Save Project As…</strong> so you can still move the colours next week.
+        </p>
+
+        <h2>How would I do this in GIMP?</h2>
+        <p>The GIMP 3.0 manual has a command for each part of the effect:</p>
+        <ul>
+          <li>
+            Tearing: <strong>Filters → Distorts → Shift…</strong> moves every row of pixels by a
+            random distance, up to a limit you set between 1 and 200 px. It can work on the layer or
+            a selection, horizontally or vertically, and <strong>New Seed</strong> gives another
+            random version.
+          </li>
+          <li>
+            Colour split: <strong>Colors → Components → Decompose…</strong> with{" "}
+            <strong>Decompose to layers</strong> ticked makes a new greyscale image with one layer
+            per channel. <strong>Layer → Transform → Offset…</strong> shifts the content of one
+            layer, and <strong>Colors → Components → Compose…</strong> builds a colour image from
+            the channels again.
+          </li>
+          <li>
+            Screen texture: <strong>Filters → Distorts → Video Degradation…</strong> imitates the
+            red, green and blue dots of a low-resolution screen, with a choice of patterns.
+          </li>
+        </ul>
+        <p>
+          Picstea has no filter that moves each row by its own random amount, so Shift wins for
+          tearing. The nearest is <strong>Filter → Distort → Wave…</strong> with{" "}
+          <strong>Type</strong> set to <strong>Square</strong>, and that pushes columns up and down
+          as well as rows sideways, so it breaks the photo into blocks. Picstea has no RGB dot
+          filter either. GIMP&apos;s colour split takes more steps, because you work on grey layers
+          and see the colours after composing. The{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> page compares the two on everything
+          else.
+        </p>
+
+        <h2>Which one should I use?</h2>
+        <p>
+          Use GIMP if you want fine, noisy tearing over a whole photo, or its screen dot patterns.
+          It is a desktop program, so you need to install it first. Use Picstea if you want to
+          choose where each strip goes and adjust the colours by eye, or if you can&apos;t install
+          software on the computer you&apos;re using.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>How do I keep the face readable?</h3>
+        <p>
+          Leave the eyes out of the strips and keep the colour shift small. You can also select the
+          Red layer, choose <strong>Layer → Raster Mask → Add Layer Mask</strong> and paint black
+          over the eyes, then do the same on Blue. The fringes disappear there and stay everywhere
+          else. The <Link href="/docs/layers-groups-and-masks">layers and masks guide</Link>{" "}
+          explains masks.
+        </p>
+        <h3>Can I make glitch text the same way?</h3>
+        <p>
+          Yes. The channel copies work on a text layer as it is, and the text stays editable, though
+          you have to retype it on each copy. Offset and the other filters need pixels, so choose{" "}
+          <strong>Layer → Rasterize Layer</strong> before tearing it.
+        </p>
+        <h3>Can Picstea export an animated glitch GIF?</h3>
+        <p>
+          No. Picstea exports still images. You could export several versions with the strips in
+          different places and join them in another program.
+        </p>
+        <h3>Can I move a strip by hand instead of using Offset?</h3>
+        <p>
+          Yes. Select the strip, press V and drag it. The pixels leave a transparent hole behind
+          them, and the untouched original shows through it. Offset with{" "}
+          <strong>Wrap around</strong> fills the strip from the other side. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the rest of the Filter menu.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> with a portrait and try the red and blue copies
+          first.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
