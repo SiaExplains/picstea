@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-23
+
+### Added
+
+- Blog post **Liquify a photo: Picstea vs Photoshop and GIMP**: fixing a jacket shoulder, collar and
+  tie knot with the Liquify tools, protecting the background with a selection, and how Photoshop's
+  Liquify and GIMP's Warp Transform compare.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added

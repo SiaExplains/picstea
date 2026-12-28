@@ -9741,6 +9741,186 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "liquify-a-photo-picstea-vs-photoshop-gimp",
+    title: "Liquify a photo: Picstea vs Photoshop and GIMP",
+    description:
+      "Push, shrink and grow parts of a photo with Liquify in your browser, and how the same fix goes in Photoshop's Liquify and GIMP's Warp Transform.",
+    published: "2026-12-23",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To reshape part of a photo in Picstea, select a pixel layer, choose{" "}
+          <strong>Filter → Liquify…</strong>, pick <strong>Forward Warp</strong>,{" "}
+          <strong>Pucker</strong> or <strong>Bloat</strong> and drag on the preview, then press{" "}
+          <strong>OK</strong>. Photoshop&apos;s Liquify works the same way and adds freeze masks and
+          Smart Object support. GIMP does the job with its Warp Transform tool, straight on the
+          canvas.
+        </p>
+        <p>
+          The example here is a head-and-shoulders portrait for a team page, 4000 × 6000 px. The
+          jacket bunches up into a bump on one shoulder, one collar point sticks out sideways and
+          the tie knot looks flat. A door frame runs right behind the shoulder.
+        </p>
+
+        <h2>How do I open Liquify in Picstea?</h2>
+        <p>
+          Open the photo in <EditorLink>the editor</EditorLink> and press{" "}
+          <strong>Cmd/Ctrl+J</strong> to duplicate the layer, so the original stays underneath.
+          Liquify changes pixels and can&apos;t be a smart filter, so the copy is how you get back
+          to the original. Then choose <strong>Filter → Liquify…</strong>, near the top of the
+          Filter menu. The item is greyed out unless the active layer is an unlocked pixel layer.
+          For text, a shape or a smart object, use <strong>Layer → Rasterize Layer</strong> first.
+        </p>
+        <p>
+          Liquify opens in its own dialog with the tools on the left and a preview of the layer on
+          the right. The photo is read by your browser and nothing is uploaded. For a large photo
+          the preview is a reduced copy of about 0.7 megapixels, so it stays smooth while you drag.
+          When you press OK, the same distortion is applied to the layer at full size.
+        </p>
+
+        <h2>Which Liquify tool does what?</h2>
+        <p>There are seven tools:</p>
+        <ul>
+          <li>
+            <strong>Forward Warp</strong> pushes pixels the way you drag. It does nothing until you
+            move the pointer.
+          </li>
+          <li>
+            <strong>Pucker</strong> pulls pixels towards the middle of the brush, so the area gets
+            smaller. <strong>Bloat</strong> pushes them outwards, so it gets bigger.
+          </li>
+          <li>
+            <strong>Twirl Clockwise</strong> and <strong>Twirl Counterclockwise</strong> rotate the
+            pixels under the brush.
+          </li>
+          <li>
+            <strong>Reconstruct</strong> brings the original back a little at a time where you
+            paint. <strong>Smooth</strong> evens out a bumpy distortion.
+          </li>
+        </ul>
+        <p>
+          Every tool except Forward Warp keeps working while you hold the mouse button down without
+          moving, so a longer press gives a stronger effect. Two sliders set the brush:{" "}
+          <strong>Brush size (px)</strong>, from 2 px up to the longer side of the preview, and{" "}
+          <strong>Brush pressure (%)</strong>, from 1 to 100 with 50 as the default. The{" "}
+          <strong>[</strong> and <strong>]</strong> keys shrink and grow the brush by about a tenth.
+          The brush is strongest in the middle and fades to nothing at its edge.
+        </p>
+        <p>
+          The size is measured on the preview. On my 24-megapixel portrait the preview is about 683
+          × 1025 px, and the brush starts at 114 px, a sixth of the shorter side.
+        </p>
+
+        <h2>How do I fix the shoulder, the collar and the tie knot?</h2>
+        <ol>
+          <li>
+            For the shoulder, keep <strong>Forward Warp</strong>, make the brush a little wider than
+            the bump and lower the pressure to about 30. Start just outside the bump and drag
+            inwards in several short strokes. One long hard stroke leaves a dent.
+          </li>
+          <li>
+            For the collar, press <strong>[</strong> until the brush is about as wide as the collar
+            point, then nudge the tip back towards the tie.
+          </li>
+          <li>
+            For the knot, choose <strong>Bloat</strong>, centre a brush slightly larger than the
+            knot on it and hold for a moment. Release as soon as it looks right. If it went too far,{" "}
+            <strong>Pucker</strong> on the same spot takes it back.
+          </li>
+          <li>
+            If an edge looks wobbly, a few passes with <strong>Smooth</strong> usually fix it.{" "}
+            <strong>Reconstruct</strong> returns a spot to the original, and{" "}
+            <strong>Restore All</strong> clears every change so you can start again.
+          </li>
+          <li>
+            Press <strong>OK</strong>. The whole Liquify session is one undo step, so{" "}
+            <strong>Cmd/Ctrl+Z</strong> takes all of it back. Hide and show the copy to compare with
+            the original, then save with <strong>File → Export As…</strong>.
+          </li>
+        </ol>
+        <p>
+          Very fine edits have a limit. Picstea stores the distortion on a grid with 256 points
+          along the longer side of the layer, which is fine enough for brushes down to about 1% of
+          that side. That is plenty for a shoulder or a collar and too coarse for single eyelashes.
+        </p>
+
+        <h2>How do I keep the background from bending?</h2>
+        <p>
+          Pushing the shoulder in also pulls the door frame behind it, and a bent door frame is easy
+          to spot. Picstea&apos;s Liquify has no freeze mask, but it respects a selection. Duplicate
+          the layer first, because <strong>Cmd/Ctrl+J</strong> with a selection copies only the
+          selected area. Then press <strong>L</strong> for the Lasso, draw around the shoulder and
+          leave the door frame outside, and soften the edge with{" "}
+          <strong>Select → Modify → Feather…</strong> (10 px is a reasonable start).
+        </p>
+        <p>
+          The Liquify preview still shows the whole layer and doesn&apos;t draw the selection, so
+          the door frame will seem to bend while you work. When you press OK, only the selected area
+          changes, and the feathered edge blends it into the rest. The{" "}
+          <Link href="/docs/selections">selections guide</Link> covers the other ways to make that
+          selection.
+        </p>
+
+        <h2>How is Photoshop&apos;s Liquify different?</h2>
+        <p>
+          Photoshop on the desktop opens it from the same place, <strong>Filter → Liquify</strong>,
+          and Adobe&apos;s help lists Forward Warp, Pucker, Bloat and Twirl with brush Size,
+          Pressure and Density settings. Picstea has size and pressure but no density setting.
+        </p>
+        <p>
+          Two things Photoshop has that Picstea doesn&apos;t: a <strong>Freeze Mask</strong> tool
+          that paints a red overlay on areas you want to protect, with <strong>Thaw Mask</strong> to
+          clear it, and Liquify on a Smart Object, which Adobe recommends for editing the distortion
+          later. In Picstea the selection stands in for the freeze mask and the duplicated layer for
+          the Smart Object. The <Link href="/photoshop-alternative">Photoshop alternative</Link>{" "}
+          page compares the two editors more broadly.
+        </p>
+
+        <h2>How does GIMP do it?</h2>
+        <p>
+          GIMP does this with a tool on the canvas:{" "}
+          <strong>Tools → Transform → Warp Transform</strong>, or the <strong>W</strong> key. Its
+          manual describes it as a brush-like tool that works directly on the image, and you press
+          Enter to apply the result. The Behavior list has Move pixels, Grow area, Shrink area,
+          Swirl clockwise/counter-clockwise, Erase warping and Smooth warping, which cover the same
+          ground as Picstea&apos;s tools. The options are Size, Hardness, Strength and Spacing.
+        </p>
+        <p>
+          Because the tool works on the canvas, you see the warp in place in the image window.
+          Picstea shows it in a separate preview. More in the{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> comparison.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I change a Liquify after pressing OK?</h3>
+        <p>
+          No. Undo removes it, and after that the pixels are changed for good. Keep the duplicated
+          layer so you can go back to the original.
+        </p>
+        <h3>Does Picstea have face-aware Liquify?</h3>
+        <p>
+          No. Picstea has no face sliders or face detection, so you shape everything by hand with
+          the seven brush tools.
+        </p>
+        <h3>Why is Liquify greyed out?</h3>
+        <p>
+          The active layer isn&apos;t a pixel layer, or it is locked. Unlock it, or choose{" "}
+          <strong>Layer → Rasterize Layer</strong> for text, shapes and smart objects.
+        </p>
+        <h3>Why is the brush size different from my photo&apos;s pixels?</h3>
+        <p>
+          The slider measures the brush on the reduced preview. The result is still applied to the
+          full-size layer when you press OK.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Forward Warp on a photo of your own. The{" "}
+          <Link href="/liquify">Liquify guide</Link> has the short version of these steps.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
