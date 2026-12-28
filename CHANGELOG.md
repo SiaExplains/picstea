@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.39] — 2026-12-28
+
+### Added
+
+- Blog post **Make a double exposure portrait in your browser**: a white background with Levels, a
+  second photo in Screen or Lighten, a soft mask over the face, and why grouping can break the blend.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added

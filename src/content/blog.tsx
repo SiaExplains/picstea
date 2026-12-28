@@ -9741,6 +9741,238 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-double-exposure-portrait",
+    title: "Make a double exposure portrait in your browser",
+    description:
+      "Blend a portrait and a forest photo into a double exposure in Picstea: a white background, the Screen blend mode, a soft mask over the face and a JPEG export.",
+    published: "2026-12-28",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a double exposure portrait in Picstea, open a portrait with a light background,
+          push that background to pure white with a Levels adjustment layer, place a second photo on
+          top and set its <strong>Blend</strong> to <strong>Screen</strong>. The second photo then
+          shows only where the portrait is dark, so it fills the hair and clothes and leaves the
+          background white. A layer mask brings the face back.
+        </p>
+        <p>
+          The example is a head-and-shoulders portrait of someone with dark hair and a dark jacket,
+          taken against a pale wall, combined with a photo of a pine forest under a bright sky. Both
+          photos stay on your device; nothing is uploaded.
+        </p>
+
+        <h2>Which photos work for a double exposure?</h2>
+        <p>
+          Screen can only make things lighter, so the second photo needs dark areas in the portrait
+          to appear in. Dark hair and dark clothes in front of a light, plain wall are ideal, and a
+          profile gives a clearer outline than a face seen from the front. A blond person in a white
+          shirt leaves the forest almost nowhere to show.
+        </p>
+        <p>
+          For the second photo, choose something with clear light and dark shapes, such as trees
+          against the sky or a city skyline. It should be at least as large in pixels as the
+          portrait, so you don&apos;t have to stretch it.
+        </p>
+
+        <h2>How do I turn the background white?</h2>
+        <ol>
+          <li>
+            Open the portrait in <EditorLink>the editor</EditorLink> with{" "}
+            <strong>File → Open Image…</strong> (Cmd/Ctrl+O).
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Black &amp; White…</strong>. It has no
+            sliders. Skin and wall colours turn grey, so only the forest will bring colour into the
+            picture.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Levels…</strong> and lower{" "}
+            <strong>Input white</strong> from 255 until the wall is completely white. Every tone at
+            or above the number you set becomes white, so a wall that measures about 210 needs a
+            value a little below that. I use 200 here.
+          </li>
+        </ol>
+        <p>
+          Check the corners, which are often darker than the middle of the wall. If one stays grey,
+          the forest will show there as a faint patch. Lowering Input white also brightens the skin,
+          so stop as soon as the wall is clean. The{" "}
+          <Link href="/blog/levels-and-curves-explained">Levels and Curves post</Link> explains the
+          other sliders.
+        </p>
+
+        <h2>What if the background is busy?</h2>
+        <p>
+          Levels can&apos;t clear a street or a bookshelf without ruining the person. Cut the person
+          out before you add the adjustment layers:
+        </p>
+        <ol>
+          <li>
+            Select the person with the Lasso (L), or click an even background with the Magic Wand
+            (W) and choose <strong>Select → Inverse</strong>.
+          </li>
+          <li>
+            Choose <strong>Layer → Raster Mask → Add Layer Mask</strong>. With a selection active,
+            the new mask shows only what was selected.
+          </li>
+          <li>
+            Make white the foreground colour: press <strong>D</strong> for the default colours, then{" "}
+            <strong>X</strong> to swap them. Choose <strong>Layer → New → New Fill Layer</strong>,
+            which fills with the foreground colour.
+          </li>
+          <li>
+            Choose <strong>Layer → Arrange → Send Backward</strong> to put the white layer under the
+            portrait. Then select the portrait layer again, so the next layers are added above it.
+          </li>
+        </ol>
+        <p>
+          The <Link href="/make-background-transparent">transparent background guide</Link> covers
+          selecting and masking in more detail.
+        </p>
+
+        <h2>How do I blend the second photo in?</h2>
+        <ol>
+          <li>
+            Click the top layer in the Layers panel, then choose{" "}
+            <strong>File → Place → Place Image as Layer…</strong> and pick the forest. It arrives
+            centred at its own pixel size.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Blend</strong> to <strong>Screen</strong>. The
+            white wall stays white and the trees appear inside the hair and jacket.
+          </li>
+          <li>
+            Press <strong>Cmd/Ctrl+T</strong> for Free Transform. Drag the forest until the treetops
+            sit where you want them, and hold <strong>Shift</strong> while dragging a corner handle
+            to scale it without distorting it.
+          </li>
+        </ol>
+        <p>
+          Keep the forest larger than the person on every side. Where it ends, the original dark
+          hair or jacket shows with a straight edge.
+        </p>
+
+        <h2>Which blend mode should I use: Screen or Lighten?</h2>
+        <p>
+          Try both, since they treat the middle tones differently. <strong>Screen</strong> adds the
+          light of the two photos together, so the result is never darker than either one. Black in
+          the portrait shows the forest exactly, white hides it, and skin gets paler with a hint of
+          trees in it.
+        </p>
+        <p>
+          <strong>Lighten</strong> compares the two photos in red, green and blue and keeps the
+          higher value of each. Skin that is already brighter than the trees doesn&apos;t change at
+          all, which keeps more of the face. The transitions are harder, though, because each pixel
+          comes from one photo or the other.
+        </p>
+        <p>
+          If your portrait is on a black background, use <strong>Multiply</strong> instead. It works
+          the other way round: black stays black and the forest shows in the light areas, so it
+          fills the face. The <Link href="/docs/layers-groups-and-masks">layers guide</Link> has
+          more on Picstea&apos;s 16 blend modes.
+        </p>
+
+        <h2>How do I keep the face visible?</h2>
+        <p>
+          Hide part of the forest with a layer mask. Nothing is erased, so you can bring any part of
+          it back.
+        </p>
+        <ol>
+          <li>
+            Select the forest layer and choose <strong>Layer → Raster Mask → Add Layer Mask</strong>
+            . The mask is ready to paint on.
+          </li>
+          <li>
+            Press <strong>B</strong> for the Brush and <strong>D</strong> to make black the
+            foreground colour. In the options bar set <strong>Hardness</strong> to 0% and{" "}
+            <strong>Opacity</strong> to 40%, and pick a <strong>Size</strong> about as wide as the
+            face.
+          </li>
+          <li>
+            Paint over the eyes, nose and mouth. Each new stroke hides more of the forest, so two or
+            three strokes fade it gradually.
+          </li>
+          <li>
+            If you go too far, press <strong>X</strong> to switch to white and paint the trees back.
+          </li>
+        </ol>
+        <p>
+          If you want to move the forest after painting, untick <strong>Move with layer</strong>{" "}
+          under <strong>Mask</strong> in the Properties panel first. Otherwise the clear area slides
+          off the face together with the trees.
+        </p>
+
+        <h2>How do I change the forest&apos;s colour only?</h2>
+        <p>
+          An adjustment layer normally changes everything below it. To limit one to the forest,
+          select the forest layer, choose{" "}
+          <strong>Layer → New Adjustment Layer → Hue/Saturation…</strong>, and then{" "}
+          <strong>Layer → Create Clipping Mask</strong> (Cmd/Ctrl+Alt+G). The new layer is indented
+          with ↳ in the Layers panel. Setting <strong>Saturation</strong> to about −60 gives muted
+          greens that sit well beside a grey portrait.
+        </p>
+        <p>
+          For one tint across the whole picture, add a <strong>Gradient Map</strong> at the very top
+          and leave it unclipped. The post on{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">
+            Vibrance, Color Balance and Gradient Map
+          </Link>{" "}
+          introduces it.
+        </p>
+
+        <h2>Why does the effect break when I group the layers?</h2>
+        <p>
+          Putting the forest and its adjustment in a group with <strong>Cmd/Ctrl+G</strong> changes
+          nothing at first, because a new group&apos;s Blend is <strong>Pass Through</strong>: the
+          layers inside still blend with the portrait below. Lower the group&apos;s opacity, or give
+          the group a mask or an effect, and Picstea draws the group as a separate picture first.
+          Screen then has nothing under it inside the group, and the forest covers the white
+          background like an ordinary photo.
+        </p>
+        <p>
+          The fix is to set the group&apos;s own <strong>Blend</strong> to <strong>Screen</strong>.
+          You can also leave the group alone and lower the opacity of the forest layer.
+        </p>
+
+        <h2>How do I save the picture?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) and pick{" "}
+          <strong>JPEG</strong>, which suits a photo on a white background. To keep the layers for
+          later, choose <strong>File → Save Project As…</strong> and store the <code>.picstea</code>{" "}
+          file next to the original photos.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I keep the portrait in colour?</h3>
+        <p>
+          Yes. Hide or delete the Black &amp; White layer. The skin tones will mix with the
+          forest&apos;s colours, so you may need to mask more of the face.
+        </p>
+        <h3>Can I use three photos?</h3>
+        <p>
+          Yes. Place the third photo above the others and set it to Screen as well. Each Screen
+          layer makes the picture lighter, so mask them to different areas or lower their opacity
+          before the dark parts wash out.
+        </p>
+        <h3>Why is the forest so faint?</h3>
+        <p>
+          The portrait is too light in that area. Select the Levels layer and raise{" "}
+          <strong>Input black</strong> until the hair and clothes are close to black, which gives
+          the forest more room to show.
+        </p>
+        <h3>Does Picstea have a one-click double exposure filter?</h3>
+        <p>
+          No. You build it from layers as described here, which means the position, the mask and the
+          colours can all be changed later.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try it with a portrait taken against a plain
+          wall.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
