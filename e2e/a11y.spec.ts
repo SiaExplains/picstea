@@ -60,6 +60,13 @@ test("site pages pass the accessibility audit", async ({ page }) => {
   await page.goto("/docs");
   for (const path of await sitePaths(page)) {
     await page.goto(path);
+    // On the localized home pages the h1 is in the welcome dialog, which opens after hydration.
+    // Give it a moment; a page that really has no h1 is still reported by the audit below.
+    await page
+      .locator("h1")
+      .first()
+      .waitFor({ state: "visible", timeout: 5_000 })
+      .catch(() => {});
     await expectClean(page, path, { requireH1: true });
   }
 });

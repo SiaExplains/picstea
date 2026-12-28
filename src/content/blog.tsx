@@ -9741,6 +9741,1238 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "liquify-a-photo-picstea-vs-photoshop-gimp",
+    title: "Liquify a photo: Picstea vs Photoshop and GIMP",
+    description:
+      "Push, shrink and grow parts of a photo with Liquify in your browser, and how the same fix goes in Photoshop's Liquify and GIMP's Warp Transform.",
+    published: "2026-12-23",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To reshape part of a photo in Picstea, select a pixel layer, choose{" "}
+          <strong>Filter → Liquify…</strong>, pick <strong>Forward Warp</strong>,{" "}
+          <strong>Pucker</strong> or <strong>Bloat</strong> and drag on the preview, then press{" "}
+          <strong>OK</strong>. Photoshop&apos;s Liquify works the same way and adds freeze masks and
+          Smart Object support. GIMP does the job with its Warp Transform tool, straight on the
+          canvas.
+        </p>
+        <p>
+          The example here is a head-and-shoulders portrait for a team page, 4000 × 6000 px. The
+          jacket bunches up into a bump on one shoulder, one collar point sticks out sideways and
+          the tie knot looks flat. A door frame runs right behind the shoulder.
+        </p>
+
+        <h2>How do I open Liquify in Picstea?</h2>
+        <p>
+          Open the photo in <EditorLink>the editor</EditorLink> and press{" "}
+          <strong>Cmd/Ctrl+J</strong> to duplicate the layer, so the original stays underneath.
+          Liquify changes pixels and can&apos;t be a smart filter, so the copy is how you get back
+          to the original. Then choose <strong>Filter → Liquify…</strong>, near the top of the
+          Filter menu. The item is greyed out unless the active layer is an unlocked pixel layer.
+          For text, a shape or a smart object, use <strong>Layer → Rasterize Layer</strong> first.
+        </p>
+        <p>
+          Liquify opens in its own dialog with the tools on the left and a preview of the layer on
+          the right. The photo is read by your browser and nothing is uploaded. For a large photo
+          the preview is a reduced copy of about 0.7 megapixels, so it stays smooth while you drag.
+          When you press OK, the same distortion is applied to the layer at full size.
+        </p>
+
+        <h2>Which Liquify tool does what?</h2>
+        <p>There are seven tools:</p>
+        <ul>
+          <li>
+            <strong>Forward Warp</strong> pushes pixels the way you drag. It does nothing until you
+            move the pointer.
+          </li>
+          <li>
+            <strong>Pucker</strong> pulls pixels towards the middle of the brush, so the area gets
+            smaller. <strong>Bloat</strong> pushes them outwards, so it gets bigger.
+          </li>
+          <li>
+            <strong>Twirl Clockwise</strong> and <strong>Twirl Counterclockwise</strong> rotate the
+            pixels under the brush.
+          </li>
+          <li>
+            <strong>Reconstruct</strong> brings the original back a little at a time where you
+            paint. <strong>Smooth</strong> evens out a bumpy distortion.
+          </li>
+        </ul>
+        <p>
+          Every tool except Forward Warp keeps working while you hold the mouse button down without
+          moving, so a longer press gives a stronger effect. Two sliders set the brush:{" "}
+          <strong>Brush size (px)</strong>, from 2 px up to the longer side of the preview, and{" "}
+          <strong>Brush pressure (%)</strong>, from 1 to 100 with 50 as the default. The{" "}
+          <strong>[</strong> and <strong>]</strong> keys shrink and grow the brush by about a tenth.
+          The brush is strongest in the middle and fades to nothing at its edge.
+        </p>
+        <p>
+          The size is measured on the preview. On my 24-megapixel portrait the preview is about 683
+          × 1025 px, and the brush starts at 114 px, a sixth of the shorter side.
+        </p>
+
+        <h2>How do I fix the shoulder, the collar and the tie knot?</h2>
+        <ol>
+          <li>
+            For the shoulder, keep <strong>Forward Warp</strong>, make the brush a little wider than
+            the bump and lower the pressure to about 30. Start just outside the bump and drag
+            inwards in several short strokes. One long hard stroke leaves a dent.
+          </li>
+          <li>
+            For the collar, press <strong>[</strong> until the brush is about as wide as the collar
+            point, then nudge the tip back towards the tie.
+          </li>
+          <li>
+            For the knot, choose <strong>Bloat</strong>, centre a brush slightly larger than the
+            knot on it and hold for a moment. Release as soon as it looks right. If it went too far,{" "}
+            <strong>Pucker</strong> on the same spot takes it back.
+          </li>
+          <li>
+            If an edge looks wobbly, a few passes with <strong>Smooth</strong> usually fix it.{" "}
+            <strong>Reconstruct</strong> returns a spot to the original, and{" "}
+            <strong>Restore All</strong> clears every change so you can start again.
+          </li>
+          <li>
+            Press <strong>OK</strong>. The whole Liquify session is one undo step, so{" "}
+            <strong>Cmd/Ctrl+Z</strong> takes all of it back. Hide and show the copy to compare with
+            the original, then save with <strong>File → Export As…</strong>.
+          </li>
+        </ol>
+        <p>
+          Very fine edits have a limit. Picstea stores the distortion on a grid with 256 points
+          along the longer side of the layer, which is fine enough for brushes down to about 1% of
+          that side. That is plenty for a shoulder or a collar and too coarse for single eyelashes.
+        </p>
+
+        <h2>How do I keep the background from bending?</h2>
+        <p>
+          Pushing the shoulder in also pulls the door frame behind it, and a bent door frame is easy
+          to spot. Picstea&apos;s Liquify has no freeze mask, but it respects a selection. Duplicate
+          the layer first, because <strong>Cmd/Ctrl+J</strong> with a selection copies only the
+          selected area. Then press <strong>L</strong> for the Lasso, draw around the shoulder and
+          leave the door frame outside, and soften the edge with{" "}
+          <strong>Select → Modify → Feather…</strong> (10 px is a reasonable start).
+        </p>
+        <p>
+          The Liquify preview still shows the whole layer and doesn&apos;t draw the selection, so
+          the door frame will seem to bend while you work. When you press OK, only the selected area
+          changes, and the feathered edge blends it into the rest. The{" "}
+          <Link href="/docs/selections">selections guide</Link> covers the other ways to make that
+          selection.
+        </p>
+
+        <h2>How is Photoshop&apos;s Liquify different?</h2>
+        <p>
+          Photoshop on the desktop opens it from the same place, <strong>Filter → Liquify</strong>,
+          and Adobe&apos;s help lists Forward Warp, Pucker, Bloat and Twirl with brush Size,
+          Pressure and Density settings. Picstea has size and pressure but no density setting.
+        </p>
+        <p>
+          Two things Photoshop has that Picstea doesn&apos;t: a <strong>Freeze Mask</strong> tool
+          that paints a red overlay on areas you want to protect, with <strong>Thaw Mask</strong> to
+          clear it, and Liquify on a Smart Object, which Adobe recommends for editing the distortion
+          later. In Picstea the selection stands in for the freeze mask and the duplicated layer for
+          the Smart Object. The <Link href="/photoshop-alternative">Photoshop alternative</Link>{" "}
+          page compares the two editors more broadly.
+        </p>
+
+        <h2>How does GIMP do it?</h2>
+        <p>
+          GIMP does this with a tool on the canvas:{" "}
+          <strong>Tools → Transform → Warp Transform</strong>, or the <strong>W</strong> key. Its
+          manual describes it as a brush-like tool that works directly on the image, and you press
+          Enter to apply the result. The Behavior list has Move pixels, Grow area, Shrink area,
+          Swirl clockwise/counter-clockwise, Erase warping and Smooth warping, which cover the same
+          ground as Picstea&apos;s tools. The options are Size, Hardness, Strength and Spacing.
+        </p>
+        <p>
+          Because the tool works on the canvas, you see the warp in place in the image window.
+          Picstea shows it in a separate preview. More in the{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> comparison.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I change a Liquify after pressing OK?</h3>
+        <p>
+          No. Undo removes it, and after that the pixels are changed for good. Keep the duplicated
+          layer so you can go back to the original.
+        </p>
+        <h3>Does Picstea have face-aware Liquify?</h3>
+        <p>
+          No. Picstea has no face sliders or face detection, so you shape everything by hand with
+          the seven brush tools.
+        </p>
+        <h3>Why is Liquify greyed out?</h3>
+        <p>
+          The active layer isn&apos;t a pixel layer, or it is locked. Unlock it, or choose{" "}
+          <strong>Layer → Rasterize Layer</strong> for text, shapes and smart objects.
+        </p>
+        <h3>Why is the brush size different from my photo&apos;s pixels?</h3>
+        <p>
+          The slider measures the brush on the reduced preview. The result is still applied to the
+          full-size layer when you press OK.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Forward Warp on a photo of your own. The{" "}
+          <Link href="/liquify">Liquify guide</Link> has the short version of these steps.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "make-a-photo-collage-in-your-browser",
+    title: "How to make a photo collage in your browser",
+    description:
+      "Make a photo collage in Picstea: draw a frame for each photo on a 10 px grid, even out the gaps with Distribute, clip the photos in and export a JPEG.",
+    published: "2026-12-24",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a photo collage in Picstea, create a canvas with <strong>File → New…</strong>,
+          draw one rectangle for each photo, place a photo directly above each rectangle and choose{" "}
+          <strong>Layer → Create Clipping Mask</strong> so the photo shows only inside its
+          rectangle. A 10 px grid and <strong>Layer → Distribute</strong> keep the gaps equal, and
+          locking the rectangles stops them from moving while you reframe the photos. When it looks
+          right, <strong>File → Export As…</strong> saves the collage as a JPEG.
+        </p>
+        <p>
+          The example here uses four photos from a weekend trip on a 1080 × 1080 square: one wide
+          photo across the top and three square ones below, with 30 px of white between them and
+          around the edge. Your browser reads the photos from your disk and they stay on your
+          device; nothing is uploaded.
+        </p>
+
+        <h2>How do I set up the canvas and a grid?</h2>
+        <p>
+          Open <EditorLink>the editor</EditorLink> and choose <strong>File → New…</strong>{" "}
+          (Ctrl+Alt+N, or Cmd+Alt+N on a Mac). Type &ldquo;instagram&rdquo; into{" "}
+          <strong>Search sizes</strong> and click <strong>Instagram post</strong>, which is 1080 ×
+          1080 px. Leave <strong>Background</strong> on <strong>White</strong> and click{" "}
+          <strong>Create</strong>. The white background is what will show in the gaps. It arrives as
+          a layer called Background that is already locked.
+        </p>
+        <p>
+          Now choose <strong>View → Grid Size…</strong>, type 10 into{" "}
+          <strong>Grid every (px)</strong> and click <strong>OK</strong>. The field accepts 2 to
+          1000 and the dialog turns the grid on. <strong>View → Snap</strong> is ticked by default,
+          so with a line every 10 px, each edge you draw or drag lands on a multiple of 10. The
+          numbers for this layout are all multiples of 10: three squares of 320 px and four gaps of
+          30 px add up to 1080.
+        </p>
+
+        <h2>How do I draw the frames?</h2>
+        <p>
+          Each photo gets a rectangle that acts as its frame. Press <strong>U</strong> for the Shape
+          tool and click <strong>Rectangle</strong> in the options bar. Tick <strong>Fill</strong>{" "}
+          and leave the colour as it is, since the photos will cover it. Untick{" "}
+          <strong>Stroke</strong> and set <strong>Radius</strong> to 0.
+        </p>
+        <ol>
+          <li>
+            Drag a box across the top of the canvas. In the Properties panel, under{" "}
+            <strong>Transform</strong>, type 1020 into <strong>W</strong> and 670 into{" "}
+            <strong>H</strong>, then 30 into <strong>X</strong> and 30 into <strong>Y</strong>,
+            pressing Enter after each. Set the size first: W and H resize the shape around its
+            centre, which moves its corner.
+          </li>
+          <li>
+            Drag a small box in the bottom-left corner, holding <strong>Shift</strong> to keep it
+            square. Give it W 320, H 320, X 30 and Y 730.
+          </li>
+          <li>
+            With that square selected, press Cmd/Ctrl+J twice (
+            <strong>Layer → Duplicate Layer</strong>). Each copy sits exactly on top of the
+            original. Select one copy and type 730 into X to send it to the right-hand side. Drag
+            the other copy to somewhere near the middle.
+          </li>
+          <li>
+            Cmd-click (Ctrl-click) the three squares in the Layers panel and choose{" "}
+            <strong>Layer → Distribute → Distribute Horizontal Spacing</strong>. The two outer
+            squares stay where they are and the middle one moves until both gaps are the same, which
+            here is 30 px.
+          </li>
+        </ol>
+        <p>
+          With several layers selected, the Properties panel shows the same commands as buttons;
+          this one is labelled <strong>H spacing</strong>. Double-click a layer&apos;s name, or
+          press F2, to rename the four rectangles to something like &ldquo;Frame top&rdquo; and
+          &ldquo;Frame left&rdquo;. The post on{" "}
+          <Link href="/blog/select-align-and-distribute-several-layers">
+            selecting, aligning and distributing several layers
+          </Link>{" "}
+          has more on multi-layer selections.
+        </p>
+
+        <h2>How do I stop the frames from moving?</h2>
+        <p>
+          Click the first frame in the Layers panel, Shift-click the last one to select all four,
+          and choose <strong>Layer → Lock Layers</strong>. Clicking the padlock on any of the
+          selected rows does the same thing for all of them. A locked layer can&apos;t be dragged.
+          If you try, Picstea shows a message such as &ldquo;&quot;Frame top&quot; is locked. Unlock
+          it to move it.&rdquo; and the layer&apos;s settings in the Properties panel are greyed out
+          under the note <strong>Layer is locked.</strong> A photo can still be clipped to a locked
+          frame.
+        </p>
+
+        <h2>How do I put a photo in each frame?</h2>
+        <ol>
+          <li>Click the top frame in the Layers panel.</li>
+          <li>
+            Choose <strong>File → Place → Place Image as Layer…</strong> and pick the photo. It
+            arrives centred on the canvas at its original pixel size, directly above the layer you
+            had selected.
+          </li>
+          <li>
+            Choose <strong>Layer → Create Clipping Mask</strong> (Cmd/Ctrl+Alt+G). The photo now
+            shows only inside the frame, and the Layers panel indents it with ↳.
+          </li>
+          <li>
+            Press <strong>Cmd/Ctrl+T</strong> for Free Transform, hold <strong>Shift</strong> to
+            keep the proportions and drag a corner handle until the photo just covers the frame.
+            Drag inside the box to choose which part shows.
+          </li>
+        </ol>
+        <p>
+          Repeat this for the three squares. Each photo is larger than its frame, and the hidden
+          part still counts when the Move tool&apos;s <strong>Auto-select layer</strong> option
+          picks a layer under the pointer, so a click in one square can pick up the photo that
+          belongs to its neighbour. If that happens, untick <strong>Auto-select layer</strong> in
+          the options bar, select the photo you want in the Layers panel and drag again. The{" "}
+          <Link href="/blog/make-a-youtube-thumbnail">YouTube thumbnail post</Link> uses the same
+          clipping mask with a rounded frame and a border.
+        </p>
+
+        <h2>How do I keep track of eight layers?</h2>
+        <p>
+          Four frames and four photos are already a long list, and colour labels make it easier to
+          read. Select a frame and its photo, then choose{" "}
+          <strong>Layer → Colour Label → Blue</strong>. A blue bar appears at the left edge of both
+          rows. The choices are Red, Orange, Yellow, Green, Blue, Violet and Gray, plus{" "}
+          <strong>No Colour</strong> to remove the label, and the same list is under{" "}
+          <strong>Color</strong> when you right-click a layer. I give each frame and photo pair its
+          own colour. Labels don&apos;t change the image, and they are saved in projects and PSD
+          files.
+        </p>
+        <p>
+          You can also put each pair in a group. Select the frame and its photo and choose{" "}
+          <strong>Layer → Group Layers</strong> (Cmd/Ctrl+G). The group is named Group 1, Group 2
+          and so on, the layers keep their order inside it so the clipping mask still works, and the
+          group can be collapsed to one row. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers, groups and masks guide</Link> covers
+          groups in more detail.
+        </p>
+
+        <h2>How do I change the corners or the background colour?</h2>
+        <p>
+          For rounded corners, unlock a frame, select it and type a value into{" "}
+          <strong>Radius</strong> in the Properties panel. The clipped photo takes the new corners
+          at once. The field belongs to the active layer, so the four frames are changed one at a
+          time.
+        </p>
+        <p>
+          For gaps in another colour, click the padlock on the Background layer to unlock it and
+          pick a colour in the <strong>Color</strong> field of the Properties panel. To swap a
+          photo, delete it, select its frame, then place and clip the new one as before.
+        </p>
+
+        <h2>How do I export the collage?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E), pick <strong>JPEG</strong>{" "}
+          and leave <strong>Quality</strong> at 90%. The grid is never part of the exported image.
+          If you want to see the collage without it first, <strong>View → Show → Grid</strong>{" "}
+          (Cmd/Ctrl+&apos;) turns it off. The{" "}
+          <Link href="/docs/guides-grid-and-snapping">rulers, guides, grid and snapping guide</Link>{" "}
+          explains what else snaps.
+        </p>
+        <p>
+          Choose <strong>File → Save Project As…</strong> as well. The <code>.picstea</code> file
+          keeps the frames, labels and locks, so next month&apos;s collage only needs new photos.
+        </p>
+
+        <h2>What does Picstea not do here?</h2>
+        <p>
+          Picstea has no ready-made collage layouts and no command that arranges photos for you. You
+          draw the frames yourself, and changing the gap later means retyping the frame sizes. If
+          you would rather pick a layout and drop photos into it, the{" "}
+          <Link href="/canva-alternative">Picstea vs Canva</Link> page compares the two ways of
+          working.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I make a collage with more than four photos?</h3>
+        <p>
+          Yes. Draw one rectangle per photo. For a 3 × 3 grid on the same canvas, use nine 320 px
+          squares with rows at Y 30, 380 and 730. <strong>Distribute Vertical Spacing</strong> evens
+          out a column the way the horizontal command evens out a row.
+        </p>
+        <h3>Why is Distribute greyed out?</h3>
+        <p>
+          It needs three or more layers selected. With two, type their positions into X and Y in the
+          Properties panel instead.
+        </p>
+        <h3>Can the gaps be transparent?</h3>
+        <p>
+          Yes. Choose <strong>Transparent</strong> for <strong>Background</strong> in the New dialog
+          and export a PNG, because JPEG has no transparency. The{" "}
+          <Link href="/blog/png-vs-jpeg-vs-webp">PNG vs JPEG vs WebP post</Link> compares the
+          formats.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and start from the Instagram post preset.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "watermark-a-photo-picstea-vs-gimp",
+    title: "Watermark a photo: Picstea vs GIMP",
+    description:
+      "Add a corner signature, an embossed mark or a repeated text watermark to a photo in Picstea, reuse it on other photos, and see how GIMP does the same.",
+    published: "2026-12-25",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To watermark a photo in Picstea, open it, type your name with the Type tool, line the text
+          up with a corner using <strong>Layer → Align</strong> and lower the layer&apos;s{" "}
+          <strong>Opacity</strong> in the Properties panel. To cover the whole photo, merge the text
+          into an empty layer and run <strong>Filter → Other → Repeat…</strong>, which tiles it in
+          rows and columns. GIMP can do both too, with its Text tool and its Tile filter. For a
+          folder of photos GIMP has the advantage, because it can be scripted and Picstea&apos;s
+          Batch can&apos;t add text or a logo.
+        </p>
+        <p>
+          The example is a 2400 × 1600 px photo that a photographer wants to send to a client as a
+          proof, marked &ldquo;© Studio North&rdquo;. Both programs work on your own computer. In
+          Picstea the photo is opened inside the browser and nothing is uploaded, so the unmarked
+          version stays with you.
+        </p>
+
+        <h2>How do I put a small watermark in the corner?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the editor</EditorLink> and press <strong>T</strong> for
+            the Type tool. Click on the photo, type the text and press Cmd/Ctrl+Enter to finish.
+            With a US keyboard, © is Option+G on a Mac; in Windows, hold Alt and type 0169 on the
+            number pad.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Size</strong> and <strong>Color</strong>. On this
+            photo I use 60 px and white.
+          </li>
+          <li>
+            Choose <strong>Layer → Align → Align Right Edges</strong>, then{" "}
+            <strong>Layer → Align → Align Bottom Edges</strong>. A single layer lines up with the
+            canvas, so the text lands in the bottom right corner, touching both edges.
+          </li>
+          <li>
+            Press <strong>V</strong> for the Move tool and nudge the text inwards. An arrow key
+            moves it 1 px, and Shift with an arrow key moves it 10 px.
+          </li>
+          <li>
+            Set <strong>Opacity</strong> to about 50%. If the corner is bright, tick{" "}
+            <strong>Drop shadow</strong> under Effects so white text still shows.
+          </li>
+        </ol>
+        <p>
+          The text stays editable, so next year&apos;s date is a quick change. The{" "}
+          <Link href="/add-text-to-photo">add text to a photo</Link> guide covers fonts and spacing.
+          If your mark is a logo, use <strong>File → Place → Place Embedded…</strong> with a
+          transparent PNG or an SVG and align it the same way.
+        </p>
+
+        <h2>How do I make an embossed, see-through watermark?</h2>
+        <p>
+          An embossed mark has no colour of its own. You see only the light and dark edges of the
+          letters, with the photo showing through. Select the text layer and choose{" "}
+          <strong>Layer → Layer Style → Blending Options…</strong>. Open the <strong>Styles</strong>{" "}
+          page and click <strong>Embossed</strong>, one of the built-in styles. Then go back to the{" "}
+          <strong>Blending Options</strong> page and drag <strong>Fill Opacity</strong> to 0.
+        </p>
+        <p>
+          Fill Opacity fades the letters but leaves the bevel around them, while{" "}
+          <strong>Opacity</strong> fades both. The Embossed style uses a 10 px bevel, which suits
+          text around 200 px tall. For smaller text, open <strong>Bevel and Emboss</strong> and
+          lower <strong>Size</strong>. To keep the look for other photos, click{" "}
+          <strong>New Style…</strong> and give it a name. Saved styles stay in this browser, but the
+          dialog applies them with one click, Fill Opacity included.
+        </p>
+
+        <h2>How do I repeat a watermark across the whole photo?</h2>
+        <p>
+          A corner mark can be cropped off. A repeated one is harder to remove, which is why proofs
+          often carry it. Picstea&apos;s Repeat filter shrinks a layer and tiles it inside the same
+          box, so the layer needs to be as large as the photo before you run it.
+        </p>
+        <ol>
+          <li>
+            Type the text and make it large, because it is about to shrink. I use 220 px. Set{" "}
+            <strong>°</strong> under Transform to −30 to tilt it.
+          </li>
+          <li>
+            Centre it with <strong>Layer → Align → Align Horizontal Centers</strong> and{" "}
+            <strong>Align Vertical Centers</strong>.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Layer</strong>, then{" "}
+            <strong>Layer → Arrange → Send Backward</strong>. The empty layer now sits between the
+            photo and the text.
+          </li>
+          <li>
+            Select the text layer again and choose <strong>Layer → Merge Down</strong> (Cmd/Ctrl+E).
+            The text is now pixels on a layer the size of the photo. Check that only the photo and{" "}
+            <strong>Layer 1</strong> are left; if you merged into the photo by mistake, undo.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Repeat…</strong>, set <strong>Columns</strong> and{" "}
+            <strong>Rows</strong> to 4 and leave <strong>Mirror</strong> off, or half the tiles will
+            read backwards. Click <strong>OK</strong>.
+          </li>
+          <li>
+            Lower the layer&apos;s <strong>Opacity</strong> to about 25%.
+          </li>
+        </ol>
+        <p>
+          With 4 columns and 4 rows the 220 px text comes out at 55 px, sixteen times over. Both
+          settings go from 1 to 50. Use the same number for each, since different numbers stretch
+          the letters. The wording is fixed once you merge, so before step 4 duplicate the text
+          layer and hide the copy if you expect to change it. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the other filters in that menu.
+        </p>
+
+        <h2>How do I use the same watermark on other photos?</h2>
+        <p>
+          Hide the photo layer by clicking its eye in the Layers panel, then choose{" "}
+          <strong>File → Export As…</strong> and <strong>PNG</strong>. You get a transparent file
+          with only the watermark in it. In the next photo, choose{" "}
+          <strong>File → Place → Place Embedded…</strong> and pick that PNG. It arrives centred at
+          its original size as a smart object. If the photo has other dimensions, drag a corner
+          handle with the Move tool and hold <strong>Shift</strong> to keep the proportions.
+        </p>
+        <p>
+          For several photos of the same size, one document is quicker. Select the photo layer and
+          choose <strong>File → Place → Place Image as Layer…</strong>; you can pick more than one
+          file. The new photos land above the first photo and below the watermark. Show one at a
+          time and export each. Give every export its own name, because the suggested file name
+          comes from the document.
+        </p>
+
+        <h2>Can Picstea watermark a whole folder at once?</h2>
+        <p>
+          No. <strong>File → Automate → Batch…</strong> plays a recorded action on up to 200 files,
+          but actions don&apos;t record typed text or placed images, so an action can&apos;t bring
+          in a watermark. Batch is still useful for steps that are recorded, such as filters and
+          adjustment layers. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">actions and batch guide</Link> has
+          the full list.
+        </p>
+
+        <h2>How do you add a watermark in GIMP?</h2>
+        <p>
+          GIMP is a desktop program, so you install it first. According to its 3.0 manual, the Text
+          tool (also <strong>T</strong>) puts text on a new layer that you can edit on the canvas,
+          and the Layers dialog has an Opacity slider and a Mode menu. A corner watermark therefore
+          takes about the same steps as in Picstea.
+        </p>
+        <p>
+          The repeated version works differently. <strong>Filters → Map → Tile…</strong> makes
+          copies of an image inside a new, bigger one. You make a small image holding one watermark,
+          then enter the new width and height. The manual suggests multiples of the original size so
+          no tile is cut off. After saving the result, <strong>File → Open as Layers…</strong> adds
+          it on top of the photo. Tile keeps the mark at its original size, where Picstea&apos;s
+          Repeat shrinks it to fit.
+        </p>
+        <p>
+          For a large set, GIMP can be started from the command line with <code>--batch</code> to
+          run a script, and with <code>--no-interface</code> to keep its window closed. You have to
+          write or find that script. The <Link href="/gimp-alternative">GIMP alternative</Link> page
+          compares the two programs more broadly.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>How visible should a watermark be?</h3>
+        <p>
+          I start at 50% opacity for a corner mark and 25% for a repeated one, then check it over
+          the lightest and darkest parts of the photo at <strong>View → 100%</strong>. White text
+          disappears on a pale sky, and a drop shadow or the embossed version helps there.
+        </p>
+        <h3>Can someone remove my watermark?</h3>
+        <p>
+          Yes, with enough effort. A corner mark can be cropped or retouched away, and a repeated
+          one takes longer. Sending a smaller copy also helps: <strong>Image → Image Size…</strong>{" "}
+          reduces the pixels before you export.
+        </p>
+        <h3>Should I export the marked photo as JPEG or PNG?</h3>
+        <p>
+          JPEG for photos, since the file is smaller. Both formats flatten the layers, so the client
+          can&apos;t switch the watermark off. Don&apos;t send a PSD or a <code>.picstea</code>{" "}
+          project, because those keep it on a separate layer.
+        </p>
+        <h3>Does Picstea add its own watermark?</h3>
+        <p>
+          No. Exports contain only what is in your document, and you don&apos;t need an account to
+          save them.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> with a photo you want to share and try the corner
+          version first.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "make-a-wood-texture-from-scratch",
+    title: "Make a wood texture from scratch in your browser",
+    description:
+      "Draw a wood grain background without a photo: Fibers for the grain, Displace to bend it, Gradient Map for the colour, then Offset and Stroke for floorboards.",
+    published: "2026-12-26",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a wood texture without a photo, fill a pixel layer and run{" "}
+          <strong>Filter → Render → Fibers…</strong> to get straight grey grain, bend the grain with{" "}
+          <strong>Filter → Distort → Displace…</strong>, and colour it with a{" "}
+          <strong>Gradient Map</strong> adjustment layer that runs from dark brown to tan. That
+          gives you one wide board. Offset and Stroke can then cut it into planks.
+        </p>
+        <p>
+          The example is a 1600 × 1200 px floor of four planks, to go behind a menu or a product
+          shot. It all runs in your browser, nothing is uploaded, and since no photo is involved you
+          have no stock licence to check.
+        </p>
+
+        <h2>How do I set up the canvas?</h2>
+        <ol>
+          <li>
+            Open the <EditorLink>editor</EditorLink>, choose <strong>File → New…</strong> and create
+            a 1600 × 1200 px document.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Layer</strong> (Cmd/Ctrl+Shift+N).
+          </li>
+          <li>
+            Press Cmd/Ctrl+A, choose <strong>Edit → Fill with Foreground</strong>, then press
+            Cmd/Ctrl+D to deselect.
+          </li>
+        </ol>
+        <p>
+          The colour of the fill makes no difference, because Fibers paints over it. The step is
+          there because filters need a pixel layer with something on it, and on an empty layer
+          Picstea shows a notice instead of opening the filter.
+        </p>
+
+        <h2>How do I draw the wood grain?</h2>
+        <p>
+          Choose <strong>Filter → Render → Fibers…</strong> and set <strong>Variance</strong> to 6
+          and <strong>Strength</strong> to 64. The layer fills with vertical grey strands. Both
+          sliders go from 1 to 64:
+        </p>
+        <ul>
+          <li>
+            <strong>Variance</strong> sets how fast the shade changes from left to right. Low values
+            give broad, soft bands like pine. The default of 16 gives fine, tight lines, and past 33
+            the slider has no further effect.
+          </li>
+          <li>
+            <strong>Strength</strong> sets how long each strand is. The default of 4 looks more like
+            cloth than wood, so I use the maximum.
+          </li>
+        </ul>
+        <p>
+          Fibers is random. The pattern stays the same while you move the sliders, and closing the
+          dialog and opening it again gives you a different one. On layers above 2 megapixels the
+          preview is calculated at a smaller size, so the strands you get after pressing{" "}
+          <strong>OK</strong> won&apos;t match the preview line for line. The 1600 × 1200 px layer
+          here is just under that limit.
+        </p>
+
+        <h2>How do I make the grain look less straight?</h2>
+        <p>
+          Real grain drifts sideways as it runs along the board. Choose{" "}
+          <strong>Filter → Distort → Displace…</strong> and use these settings:
+        </p>
+        <ul>
+          <li>
+            <strong>Horizontal scale</strong> 50% and <strong>Vertical scale</strong> 0%, so the
+            strands only move left and right.
+          </li>
+          <li>
+            <strong>Displacement map</strong>: <strong>Clouds</strong>. This is soft random noise
+            that Picstea generates; you don&apos;t load a file.
+          </li>
+          <li>
+            <strong>Map size</strong> 500 px. A large map gives long, lazy bends. At 60 px, the
+            default, the grain looks shaky.
+          </li>
+          <li>
+            <strong>Undefined areas</strong>: <strong>Wrap around</strong>. The default,{" "}
+            <strong>Repeat edge pixels</strong>, can leave a flat smear along the left or right
+            edge.
+          </li>
+        </ul>
+        <p>
+          For calmer wood, lower the horizontal scale to about 25%. If you want the whole board to
+          bow in one direction, add <strong>Filter → Distort → Shear…</strong> with{" "}
+          <strong>Amount</strong> around 8%. It pushes the middle of the layer sideways and leaves
+          the top and bottom edges where they are.
+        </p>
+
+        <h2>How do I turn the grey grain brown?</h2>
+        <p>
+          Choose <strong>Layer → New Adjustment Layer → Gradient Map…</strong>. In the Properties
+          panel, click the first stop&apos;s swatch and set a dark brown such as #4a2a14, then set
+          the second stop to a light tan such as #e0b07a. The dark strands take the first colour and
+          the light strands the second.
+        </p>
+        <p>
+          The grain underneath is still grey, so you can change the wood whenever you like by
+          picking two other colours. Try #2b1a12 and #8a5a3a for something closer to walnut, or
+          #6b6660 and #cfc8bd for weathered grey boards. <strong>Add stop</strong> puts in a third
+          colour if two look too even. The{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">
+            adjustment layers post
+          </Link>{" "}
+          has more on Gradient Map.
+        </p>
+
+        <h2>How do I split the board into planks?</h2>
+        <p>
+          Each plank needs grain that doesn&apos;t continue into its neighbour, and a dark gap. Both
+          are done on the grain layer, so select it in the Layers panel first.
+        </p>
+        <ol>
+          <li>
+            Choose <strong>View → Grid Size…</strong> and enter 400. The grid switches on, and with{" "}
+            <strong>View → Snap</strong> ticked the marquee sticks to it.
+          </li>
+          <li>
+            Press <strong>M</strong> and drag a marquee over the second plank, from the top edge to
+            the bottom. The status bar should read 400 × 1200.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Offset…</strong>. Leave <strong>Horizontal</strong> at
+            0, set <strong>Vertical</strong> to 850 and keep <strong>Undefined areas</strong> on{" "}
+            <strong>Wrap around</strong>.
+          </li>
+          <li>
+            Choose <strong>Edit → Stroke…</strong>, set the width to 4 px, the colour to black and
+            the location to <strong>Center</strong>.
+          </li>
+          <li>
+            Repeat for the third and fourth planks with other vertical values, such as 300 and 700.
+          </li>
+        </ol>
+        <p>
+          The filter only changes what is inside the selection, so each plank slides down by its own
+          amount. Where the bottom of the grain wraps round to meet the top, you get a break across
+          the plank that looks like two boards laid end to end. Different vertical values stagger
+          those joints. The stroke is painted in black on the grey layer, and the Gradient Map turns
+          it into your darkest brown. Stroke draws nothing along the edges of the canvas, so the
+          texture has no frame around it. The <Link href="/docs/selections">selections guide</Link>{" "}
+          covers the marquee and its options.
+        </p>
+
+        <h2>How do I make the colour less even?</h2>
+        <p>
+          With the grain layer selected, add another new layer and fill it as before. It lands above
+          the grain and below the Gradient Map. Run <strong>Filter → Render → Clouds…</strong> with{" "}
+          <strong>Scale</strong> at 600 px, then set the layer&apos;s <strong>Blend</strong> to{" "}
+          <strong>Soft Light</strong> in the Properties panel. Some areas of the floor go darker and
+          others lighter, as if the boards had aged. Lower the <strong>Opacity</strong> if it looks
+          stained.
+        </p>
+
+        <h2>How do I turn the planks sideways and save the texture?</h2>
+        <p>
+          Fibers only draws vertical strands. For horizontal boards, choose{" "}
+          <strong>Image → Image Rotation → 90° Clockwise</strong> at the end, which turns the canvas
+          and every layer together. If you need a landscape result, start with a 1200 × 1600 px
+          document.
+        </p>
+        <p>
+          Save a copy with <strong>File → Save Project As…</strong> so the colours stay editable,
+          then use <strong>File → Export As…</strong>. JPEG or WebP suits a texture this detailed,
+          as a lossless PNG will be much larger. The{" "}
+          <Link href="/blog/png-vs-jpeg-vs-webp">PNG vs JPEG vs WebP post</Link> explains why.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I add knots to the wood?</h3>
+        <p>
+          There is no knot filter. <strong>Filter → Liquify…</strong> is the closest: use its Twirl
+          Clockwise and Bloat tools on the grain layer to swirl the strands around a point. The{" "}
+          <Link href="/liquify">Liquify guide</Link> shows how the tools work.
+        </p>
+        <h3>Does the texture tile without seams?</h3>
+        <p>
+          Not by itself. The{" "}
+          <Link href="/blog/make-a-seamless-texture-picstea-vs-photoshop-gimp">
+            seamless texture post
+          </Link>{" "}
+          shows how to move the seams to the middle and paint them out.
+        </p>
+        <h3>Can I change the grain settings later?</h3>
+        <p>
+          Only partly. After <strong>Layer → Smart Object → Convert to Smart Object</strong>, Fibers
+          and Displace are added as smart filters with settings you can reopen. But a smart object
+          is redrawn at the size it is shown, and Fibers draws a different pattern at each size, so
+          the grain changes when you zoom out or rasterize the layer. For this texture I stay on a
+          pixel layer and use undo.
+        </p>
+        <h3>Can I make several different boards quickly?</h3>
+        <p>
+          Yes. Record the fill, Fibers, Displace and Gradient Map steps as an action. The settings
+          are saved but the random pattern isn&apos;t, so every time you play it you get new grain.
+          The <Link href="/docs/actions-batch-colours-and-history">actions guide</Link> explains
+          recording.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink>, run Fibers at Variance 6 and Strength 64, and
+          change the two browns until it looks like your table.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "glitch-effect-on-a-photo-picstea-vs-gimp",
+    title: "Glitch effect on a photo: Picstea vs GIMP",
+    description:
+      "Make a glitch effect by hand in Picstea with shifted colour channels, torn strips and scan lines, and see which steps GIMP's own filters do faster.",
+    published: "2026-12-27",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a glitch effect in Picstea, shift a few horizontal strips of the photo sideways
+          with the <strong>Offset</strong> filter, add one copy of the layer that only changes red
+          and another that only changes blue, nudge those copies apart, and lay thin dark lines over
+          the top. Picstea has no one-click glitch filter. GIMP&apos;s <strong>Shift</strong> filter
+          tears a photo into random rows in one step, which Picstea can&apos;t do. The colour split
+          is easier in Picstea, because a layer can be limited to one channel and moved while you
+          watch.
+        </p>
+        <p>
+          The example is a 1600 × 1200 px portrait of a singer that should become a gig poster. The
+          pixel values below suit that size, so double them for a photo twice as wide. Picstea does
+          the work in your browser tab, so the photo stays on your device and nothing is uploaded.
+        </p>
+
+        <h2>How do I tear the photo into shifted strips?</h2>
+        <p>
+          Do this step first. The colour copies you make later are copies of this layer, so they
+          pick up the same tears.
+        </p>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the Picstea editor</EditorLink> and press Cmd/Ctrl+J (
+            <strong>Layer → Duplicate Layer</strong>). The bottom layer stays as your untouched
+            original.
+          </li>
+          <li>
+            Press M for the Rectangular Marquee and drag a wide, flat box across the whole photo,
+            about 80 px high, at the forehead.
+          </li>
+          <li>
+            Choose <strong>Filter → Other → Offset…</strong>. Set <strong>Horizontal</strong> to 60
+            and leave <strong>Undefined areas</strong> on <strong>Wrap around</strong>, then press{" "}
+            <strong>OK</strong>. Only the strip moves. What leaves on the right comes back in on the
+            left, so there is no hole.
+          </li>
+          <li>
+            Drag another box of a different height over the mouth and choose{" "}
+            <strong>Filter → Last Filter</strong> (Cmd/Ctrl+Option/Alt+F) to repeat the same shift,
+            or open Offset again and enter a negative number to push the strip left.
+          </li>
+        </ol>
+        <p>
+          Three to five strips of uneven height are enough here. With a strip selected you can also
+          run <strong>Filter → Pixelate → Mosaic…</strong> at a <strong>Cell size</strong> of about
+          24 px, which looks like a badly compressed video frame. Press Cmd/Ctrl+D to deselect when
+          you finish. The <Link href="/docs/selections">selections guide</Link> covers the marquee
+          tools.
+        </p>
+
+        <h2>How do I split the red and blue channels?</h2>
+        <ol>
+          <li>
+            Select the torn layer and press Cmd/Ctrl+J. Double-click the copy&apos;s name and call
+            it Red.
+          </li>
+          <li>
+            Choose <strong>Layer → Layer Style → Blending Options…</strong>. Under{" "}
+            <strong>Advanced Blending</strong>, find <strong>Channels</strong>, untick{" "}
+            <strong>G</strong> and <strong>B</strong>, and press <strong>OK</strong>. The layer now
+            changes only the red part of the picture. Nothing looks different yet, because it sits
+            exactly on top of its twin.
+          </li>
+          <li>
+            Press V for the Move tool and use the arrow keys. Each press moves the layer 1 px, or 10
+            px with Shift. Go 12 px to the left and red fringes appear.
+          </li>
+          <li>
+            Select the torn layer again, press Cmd/Ctrl+J and name this copy Blue. In Blending
+            Options untick <strong>R</strong> and <strong>G</strong>, then move it 12 px to the
+            right.
+          </li>
+        </ol>
+        <p>
+          Go back to the torn layer for the second copy. A duplicate of Red would keep red&apos;s
+          channel setting. You can move each colour again whenever you like, and in any direction: a
+          few pixels up on Blue makes the split look less tidy. The{" "}
+          <Link href="/blog/layer-styles-blend-if-and-the-image-menu">layer styles post</Link>{" "}
+          describes the other controls in that dialog.
+        </p>
+
+        <h2>Is there a faster way to get the colour fringes?</h2>
+        <p>
+          Yes, <strong>Filter → Stylize → Chromatic Aberration…</strong> on the torn layer. Set{" "}
+          <strong>Mode</strong> to <strong>Linear</strong> and <strong>Amount</strong> to 12 px. At
+          an <strong>Angle</strong> of 0° red moves right and blue moves left by that amount, and
+          180° swaps them. It takes one dialog, but both colours always move the same distance in
+          opposite directions, and on a pixel layer the result is fixed once you press OK. For a
+          poster the two layers are worth the extra minute.
+        </p>
+
+        <h2>How do I add scan lines?</h2>
+        <ol>
+          <li>
+            Click the top layer in the Layers panel, then choose{" "}
+            <strong>Layer → New → New Fill Layer</strong>. It covers the photo for now, and its
+            colour doesn&apos;t matter.
+          </li>
+          <li>
+            Open <strong>Layer → Layer Style → Blending Options…</strong>, tick{" "}
+            <strong>Pattern Overlay</strong>, pick the horizontal stripes and set{" "}
+            <strong>Scale</strong> to 25%. That gives lines 2 px thick with 2 px between them.
+          </li>
+          <li>
+            Click <strong>Blending Options</strong> at the top of the list, set{" "}
+            <strong>Blend Mode</strong> to <strong>Multiply</strong> and <strong>Opacity</strong> to
+            40%, and press <strong>OK</strong>.
+          </li>
+        </ol>
+        <p>
+          The lines must sit above both colour copies. If Red ends up on top, red comes through at
+          full strength and the whole picture turns pink. Judge the lines at{" "}
+          <strong>View → 100%</strong> (Cmd/Ctrl+1), since lines this thin can blur or form bands
+          when you zoom out.
+        </p>
+        <p>
+          To finish, choose <strong>File → Export As…</strong>. PNG keeps the lines crisp, while
+          JPEG tends to smear thin lines and strong colour edges. Keep a layered copy with{" "}
+          <strong>File → Save Project As…</strong> so you can still move the colours next week.
+        </p>
+
+        <h2>How would I do this in GIMP?</h2>
+        <p>The GIMP 3.0 manual has a command for each part of the effect:</p>
+        <ul>
+          <li>
+            Tearing: <strong>Filters → Distorts → Shift…</strong> moves every row of pixels by a
+            random distance, up to a limit you set between 1 and 200 px. It can work on the layer or
+            a selection, horizontally or vertically, and <strong>New Seed</strong> gives another
+            random version.
+          </li>
+          <li>
+            Colour split: <strong>Colors → Components → Decompose…</strong> with{" "}
+            <strong>Decompose to layers</strong> ticked makes a new greyscale image with one layer
+            per channel. <strong>Layer → Transform → Offset…</strong> shifts the content of one
+            layer, and <strong>Colors → Components → Compose…</strong> builds a colour image from
+            the channels again.
+          </li>
+          <li>
+            Screen texture: <strong>Filters → Distorts → Video Degradation…</strong> imitates the
+            red, green and blue dots of a low-resolution screen, with a choice of patterns.
+          </li>
+        </ul>
+        <p>
+          Picstea has no filter that moves each row by its own random amount, so Shift wins for
+          tearing. The nearest is <strong>Filter → Distort → Wave…</strong> with{" "}
+          <strong>Type</strong> set to <strong>Square</strong>, and that pushes columns up and down
+          as well as rows sideways, so it breaks the photo into blocks. Picstea has no RGB dot
+          filter either. GIMP&apos;s colour split takes more steps, because you work on grey layers
+          and see the colours after composing. The{" "}
+          <Link href="/gimp-alternative">Picstea vs GIMP</Link> page compares the two on everything
+          else.
+        </p>
+
+        <h2>Which one should I use?</h2>
+        <p>
+          Use GIMP if you want fine, noisy tearing over a whole photo, or its screen dot patterns.
+          It is a desktop program, so you need to install it first. Use Picstea if you want to
+          choose where each strip goes and adjust the colours by eye, or if you can&apos;t install
+          software on the computer you&apos;re using.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>How do I keep the face readable?</h3>
+        <p>
+          Leave the eyes out of the strips and keep the colour shift small. You can also select the
+          Red layer, choose <strong>Layer → Raster Mask → Add Layer Mask</strong> and paint black
+          over the eyes, then do the same on Blue. The fringes disappear there and stay everywhere
+          else. The <Link href="/docs/layers-groups-and-masks">layers and masks guide</Link>{" "}
+          explains masks.
+        </p>
+        <h3>Can I make glitch text the same way?</h3>
+        <p>
+          Yes. The channel copies work on a text layer as it is, and the text stays editable, though
+          you have to retype it on each copy. Offset and the other filters need pixels, so choose{" "}
+          <strong>Layer → Rasterize Layer</strong> before tearing it.
+        </p>
+        <h3>Can Picstea export an animated glitch GIF?</h3>
+        <p>
+          No. Picstea exports still images. You could export several versions with the strips in
+          different places and join them in another program.
+        </p>
+        <h3>Can I move a strip by hand instead of using Offset?</h3>
+        <p>
+          Yes. Select the strip, press V and drag it. The pixels leave a transparent hole behind
+          them, and the untouched original shows through it. Offset with{" "}
+          <strong>Wrap around</strong> fills the strip from the other side. The{" "}
+          <Link href="/docs/filters">filters guide</Link> lists the rest of the Filter menu.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> with a portrait and try the red and blue copies
+          first.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: "make-a-double-exposure-portrait",
+    title: "Make a double exposure portrait in your browser",
+    description:
+      "Blend a portrait and a forest photo into a double exposure in Picstea: a white background, the Screen blend mode, a soft mask over the face and a JPEG export.",
+    published: "2026-12-28",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a double exposure portrait in Picstea, open a portrait with a light background,
+          push that background to pure white with a Levels adjustment layer, place a second photo on
+          top and set its <strong>Blend</strong> to <strong>Screen</strong>. The second photo then
+          shows only where the portrait is dark, so it fills the hair and clothes and leaves the
+          background white. A layer mask brings the face back.
+        </p>
+        <p>
+          The example is a head-and-shoulders portrait of someone with dark hair and a dark jacket,
+          taken against a pale wall, combined with a photo of a pine forest under a bright sky. Both
+          photos stay on your device; nothing is uploaded.
+        </p>
+
+        <h2>Which photos work for a double exposure?</h2>
+        <p>
+          Screen can only make things lighter, so the second photo needs dark areas in the portrait
+          to appear in. Dark hair and dark clothes in front of a light, plain wall are ideal, and a
+          profile gives a clearer outline than a face seen from the front. A blond person in a white
+          shirt leaves the forest almost nowhere to show.
+        </p>
+        <p>
+          For the second photo, choose something with clear light and dark shapes, such as trees
+          against the sky or a city skyline. It should be at least as large in pixels as the
+          portrait, so you don&apos;t have to stretch it.
+        </p>
+
+        <h2>How do I turn the background white?</h2>
+        <ol>
+          <li>
+            Open the portrait in <EditorLink>the editor</EditorLink> with{" "}
+            <strong>File → Open Image…</strong> (Cmd/Ctrl+O).
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Black &amp; White…</strong>. It has no
+            sliders. Skin and wall colours turn grey, so only the forest will bring colour into the
+            picture.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Levels…</strong> and lower{" "}
+            <strong>Input white</strong> from 255 until the wall is completely white. Every tone at
+            or above the number you set becomes white, so a wall that measures about 210 needs a
+            value a little below that. I use 200 here.
+          </li>
+        </ol>
+        <p>
+          Check the corners, which are often darker than the middle of the wall. If one stays grey,
+          the forest will show there as a faint patch. Lowering Input white also brightens the skin,
+          so stop as soon as the wall is clean. The{" "}
+          <Link href="/blog/levels-and-curves-explained">Levels and Curves post</Link> explains the
+          other sliders.
+        </p>
+
+        <h2>What if the background is busy?</h2>
+        <p>
+          Levels can&apos;t clear a street or a bookshelf without ruining the person. Cut the person
+          out before you add the adjustment layers:
+        </p>
+        <ol>
+          <li>
+            Select the person with the Lasso (L), or click an even background with the Magic Wand
+            (W) and choose <strong>Select → Inverse</strong>.
+          </li>
+          <li>
+            Choose <strong>Layer → Raster Mask → Add Layer Mask</strong>. With a selection active,
+            the new mask shows only what was selected.
+          </li>
+          <li>
+            Make white the foreground colour: press <strong>D</strong> for the default colours, then{" "}
+            <strong>X</strong> to swap them. Choose <strong>Layer → New → New Fill Layer</strong>,
+            which fills with the foreground colour.
+          </li>
+          <li>
+            Choose <strong>Layer → Arrange → Send Backward</strong> to put the white layer under the
+            portrait. Then select the portrait layer again, so the next layers are added above it.
+          </li>
+        </ol>
+        <p>
+          The <Link href="/make-background-transparent">transparent background guide</Link> covers
+          selecting and masking in more detail.
+        </p>
+
+        <h2>How do I blend the second photo in?</h2>
+        <ol>
+          <li>
+            Click the top layer in the Layers panel, then choose{" "}
+            <strong>File → Place → Place Image as Layer…</strong> and pick the forest. It arrives
+            centred at its own pixel size.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Blend</strong> to <strong>Screen</strong>. The
+            white wall stays white and the trees appear inside the hair and jacket.
+          </li>
+          <li>
+            Press <strong>Cmd/Ctrl+T</strong> for Free Transform. Drag the forest until the treetops
+            sit where you want them, and hold <strong>Shift</strong> while dragging a corner handle
+            to scale it without distorting it.
+          </li>
+        </ol>
+        <p>
+          Keep the forest larger than the person on every side. Where it ends, the original dark
+          hair or jacket shows with a straight edge.
+        </p>
+
+        <h2>Which blend mode should I use: Screen or Lighten?</h2>
+        <p>
+          Try both, since they treat the middle tones differently. <strong>Screen</strong> adds the
+          light of the two photos together, so the result is never darker than either one. Black in
+          the portrait shows the forest exactly, white hides it, and skin gets paler with a hint of
+          trees in it.
+        </p>
+        <p>
+          <strong>Lighten</strong> compares the two photos in red, green and blue and keeps the
+          higher value of each. Skin that is already brighter than the trees doesn&apos;t change at
+          all, which keeps more of the face. The transitions are harder, though, because each pixel
+          comes from one photo or the other.
+        </p>
+        <p>
+          If your portrait is on a black background, use <strong>Multiply</strong> instead. It works
+          the other way round: black stays black and the forest shows in the light areas, so it
+          fills the face. The <Link href="/docs/layers-groups-and-masks">layers guide</Link> has
+          more on Picstea&apos;s 16 blend modes.
+        </p>
+
+        <h2>How do I keep the face visible?</h2>
+        <p>
+          Hide part of the forest with a layer mask. Nothing is erased, so you can bring any part of
+          it back.
+        </p>
+        <ol>
+          <li>
+            Select the forest layer and choose <strong>Layer → Raster Mask → Add Layer Mask</strong>
+            . The mask is ready to paint on.
+          </li>
+          <li>
+            Press <strong>B</strong> for the Brush and <strong>D</strong> to make black the
+            foreground colour. In the options bar set <strong>Hardness</strong> to 0% and{" "}
+            <strong>Opacity</strong> to 40%, and pick a <strong>Size</strong> about as wide as the
+            face.
+          </li>
+          <li>
+            Paint over the eyes, nose and mouth. Each new stroke hides more of the forest, so two or
+            three strokes fade it gradually.
+          </li>
+          <li>
+            If you go too far, press <strong>X</strong> to switch to white and paint the trees back.
+          </li>
+        </ol>
+        <p>
+          If you want to move the forest after painting, untick <strong>Move with layer</strong>{" "}
+          under <strong>Mask</strong> in the Properties panel first. Otherwise the clear area slides
+          off the face together with the trees.
+        </p>
+
+        <h2>How do I change the forest&apos;s colour only?</h2>
+        <p>
+          An adjustment layer normally changes everything below it. To limit one to the forest,
+          select the forest layer, choose{" "}
+          <strong>Layer → New Adjustment Layer → Hue/Saturation…</strong>, and then{" "}
+          <strong>Layer → Create Clipping Mask</strong> (Cmd/Ctrl+Alt+G). The new layer is indented
+          with ↳ in the Layers panel. Setting <strong>Saturation</strong> to about −60 gives muted
+          greens that sit well beside a grey portrait.
+        </p>
+        <p>
+          For one tint across the whole picture, add a <strong>Gradient Map</strong> at the very top
+          and leave it unclipped. The post on{" "}
+          <Link href="/blog/vibrance-color-balance-gradient-map-and-more">
+            Vibrance, Color Balance and Gradient Map
+          </Link>{" "}
+          introduces it.
+        </p>
+
+        <h2>Why does the effect break when I group the layers?</h2>
+        <p>
+          Putting the forest and its adjustment in a group with <strong>Cmd/Ctrl+G</strong> changes
+          nothing at first, because a new group&apos;s Blend is <strong>Pass Through</strong>: the
+          layers inside still blend with the portrait below. Lower the group&apos;s opacity, or give
+          the group a mask or an effect, and Picstea draws the group as a separate picture first.
+          Screen then has nothing under it inside the group, and the forest covers the white
+          background like an ordinary photo.
+        </p>
+        <p>
+          The fix is to set the group&apos;s own <strong>Blend</strong> to <strong>Screen</strong>.
+          You can also leave the group alone and lower the opacity of the forest layer.
+        </p>
+
+        <h2>How do I save the picture?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) and pick{" "}
+          <strong>JPEG</strong>, which suits a photo on a white background. To keep the layers for
+          later, choose <strong>File → Save Project As…</strong> and store the <code>.picstea</code>{" "}
+          file next to the original photos.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I keep the portrait in colour?</h3>
+        <p>
+          Yes. Hide or delete the Black &amp; White layer. The skin tones will mix with the
+          forest&apos;s colours, so you may need to mask more of the face.
+        </p>
+        <h3>Can I use three photos?</h3>
+        <p>
+          Yes. Place the third photo above the others and set it to Screen as well. Each Screen
+          layer makes the picture lighter, so mask them to different areas or lower their opacity
+          before the dark parts wash out.
+        </p>
+        <h3>Why is the forest so faint?</h3>
+        <p>
+          The portrait is too light in that area. Select the Levels layer and raise{" "}
+          <strong>Input black</strong> until the hair and clothes are close to black, which gives
+          the forest more room to show.
+        </p>
+        <h3>Does Picstea have a one-click double exposure filter?</h3>
+        <p>
+          No. You build it from layers as described here, which means the position, the mask and the
+          colours can all be changed later.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try it with a portrait taken against a plain
+          wall.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

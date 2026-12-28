@@ -3,6 +3,49 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.44] — 2026-12-28
+
+### Added
+
+- Blog post **Make a double exposure portrait in your browser**: a white background with Levels, a
+  second photo in Screen or Lighten, a soft mask over the face, and why grouping can break the blend.
+
+## [0.50.43] — 2026-12-27
+
+### Added
+
+- Blog post **Glitch effect on a photo: Picstea vs GIMP**: tearing strips with Offset, splitting red
+  and blue with channel-limited layers, scan lines with Pattern Overlay, and how GIMP does each part.
+
+## [0.50.42] — 2026-12-26
+
+### Added
+
+- Blog post **Make a wood texture from scratch in your browser**: drawing wood grain with Fibers, bending
+  it with Displace, colouring it with a Gradient Map, and cutting it into planks with Offset and Stroke.
+
+## [0.50.41] — 2026-12-25
+
+### Added
+
+- Blog post **Watermark a photo: Picstea vs GIMP**: a corner signature, an embossed mark and a
+  repeated text watermark, how to reuse one on other photos, and how GIMP does the same.
+
+## [0.50.40] — 2026-12-24
+
+### Added
+
+- Blog post **How to make a photo collage in your browser**: frames drawn on a 10 px grid, equal
+  gaps with Distribute, locked frames, photos clipped in, colour labels and groups, and JPEG export.
+
+## [0.50.39] — 2026-12-23
+
+### Added
+
+- Blog post **Liquify a photo: Picstea vs Photoshop and GIMP**: fixing a jacket shoulder, collar and
+  tie knot with the Liquify tools, protecting the background with a selection, and how Photoshop's
+  Liquify and GIMP's Warp Transform compare.
+
 ## [0.50.38] — 2026-12-22
 
 ### Added
