@@ -96,6 +96,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "make-a-photo-collage-in-your-browser": "published",
   "watermark-a-photo-picstea-vs-gimp": "published",
   "make-a-wood-texture-from-scratch": "published",
+  "glitch-effect-on-a-photo-picstea-vs-gimp": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */
