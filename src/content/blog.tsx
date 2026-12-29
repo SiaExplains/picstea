@@ -10973,6 +10973,208 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "resize-a-banner-ad-picstea-vs-canva",
+    title: "Resize a banner ad: Picstea vs Canva",
+    description:
+      "Turn one banner ad into the other sizes you need with Picstea's ad presets, Duplicate and Canvas Size, and see what Canva's paid Resize tool does for you.",
+    published: "2026-12-29",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To resize a banner ad in Picstea, finish one size first, choose{" "}
+          <strong>Image → Duplicate</strong> to get a copy in a new tab, change the copy&apos;s
+          dimensions with <strong>Image → Canvas Size…</strong>, and move the layers into place.
+          Picstea is free and every layer stays editable, but you do the rearranging yourself. Canva
+          has a <strong>Resize</strong> button that creates several sizes in one go, and it needs a
+          paid plan.
+        </p>
+        <p>
+          The example is a winter sale ad for a small coffee roaster: a photo of a cup, the headline
+          &ldquo;Winter roast, 20% off&rdquo; and a &ldquo;Shop now&rdquo; button. It starts as a
+          300 × 250 px rectangle and also has to run at 300 × 600 and 728 × 90. The photo stays on
+          your device while you work in Picstea, and nothing is uploaded.
+        </p>
+
+        <h2>Which banner sizes does Picstea have?</h2>
+        <p>
+          Choose <strong>File → New…</strong> (Cmd/Ctrl+Alt+N) and open the <strong>Ads</strong>{" "}
+          category. It has 13 sizes, including these:
+        </p>
+        <ul>
+          <li>
+            <strong>Medium rectangle</strong>, 300 × 250 px
+          </li>
+          <li>
+            <strong>Half page</strong>, 300 × 600 px
+          </li>
+          <li>
+            <strong>Leaderboard</strong>, 728 × 90 px
+          </li>
+          <li>
+            <strong>Wide skyscraper</strong>, 160 × 600 px
+          </li>
+          <li>
+            <strong>Mobile banner</strong>, 320 × 50 px
+          </li>
+        </ul>
+        <p>
+          You can also type &ldquo;728&rdquo; or &ldquo;leaderboard&rdquo; into{" "}
+          <strong>Search sizes</strong>. The last six sizes you created are kept under{" "}
+          <strong>Recent</strong> in this browser. Google Ads accepts all five of the sizes above
+          for uploaded image ads, as GIF, JPG or PNG files of up to 150 KB.
+        </p>
+
+        <h2>How do I build the first ad so it&apos;s easy to resize?</h2>
+        <p>
+          Start with the rectangle. Its shape sits between the tall and the wide version, so the
+          layers have the least distance to travel later.
+        </p>
+        <ol>
+          <li>
+            In <EditorLink>the editor</EditorLink>, create a <strong>Medium rectangle</strong>. Type
+            a <strong>Name</strong> such as &ldquo;winter-roast&rdquo;, because the exported file
+            takes its name from the document. Set <strong>Background</strong> to{" "}
+            <strong>Colour…</strong> and pick a dark brown.
+          </li>
+          <li>
+            Choose <strong>File → Place → Place Embedded…</strong> and pick the photo. It comes in
+            as a smart object, which is drawn from the original file at every size. You can shrink
+            it for this ad and enlarge it for the next one without losing detail.
+          </li>
+          <li>
+            Press Cmd/Ctrl+T, hold Shift to keep the proportions, and drag a corner handle until the
+            photo covers roughly the top half of the ad.
+          </li>
+          <li>
+            Press T, click on the canvas and type the headline. Then draw the button with the Shape
+            tool (U) set to <strong>Rectangle</strong> and a <strong>Radius</strong> of about 6 px,
+            and put &ldquo;Shop now&rdquo; on it as a second text layer.
+          </li>
+          <li>
+            Click the button shape in the Layers panel, Cmd/Ctrl-click its text and press
+            Cmd/Ctrl+G. The two now move as one group.
+          </li>
+        </ol>
+        <p>
+          The brown background is a fill layer, so it covers the canvas at any size you give it
+          later. The <Link href="/docs/smart-objects-and-smart-filters">smart objects guide</Link>{" "}
+          explains how the photo keeps its quality.
+        </p>
+
+        <h2>How do I make the 300 × 600 version?</h2>
+        <ol>
+          <li>
+            Choose <strong>Image → Duplicate</strong>. The copy opens in its own tab with
+            &ldquo;copy&rdquo; added to the name, and the rectangle stays as it was.
+          </li>
+          <li>
+            Choose <strong>Image → Canvas Size…</strong>, set <strong>Height (px)</strong> to 600
+            and leave <strong>Width (px)</strong> at 300. Click the top centre square under{" "}
+            <strong>Anchor</strong> and press <strong>OK</strong>. The design keeps its size and 350
+            px of brown appear below it.
+          </li>
+          <li>
+            Scale the photo up with Cmd/Ctrl+T until the cup fills the upper half. The sides run off
+            the canvas, which is fine.
+          </li>
+          <li>
+            Drag the headline and the button group down with the Move tool (V). For each one, choose{" "}
+            <strong>Layer → Align → Align Horizontal Centers</strong> to centre it on the canvas.
+          </li>
+          <li>
+            Select the headline and raise <strong>Size</strong> in the Properties panel. A tall ad
+            has room for one word per line.
+          </li>
+        </ol>
+        <p>
+          Avoid <strong>Image → Image Size…</strong> for this step. It scales the picture itself, so
+          forcing 300 × 250 to 300 × 600 would stretch the cup and the letters to more than twice
+          their height.
+        </p>
+
+        <h2>How do I turn it into a 728 × 90 leaderboard?</h2>
+        <p>
+          Go back to the rectangle&apos;s tab, duplicate it again and open Canvas Size. Enter 728
+          and 90 and choose the left centre square as the anchor. The canvas grows to the right and
+          loses 80 px at the top and at the bottom. Whatever falls outside is hidden, and Canvas
+          Size keeps it, so you can drag the headline or the button back in.
+        </p>
+        <p>
+          At 90 px high there is room for one row. Put the photo on the left and scale it down until
+          you can recognise the cup, retype the headline on one line in the middle, and move the
+          button group to the right. <strong>Layer → Align → Align Vertical Centers</strong> puts
+          each of them on the middle of the strip. If a layer has gone missing, click it in the
+          Layers panel and use the same command to bring it back to the right height.
+        </p>
+        <p>
+          A skyscraper follows the 300 × 600 steps, starting from that version. For a 320 × 50
+          mobile banner, start from the leaderboard and consider dropping the photo.
+        </p>
+
+        <h2>How do I keep each file under 150 KB?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E) in each tab. Pick{" "}
+          <strong>JPEG</strong> for an ad with a photo and lower <strong>Quality</strong> from 90%
+          if the file is too big. Picstea doesn&apos;t show the file size before you save, so check
+          it in your file manager. <strong>PNG</strong> suits flat colour and text. Skip WebP here,
+          because it isn&apos;t on Google&apos;s list. The{" "}
+          <Link href="/image-compressor">image compressor page</Link> has more on quality settings.
+        </p>
+
+        <h2>How does resizing work in Canva?</h2>
+        <p>
+          Canva&apos;s help centre lists resizing for its Pro, Business, Enterprise, Education and
+          Nonprofits plans, among others; the free plan isn&apos;t on the list. You select{" "}
+          <strong>Resize</strong> in the editor&apos;s menu bar and choose suggested sizes or enter
+          a <strong>Custom size</strong>. <strong>Copy &amp; resize</strong> leaves the original
+          alone, and <strong>Resize this design</strong> changes it. If you picked several sizes,
+          Canva saves the copies in a new folder.
+        </p>
+        <p>
+          Custom sizes there run from 40 × 40 px to 8000 × 3125 px, so every banner in this post
+          fits. Picstea has no command that makes several sizes at once. Its <strong>Batch…</strong>{" "}
+          command can&apos;t stand in for one, because actions don&apos;t record Canvas Size or
+          moving layers.
+        </p>
+
+        <h2>Which one should I use?</h2>
+        <p>
+          If you already pay for Canva and need ten sizes every week, its Resize tool will save you
+          a lot of clicking. Picstea makes more sense for a handful of sizes, for a photo that needs
+          masks or retouching first, or when you don&apos;t want an account. The{" "}
+          <Link href="/canva-alternative">Picstea vs Canva page</Link> compares them on everything
+          else.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can I change the headline in all sizes at once?</h3>
+        <p>
+          No. Each duplicate is a separate document, so you retype the headline in every tab. Get
+          the wording approved on the first ad before you make the copies.
+        </p>
+        <h3>Can I make a double-size version?</h3>
+        <p>
+          Yes, and this is where Image Size helps. Duplicate the ad, choose{" "}
+          <strong>Image → Image Size…</strong> and enter 600 for a 300 px wide ad.{" "}
+          <strong>Constrain proportions</strong> fills in the height. Text and shapes stay sharp,
+          and so does the photo if the original has enough pixels.
+        </p>
+        <h3>Can Picstea make animated banner ads?</h3>
+        <p>No. It exports still images only.</p>
+        <h3>How do I save the ads for the next sale?</h3>
+        <p>
+          Choose <strong>File → Save Project As…</strong> in each tab to get a <code>.picstea</code>{" "}
+          file with all its layers. The <Link href="/docs/file-formats">file formats guide</Link>{" "}
+          lists what the other formats keep.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and start with the Medium rectangle.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

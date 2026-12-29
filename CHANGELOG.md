@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.45] — 2026-12-29
+
+### Added
+
+- Blog post **Resize a banner ad: Picstea vs Canva**: one ad turned into 300 × 600 and 728 × 90 versions
+  with the Ads presets, Duplicate and Canvas Size, and how Canva's paid Resize tool does the same.
+
 ## [0.50.44] — 2026-12-28
 
 ### Added
