@@ -11175,6 +11175,207 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "which-blur-filter-to-use",
+    title: "Which blur filter to use: Gaussian, Box or Lens?",
+    description:
+      "Picstea has nine blur filters. When to pick Gaussian, Box, Lens, Average, Motion or Surface Blur, what each slider does, and how to compare them on one photo.",
+    published: "2026-12-30",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          Use <strong>Gaussian Blur</strong> for anything that only has to be soft, such as a photo
+          behind text. Choose <strong>Lens Blur</strong> if the blur should look like it came from a
+          camera, <strong>Surface Blur</strong> to smooth an area without softening its edges, and{" "}
+          <strong>Motion Blur</strong> for speed. <strong>Average</strong> turns a layer into one
+          flat colour. <strong>Box Blur</strong> is a plainer relative of Gaussian, and you will
+          rarely need it. In Picstea all of them are under <strong>Filter → Blur</strong>.
+        </p>
+        <p>
+          The example is a photo of a café at night, about 3000 × 2000 px, with a string of small
+          lamps across the window. It is going to be the background of a menu poster, so the lamps
+          should glow and the text on top has to be readable. The photo stays on your device while
+          you work, and nothing is uploaded.
+        </p>
+
+        <h2>How do I compare blurs on the same photo?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the editor</EditorLink> and choose{" "}
+            <strong>Layer → Smart Object → Convert to Smart Object</strong>.
+          </li>
+          <li>
+            Pick a blur from <strong>Filter → Blur</strong>, set it and press <strong>OK</strong>.
+            On a smart object it becomes a smart filter, which you can change later.
+          </li>
+          <li>
+            Add a second blur the same way. Both appear under <strong>Smart filters</strong> in the
+            Properties panel. Hide one to see the other, and delete the one you don&apos;t want.
+          </li>
+        </ol>
+        <p>
+          While both are visible they add up, so hide the first before you judge the second. A smart
+          filter covers the whole object and ignores a selection. To blur only part of a photo, stay
+          on a normal pixel layer, where every filter in this post is limited to the selection. The{" "}
+          <Link href="/docs/smart-objects-and-smart-filters">smart filters guide</Link> has the
+          details.
+        </p>
+
+        <h2>When is Gaussian Blur the right choice?</h2>
+        <p>
+          It suits most backgrounds. Each pixel is mixed with its neighbours, and the nearest ones
+          count most, so shapes fade evenly in all directions. There is one slider,{" "}
+          <strong>Radius</strong>, from 0.1 to 250 px with a default of 4.
+        </p>
+        <p>
+          For the café, start at 20 px. At that size the chairs lose their outlines and the menu
+          text is easier to pick out. The radius is counted in image pixels, so a photo half as wide
+          needs half the radius to look the same.
+        </p>
+        <p>
+          Very small values are coarse. Below about 0.6 px the filter changes nothing, and any value
+          from 0.6 to 1 px gives the same result. If you want a slight softening and Gaussian at 1
+          px is too much, use the plain <strong>Blur</strong> command described below.
+        </p>
+
+        <h2>What is the difference between Box Blur and Gaussian Blur?</h2>
+        <p>
+          <strong>Box Blur</strong> gives every pixel inside a square the same weight. Its{" "}
+          <strong>Radius</strong> goes from 1 to 250 px in the dialog, and a radius of 5 averages an
+          11 × 11 px square. At the same number it looks weaker than Gaussian. To get a similar
+          softness, multiply the Gaussian radius by about 1.7: Box at 17 px is close to Gaussian at
+          10 px.
+        </p>
+        <p>
+          The square shows up around small bright spots. A lamp in the café turns into a faint
+          square patch with Box Blur, while Gaussian makes a round glow that fades out. I would only
+          use Box here if I wanted that blocky look. Picstea builds its Gaussian Blur from three box
+          blurs in a row, and by the third pass the square is no longer visible.
+        </p>
+
+        <h2>How does Lens Blur make lights glow?</h2>
+        <p>
+          <strong>Lens Blur</strong> averages over a disc, so a small lamp spreads into a round spot
+          with a clear edge, as it does in an out-of-focus photo. It has three sliders:
+        </p>
+        <ul>
+          <li>
+            <strong>Radius</strong> (1 to 100 px, default 10) is the radius of the disc. At 20 px, a
+            single bright dot becomes a spot about 41 px across.
+          </li>
+          <li>
+            <strong>Specular brightness</strong> (0 to 100%, default 0) boosts the brightest pixels
+            before they are spread out. At 0, small lamps turn into dull grey discs, because their
+            light is shared over a much larger area.
+          </li>
+          <li>
+            <strong>Specular threshold</strong> (0 to 255, default 230) sets how bright a pixel has
+            to be to get that boost.
+          </li>
+        </ul>
+        <p>
+          For the poster, try a radius of 20 px and a specular brightness of 50%. If the lamps stay
+          dull, lower the threshold to 200 so that more of each lamp counts. If the tablecloths
+          start to glow as well, raise it again. To keep a person sharp in front of the blur, follow
+          the <Link href="/blur-background">blur background guide</Link>.
+        </p>
+
+        <h2>What is the Average filter for?</h2>
+        <p>
+          <strong>Average</strong> has no settings. It works out the mean colour of the layer and
+          fills the layer with it, leaving transparent areas transparent. The colour comes from the
+          photo itself, so it works well as a tint behind text:
+        </p>
+        <ol>
+          <li>
+            Select the photo as a normal pixel layer and press <strong>Cmd/Ctrl+J</strong> to
+            duplicate it.
+          </li>
+          <li>
+            Choose <strong>Filter → Blur → Average</strong>. The copy turns into one flat colour,
+            which for a night photo will be a dark one.
+          </li>
+          <li>
+            Lower the copy&apos;s <strong>Opacity</strong> in the Properties panel to about 60%. The
+            café shows through with much less contrast, so white text is easier to read.
+          </li>
+        </ol>
+        <p>
+          If you have a selection, Average still measures the whole layer and then fills only the
+          selected part. For the mean colour of one area, such as the window, select it and press
+          Cmd/Ctrl+J first. With a selection that command is <strong>Layer via Copy</strong>, and
+          Average on the new layer sees only the window.
+        </p>
+
+        <h2>What do Blur and Blur More do?</h2>
+        <p>
+          They are fixed, very light blurs without a dialog. <strong>Blur</strong> mixes each pixel
+          with the ones touching it, and <strong>Blur More</strong> reaches one pixel further. They
+          help with jagged edges on a cut-out or a scanned line drawing. Press{" "}
+          <strong>Cmd/Ctrl+Alt+F</strong> (<strong>Filter → Last Filter</strong>) to repeat one on a
+          pixel layer until it looks right. On the café photo you would hardly see either of them.
+        </p>
+
+        <h2>When should I use Surface, Motion or Radial Blur?</h2>
+        <ul>
+          <li>
+            <strong>Surface Blur</strong> skips neighbours whose colour is too different, so a wall
+            goes smooth and the window frame stays sharp. It is a good fit for grain, and the{" "}
+            <Link href="/blog/reduce-noise-and-grain-in-a-night-photo">night photo post</Link>{" "}
+            explains its two sliders.
+          </li>
+          <li>
+            <strong>Motion Blur</strong> smears along a line. <strong>Distance</strong> is the full
+            length of the streak, up to 200 px, and <strong>Angle</strong> is its direction. Select
+            a passing cyclist and a distance of 40 px makes them look fast.
+          </li>
+          <li>
+            <strong>Radial Blur</strong> spins or zooms around a centre point. The{" "}
+            <Link href="/blog/make-a-zoom-burst-effect-with-radial-blur">zoom burst post</Link>{" "}
+            shows it in use.
+          </li>
+        </ul>
+        <p>
+          All of these apply the same settings to the whole layer or selection. For a blur that
+          grows from sharp to soft across the picture, use Tilt-Shift or Iris Blur from the{" "}
+          <Link href="/blog/blur-gallery-tilt-shift-iris-path-spin-blur">Blur Gallery</Link>.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Does Picstea have Smart Blur and Shape Blur?</h3>
+        <p>
+          No. Photoshop has both. Surface Blur is the nearest thing to Smart Blur here, since it
+          also keeps edges. For Shape Blur the only fixed shapes you get are the disc in Lens Blur
+          and the square in Box Blur.
+        </p>
+        <h3>Can I blur a text layer?</h3>
+        <p>
+          Not directly, because filters work on pixel layers and smart objects. Convert the text to
+          a smart object first. You can still change the words later with{" "}
+          <strong>Layer → Smart Object → Edit Contents</strong>.
+        </p>
+        <h3>Why does the blur stop at a straight line?</h3>
+        <p>
+          On a pixel layer a filter can&apos;t paint outside the layer&apos;s own box. If you place
+          a logo that was cropped tightly and blur it, the soft edge is cut off at that box. For a
+          soft shadow, use the Drop Shadow layer style, which isn&apos;t limited this way.
+        </p>
+        <h3>Is blur safe for hiding a phone number?</h3>
+        <p>
+          No, cover it with a solid colour. The post on{" "}
+          <Link href="/blog/pixelate-or-black-out-private-info-in-screenshots">
+            hiding private info in screenshots
+          </Link>{" "}
+          explains why.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try Gaussian and Lens Blur on a photo with a few
+          lights in it.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";

@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.46] — 2026-12-30
+
+### Added
+
+- Blog post **Which blur filter to use: Gaussian, Box or Lens?**: what each of the nine filters in the
+  Blur menu does, tried on one café photo, with starting values and the limits of each slider.
+
 ## [0.50.45] — 2026-12-29
 
 ### Added
