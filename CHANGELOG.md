@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.47] — 2026-12-31
+
+### Added
+
+- Blog post **Make a pixel art favicon in your browser**: a 64 × 64 coffee cup drawn with the Pencil, a
+  small palette in Swatches and the Paint Bucket, how to erase single pixels cleanly, and the PNG export.
+
 ## [0.50.46] — 2026-12-30
 
 ### Added
