@@ -11376,6 +11376,207 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "make-a-pixel-art-favicon",
+    title: "Make a pixel art favicon in your browser",
+    description:
+      "Draw a 64 × 64 pixel art favicon in Picstea with the Pencil, a small palette in Swatches and the Paint Bucket, then export a transparent PNG for your site.",
+    published: "2026-12-31",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To make a pixel art favicon in Picstea, choose <strong>File → New…</strong>, pick{" "}
+          <strong>Icon 64</strong> in the <strong>Icons</strong> category and set the background to{" "}
+          <strong>Transparent</strong>. Add a layer, zoom in to 800%, draw the outline with the
+          Pencil at 1 px and fill the shapes with the Paint Bucket. Then export a PNG with{" "}
+          <strong>File → Export As…</strong> and link to it from your page&apos;s{" "}
+          <code>&lt;head&gt;</code>.
+        </p>
+        <p>
+          The example is a coffee cup for the website of a small roastery: a dark brown outline, a
+          cream cup, brown coffee and two wisps of steam. The drawing stays on your device and
+          nothing is uploaded, so you decide when the file goes to your web server.
+        </p>
+
+        <h2>What size should a favicon be?</h2>
+        <p>
+          Browser tabs show the icon very small, usually at 16 or 32 pixels, but search results want
+          more. Google&apos;s guidelines ask for a square icon, accept anything from 8 × 8 px and
+          recommend a file larger than 48 × 48 px. A 64 × 64 px drawing clears that, and it halves
+          evenly to 32 and 16.
+        </p>
+        <p>
+          Sixty-four pixels is still a small canvas. Use a thick outline, two pixels wide or more,
+          and leave out anything that needs a single pixel to make sense. A one-pixel detail almost
+          disappears once the browser shrinks the icon to a quarter of its width.
+        </p>
+
+        <h2>How do I set up the canvas?</h2>
+        <ol>
+          <li>
+            Open <EditorLink>the editor</EditorLink> and choose <strong>File → New…</strong>. Click
+            the <strong>Icons</strong> tab, which has square sizes from 16 to 4096 px, and pick{" "}
+            <strong>Icon 64</strong>.
+          </li>
+          <li>
+            Set <strong>Background</strong> to <strong>Transparent</strong> and click{" "}
+            <strong>Create</strong>.
+          </li>
+          <li>
+            A transparent document starts with no layers at all, so choose{" "}
+            <strong>Layer → New → New Layer</strong>. Without this step the Pencil only answers
+            &ldquo;Select a layer to paint on.&rdquo;
+          </li>
+          <li>
+            Press <strong>Cmd/Ctrl</strong> and <strong>+</strong> until the status bar says 800%.{" "}
+            <strong>Fit on Screen</strong> won&apos;t help here, because it never zooms past 100%.
+          </li>
+          <li>
+            Choose <strong>View → Grid Size…</strong> and enter 8. The grid now splits the icon into
+            eight columns and eight rows, which makes it easier to centre the cup.
+          </li>
+        </ol>
+        <p>
+          The smallest grid spacing is 2 px, so you can&apos;t draw a line around every single
+          pixel. You don&apos;t need one to see them: from 200% up, Picstea shows pixels as hard
+          squares. The grid is never part of the exported file.
+        </p>
+
+        <h2>How do I keep to a small palette?</h2>
+        <p>
+          Pixel art looks tidier with few colours, and four are enough for the cup. Click the
+          foreground colour at the bottom of the toolbar, type <code>3b2418</code> into the hex
+          field and click <strong>Add to Swatches</strong>. Do the same for <code>f4ede4</code>{" "}
+          (cream), <code>7a4a2b</code> (coffee) and <code>b8c4c9</code> (steam), then click{" "}
+          <strong>OK</strong>.
+        </p>
+        <p>
+          The new colours sit at the end of the <strong>Swatches</strong> panel, after the 30
+          default ones. If the panel is hidden, open it with <strong>Window → Swatches</strong>.
+          Click a swatch to make it the foreground colour, or Alt-click for the background colour.
+          To clear out a default you won&apos;t use, click it and press <strong>Delete</strong>.
+          Swatches are saved in this browser, so the palette is still there when you draw the next
+          icon. The{" "}
+          <Link href="/docs/actions-batch-colours-and-history">guide to colours and history</Link>{" "}
+          has more on the panel.
+        </p>
+
+        <h2>How do I draw and fill the cup?</h2>
+        <p>
+          Press <strong>N</strong> for the <strong>Pencil</strong>. It starts at 1 px and has no
+          Hardness setting, because every pixel it touches gets the full colour. The Brush (B)
+          softens its edges, so leave it alone here. At 2 px the Pencil paints a clean 2 × 2 block,
+          a good width for the outline. Larger sizes are round.
+        </p>
+        <ol>
+          <li>
+            Pick the dark brown swatch, set <strong>Size</strong> to 2 and draw the outline of the
+            cup and its handle. Close every gap.
+          </li>
+          <li>
+            Press <strong>Shift+G</strong> to switch to the <strong>Paint Bucket</strong>, which
+            shares a toolbar slot with the Gradient tool. Set <strong>Tolerance</strong> to 0, so it
+            only spreads through pixels of exactly the same colour.
+          </li>
+          <li>
+            Pick the cream swatch and click inside the cup. Outlines that touch only at their
+            corners hold the paint in, so a diagonal stair of pixels works as a wall.
+          </li>
+          <li>
+            Go back to the Pencil, draw the line where the coffee starts, and fill that part with
+            the coffee colour.
+          </li>
+          <li>Add the steam above the cup with the pale grey swatch.</li>
+        </ol>
+        <p>
+          If the bucket fills the whole canvas, the outline has a hole. Press{" "}
+          <strong>Cmd/Ctrl+Z</strong>, close it and click again. To pick up a colour that is already
+          in the drawing, <strong>Alt-click</strong> it with the Pencil. The{" "}
+          <Link href="/blog/color-a-line-drawing-with-the-paint-bucket">Paint Bucket post</Link>{" "}
+          explains the tool&apos;s other options.
+        </p>
+
+        <h2>How do I erase a single pixel?</h2>
+        <p>
+          The <strong>Eraser</strong> has a round, smoothed tip. Even at 1 px and 100% hardness it
+          leaves a half-transparent pixel behind, and those show up as a dirty edge on a coloured
+          tab. There are two cleaner ways:
+        </p>
+        <ul>
+          <li>
+            Press <strong>M</strong> for the Rectangular Marquee, drag over the pixels you want gone
+            and press <strong>Delete</strong>. Rectangular selections always cover whole pixels.
+            Check that you can see the selection first, because with nothing selected the same key
+            deletes the layer. Press <strong>Cmd/Ctrl+D</strong> to deselect afterwards.
+          </li>
+          <li>
+            To remove a whole patch of one colour, press <strong>Shift+E</strong> until you reach
+            the <strong>Magic Eraser</strong> and click the patch. It has the same Tolerance setting
+            as the bucket.
+          </li>
+        </ul>
+
+        <h2>How do I check it at tab size?</h2>
+        <p>
+          Choose <strong>Image → Duplicate</strong>, then <strong>Image → Image Size…</strong> in
+          the copy, and enter 16. Click <strong>100%</strong> at the top right to see it at its real
+          size. Your browser does its own shrinking, so the result in a tab may differ a little, but
+          this shows whether the cup still reads as a cup. If the steam has turned to fog, go back
+          to the original and make it thicker.
+        </p>
+
+        <h2>How do I export it and add it to my site?</h2>
+        <p>
+          Choose <strong>File → Export As…</strong> (Cmd/Ctrl+Shift+E), keep <strong>PNG</strong>{" "}
+          and click <strong>Export</strong>. The dialog shows 64 × 64 px, the size of the document.
+          PNG is lossless and keeps the transparent background, while JPEG would turn it white and
+          smudge the hard edges. Upload the file to your site and add this line to the{" "}
+          <code>&lt;head&gt;</code> of your pages:
+        </p>
+        <p>
+          <code>{'<link rel="icon" type="image/png" href="/favicon.png">'}</code>
+        </p>
+        <p>
+          Save the drawing too, with <strong>File → Save Project As…</strong>, so you can change it
+          later. Google says a new icon can take from several days to several weeks to be crawled,
+          and it doesn&apos;t promise to show one.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Can Picstea save an .ico file?</h3>
+        <p>
+          No. It exports PNG, JPEG, WebP, SVG, PDF and PSD. Google lists PNG among the favicon
+          formats it supports, so you only need an .ico if a tool or an old system asks for one.
+        </p>
+        <h3>Can I enlarge my pixel art without blurring it?</h3>
+        <p>
+          Not with Image Size. Picstea smooths layers when it scales them, so a 64 px icon taken to
+          512 px gets soft edges. GIMP can do it: its Scale Image dialog has an interpolation
+          setting called <strong>None</strong>, which copies pixels as they are. The{" "}
+          <Link href="/gimp-alternative">GIMP alternative</Link> page compares the two editors.
+        </p>
+        <h3>How do I draw a large icon with chunky pixels, then?</h3>
+        <p>
+          Draw it large from the start. Create an <strong>Icon 512</strong> document, add a layer
+          and set the grid to 32, which gives you 16 × 16 cells. With <strong>View → Snap</strong>{" "}
+          on, the Rectangular Marquee catches on the grid lines, and <strong>Shift+F5</strong> fills
+          the selected cells with the foreground colour. The{" "}
+          <Link href="/docs/guides-grid-and-snapping">grid and snapping guide</Link> covers the
+          settings.
+        </p>
+        <h3>Will iPhones use this icon?</h3>
+        <p>
+          Not for the home screen. According to MDN, iOS ignores <code>rel=&quot;icon&quot;</code>{" "}
+          and uses <code>apple-touch-icon</code> instead, so make a separate, larger picture for
+          that.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink>, pick Icon 64 and start with the outline.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
