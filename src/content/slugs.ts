@@ -101,6 +101,7 @@ export const POST_SLUGS: Readonly<Record<string, "draft" | "published">> = {
   "resize-a-banner-ad-picstea-vs-canva": "published",
   "which-blur-filter-to-use": "published",
   "make-a-pixel-art-favicon": "published",
+  "photo-to-pencil-sketch-picstea-vs-gimp": "published",
 };
 
 /** Author pages (`/authors/<slug>`); a unit test keeps this in sync with `authors.ts`. */

@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.48] — 2027-01-01
+
+### Added
+
+- Blog post **Photo to pencil sketch: Picstea vs GIMP**: an inverted, blurred copy with Color Dodge, which
+  blur radius gives which lines, paper colour and coloured pencil variants, and how GIMP does the same.
+
 ## [0.50.47] — 2026-12-31
 
 ### Added
