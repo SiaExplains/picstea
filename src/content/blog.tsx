@@ -11577,6 +11577,215 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "photo-to-pencil-sketch-picstea-vs-gimp",
+    title: "Photo to pencil sketch: Picstea vs GIMP",
+    description:
+      "Turn a photo into a pencil sketch with an inverted, blurred copy and Color Dodge, keep every setting editable, and see how GIMP does the same job.",
+    published: "2027-01-01",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          To turn a photo into a pencil sketch, duplicate it, invert the copy, set the copy&apos;s
+          blend mode to <strong>Color Dodge</strong> and blur it with Gaussian Blur. The even areas
+          turn white and the edges stay as grey pencil lines. In Picstea you can build this from a
+          smart object and adjustment layers, so the blur and the darkness of the lines can be
+          changed afterwards. GIMP can do the same with its Dodge mode, and it also has a one-step
+          Photocopy filter that Picstea lacks.
+        </p>
+        <p>
+          The example is a close-up of an owl, 512 × 512 px, with fine feathers, dark patches around
+          the eyes and a white background. The photo stays on your device while you work in Picstea,
+          and nothing is uploaded.
+        </p>
+
+        <h2>How do I set up the sketch layers in Picstea?</h2>
+        <ol>
+          <li>
+            Open the photo in <EditorLink>the editor</EditorLink> with{" "}
+            <strong>File → Open Image…</strong> and press Cmd/Ctrl+J to duplicate the layer.
+          </li>
+          <li>
+            With the copy selected, choose{" "}
+            <strong>Layer → Smart Object → Convert to Smart Object</strong>. A filter you add to a
+            smart object can be reopened and changed later.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Blend</strong> to <strong>Color Dodge</strong>. The
+            owl gets very bright and harsh, which is expected at this point.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Invert…</strong>, then{" "}
+            <strong>Layer → Create Clipping Mask</strong> (Cmd/Ctrl+Alt+G). Invert is now indented
+            in the Layers panel and changes only the copy. The canvas goes almost completely white.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Black &amp; White…</strong> while Invert
+            is still selected. The new layer lands on top and removes the last specks of colour.
+          </li>
+        </ol>
+        <p>
+          The <Link href="/docs/layers-groups-and-masks">layers guide</Link> explains clipping masks
+          in more detail.
+        </p>
+
+        <h2>Which Gaussian Blur radius makes the best lines?</h2>
+        <p>
+          Click the smart object in the Layers panel and choose{" "}
+          <strong>Filter → Blur → Gaussian Blur…</strong>. The drawing appears in the preview while
+          you move <strong>Radius (px)</strong>. On the owl, three values gave three different
+          drawings:
+        </p>
+        <ul>
+          <li>
+            4 px draws thin, light lines. Every feather is outlined, and the dark patches around the
+            eyes are almost gone.
+          </li>
+          <li>
+            12 px adds soft shading to the lines. The dark patches come back and the head looks
+            round again, so the rest of this post uses it.
+          </li>
+          <li>
+            30 px leaves large dark areas. It looks closer to charcoal, or to a high-contrast black
+            and white photo.
+          </li>
+        </ul>
+        <p>
+          The radius is measured in pixels, so a bigger photo needs a bigger number. On a picture
+          4000 px wide, the 4 px look takes a radius of about 30, and the 12 px look about 95. The
+          slider goes up to 250.
+        </p>
+        <p>
+          To try another value later, select the smart object and click{" "}
+          <strong>Gaussian Blur</strong> under <strong>Smart filters</strong> in the Properties
+          panel. The <Link href="/docs/smart-objects-and-smart-filters">smart filters guide</Link>{" "}
+          covers hiding and reordering them too.
+        </p>
+
+        <h2>Why does Color Dodge turn a photo into lines?</h2>
+        <p>
+          Color Dodge brightens the lower layer according to how light the upper one is. An exact
+          negative of the photo brightens nearly every pixel all the way to white, which is why the
+          canvas went blank in step 4. Blurring the negative makes it slightly wrong wherever the
+          photo changes quickly. At the edge of a feather, the negative is too dark to cancel the
+          dark side, and a grey line is left behind. Pure black in the photo stays black, because
+          Color Dodge can&apos;t brighten it.
+        </p>
+
+        <h2>How do I make the pencil lines darker?</h2>
+        <ol>
+          <li>
+            Click the <strong>Black &amp; White</strong> layer, so the next layer goes above it.
+          </li>
+          <li>
+            Choose <strong>Layer → New Adjustment Layer → Levels…</strong>.
+          </li>
+          <li>
+            Lower <strong>Gamma</strong> from 1 to about 0.5. The grey lines get darker and the
+            white paper stays white.
+          </li>
+        </ol>
+        <p>
+          If the picture suddenly looks like a negative, check the order in the Layers panel. It
+          happens when you add Levels while the smart object is selected: the new layer lands
+          between the smart object and Invert, and Invert no longer changes only the copy. Drag
+          Levels to the top to fix it.
+        </p>
+
+        <h2>Can I add paper colour or keep some of the original colour?</h2>
+        <p>
+          For cream paper, select the top layer and choose{" "}
+          <strong>Layer → New → New Fill Layer</strong>. Set <strong>Blend</strong> to{" "}
+          <strong>Multiply</strong> and pick a light cream under <strong>Color</strong> in the
+          Properties panel, for example <code>#f3e9d2</code>. The white areas take the paper colour
+          and the lines stay dark.
+        </p>
+        <p>
+          For coloured pencil, click the eye icon next to <strong>Black &amp; White</strong> to hide
+          it. The lines pick up colour from the photo: yellow in the owl&apos;s eyes and beak, with
+          some blue and brown in the feathers. Colourful photos change more. The same steps on a
+          parrot gave strong orange and green lines, and some coloured specks in the background.
+        </p>
+        <p>
+          To keep the colour in the eyes only, show the layer again and click its mask thumbnail in
+          the Layers panel. Paint over the eyes with the Brush (B) in black. White brings the grey
+          back. The <Link href="/black-and-white-photo">black and white photo page</Link> has more
+          on this.
+        </p>
+
+        <h2>How do I make a pencil sketch in GIMP?</h2>
+        <p>GIMP is a free program you install. The same recipe uses these commands:</p>
+        <ol>
+          <li>
+            Remove the colour with <strong>Colors → Desaturate → Desaturate…</strong> and duplicate
+            the layer.
+          </li>
+          <li>
+            Choose <strong>Colors → Invert</strong> on the copy and set its mode to{" "}
+            <strong>Dodge</strong>.
+          </li>
+          <li>
+            Run <strong>Filters → Blur → Gaussian Blur…</strong> on the copy and adjust{" "}
+            <strong>Size X</strong> and <strong>Size Y</strong>.
+          </li>
+        </ol>
+        <p>
+          In current versions many GIMP filters are kept as layer effects. An icon next to the layer
+          name opens the list, where you can edit, reorder or hide them, and they are saved in the
+          XCF file.
+        </p>
+        <p>
+          GIMP&apos;s shortcut is <strong>Filters → Artistic → Photocopy…</strong>. It darkens
+          pixels by comparing them with the average around them, and has four main settings:{" "}
+          <strong>Mask radius</strong>, <strong>Sharpness</strong>, <strong>Percent black</strong>{" "}
+          and <strong>Percent white</strong>. In Picstea the nearest single command is{" "}
+          <strong>Filter → Stylize → Find Edges</strong>, which has no settings and draws outlines
+          without shading. The{" "}
+          <Link href="/blog/filter-gallery-and-oil-paint-explained">Filter Gallery post</Link> shows
+          what it does.
+        </p>
+
+        <h2>Which one should I use?</h2>
+        <p>
+          Use GIMP if it&apos;s already on your computer and you want a result from one dialog.
+          Picstea saves you the installation, and the sketch stays in separate layers that you can
+          switch on and off. The <Link href="/gimp-alternative">Picstea vs GIMP page</Link> compares
+          the two on everything else.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Which photos work best?</h3>
+        <p>
+          Close-ups with clear texture and a plain background, such as hair, fur, feathers or
+          buildings. Smooth, evenly lit areas turn into blank paper.
+        </p>
+        <h3>Why is my sketch full of specks?</h3>
+        <p>
+          The blur picks up noise and JPEG artefacts as if they were detail. Clean the photo before
+          you duplicate it, as in the post on{" "}
+          <Link href="/blog/reduce-noise-and-grain-in-a-night-photo">
+            reducing noise in a night photo
+          </Link>
+          , or use a larger radius.
+        </p>
+        <h3>Can I run this on a whole folder of photos?</h3>
+        <p>
+          Not with this recipe. Picstea&apos;s actions don&apos;t record{" "}
+          <strong>Create Clipping Mask</strong>, so <strong>Batch…</strong> can&apos;t repeat it.
+        </p>
+        <h3>How do I save the sketch?</h3>
+        <p>
+          Choose <strong>File → Export As…</strong> and pick <strong>PNG</strong> for an image to
+          share or print. <strong>File → Save Project As…</strong> gives you a <code>.picstea</code>{" "}
+          file that keeps the layers and the blur setting.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink> and try it on a close-up photo.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
