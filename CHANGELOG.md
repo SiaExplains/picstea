@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.50.49] — 2027-01-02
+
+### Added
+
+- Blog post **All 16 blend modes explained on one photo**: what each mode does to the same photo under the
+  same orange layer, which colours have no effect in which mode, and how Pass Through works on groups.
+
 ## [0.50.48] — 2027-01-01
 
 ### Added

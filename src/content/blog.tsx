@@ -11786,6 +11786,223 @@ export const POSTS: readonly BlogPost[] = [
       </>
     ),
   },
+  {
+    slug: "blend-modes-explained",
+    title: "All 16 blend modes explained on one photo",
+    description:
+      "What each blend mode in Picstea does, tested with one orange layer over one photo: which darken, which lighten, which add contrast and which change colour.",
+    published: "2027-01-02",
+    draft: false,
+    body: () => (
+      <>
+        <p>
+          A blend mode decides how a layer&apos;s colours are combined with the picture below it.
+          Multiply, Darken and Color Burn make the picture darker. Screen, Lighten and Color Dodge
+          make it lighter. Overlay, Soft Light and Hard Light add contrast, Difference and Exclusion
+          invert colours, and Hue, Saturation, Color and Luminosity swap one property of the colour
+          and keep the rest. Picstea has 16 modes, counting Normal, and you can switch between them
+          as often as you like because the pixels in the layer don&apos;t change.
+        </p>
+        <p>
+          The results below come from putting the same orange layer over the same photo and trying
+          every mode. The photo is a living room in the evening: a dark blue sofa, a pale wall that
+          looks bluish in the dusk, and four lamps with bright yellow light around them.
+        </p>
+
+        <h2>How do I change a layer&apos;s blend mode?</h2>
+        <ol>
+          <li>
+            Open a photo in <EditorLink>the editor</EditorLink> with{" "}
+            <strong>File → Open Image…</strong>. It stays on your device, and nothing is uploaded.
+          </li>
+          <li>
+            Choose <strong>Layer → New → New Fill Layer</strong>. The layer covers the whole canvas
+            with your foreground colour.
+          </li>
+          <li>
+            In the Properties panel, set <strong>Color</strong> to <code>#ff8a3c</code>.
+          </li>
+          <li>
+            Open the <strong>Blend</strong> list just above it and pick a mode.
+          </li>
+        </ol>
+        <p>
+          The same list works for photos, text, shapes, smart objects, adjustment layers and groups.
+          In the numbers below, 0 is black and 255 is white, and &quot;grey 180&quot; means a light
+          grey with red, green and blue all at 180.
+        </p>
+
+        <h2>Which blend modes darken a photo?</h2>
+        <ul>
+          <li>
+            <strong>Multiply</strong> works like a sheet of coloured glass. Grey 180 under the
+            orange became 180, 97, 42. The wall turned brown, the lamplight turned orange, and black
+            stayed black. Use it for shadows, and for scans of ink on white paper, because white in
+            a Multiply layer disappears.
+          </li>
+          <li>
+            <strong>Darken</strong> compares red, green and blue separately and keeps the lower
+            value of each. That can produce colours that are in neither layer: the pale wall went
+            olive green. The sofa was already darker than the orange in most places, so it hardly
+            changed.
+          </li>
+          <li>
+            <strong>Color Burn</strong> darkens and adds a lot of contrast. The wall dropped to deep
+            red, and only the light around the lamps stayed bright. Pure white isn&apos;t affected.
+          </li>
+        </ul>
+
+        <h2>Which blend modes lighten a photo?</h2>
+        <ul>
+          <li>
+            <strong>Screen</strong> is the opposite of Multiply. Black in the layer disappears and
+            white stays white. The orange lifted the dark sofa until the room looked foggy. It suits
+            light on a black background, such as sparks, or the flakes in the{" "}
+            <Link href="/blog/add-falling-snow-to-a-photo">falling snow post</Link>.
+          </li>
+          <li>
+            <strong>Lighten</strong> keeps the higher value of each channel. The sofa became almost
+            solid orange and the wall went pink.
+          </li>
+          <li>
+            <strong>Color Dodge</strong> brightens hardest. Most of the wall burned out to pale
+            yellow or white, while pure black stayed black. Try it with a dark colour first, since a
+            dark layer brightens less.
+          </li>
+        </ul>
+
+        <h2>Which blend modes add contrast?</h2>
+        <ul>
+          <li>
+            <strong>Overlay</strong> darkens the dark parts of the photo and brightens the light
+            ones, and the layer&apos;s colour tints both. The photo decides which is which. Black
+            and white in the photo don&apos;t change.
+          </li>
+          <li>
+            <strong>Soft Light</strong> does something similar more gently. The blue cast on the
+            wall faded to a warm grey and the lamps kept their detail. Of the 16, it suited this
+            photo best. Lowering <strong>Opacity</strong> to 50% left the sofa looking blue and the
+            room a little warmer.
+          </li>
+          <li>
+            <strong>Hard Light</strong> is Overlay with the roles swapped, so the layer decides what
+            gets darker or lighter. Flat orange made the whole room orange and red, and even black
+            turned red. It makes more sense with a textured layer, such as the grey relief in the{" "}
+            <Link href="/blog/emboss-solarize-and-wind-filters-explained">Emboss post</Link>.
+          </li>
+        </ul>
+
+        <h2>What are Difference and Exclusion for?</h2>
+        <p>
+          <strong>Difference</strong> subtracts the darker value from the lighter one in each
+          channel. The room turned purple and blue, which is hard to find a use for, but the mode is
+          good for checking alignment. Put two versions of a photo on top of each other, set the
+          upper one to Difference, and everything that matches turns black.{" "}
+          <strong>Exclusion</strong> gives a softer version with less contrast. A white layer
+          inverts the photo in both modes.
+        </p>
+
+        <h2>What do Hue, Saturation, Color and Luminosity change?</h2>
+        <ul>
+          <li>
+            <strong>Color</strong> takes hue and saturation from the layer and keeps the
+            photo&apos;s light and dark. The room became an orange monochrome picture. This is the
+            mode for tinting a photo or colouring a black-and-white one.
+          </li>
+          <li>
+            <strong>Hue</strong> changes only the hue and keeps the photo&apos;s own saturation. The
+            pale wall went almost grey, and the sofa turned dark brown. Areas with no colour stay
+            grey.
+          </li>
+          <li>
+            <strong>Saturation</strong> keeps the photo&apos;s hues and applies the layer&apos;s
+            saturation. This orange is fully saturated, so the wall turned bright blue and purple. A
+            grey layer does the reverse and removes all colour.
+          </li>
+          <li>
+            <strong>Luminosity</strong> takes light and dark from the layer and colour from the
+            photo. One flat colour has one brightness, so the room dissolved into pastel patches. It
+            is more useful on an adjustment layer.
+          </li>
+        </ul>
+        <p>
+          To see that, add <strong>Layer → New Adjustment Layer → Levels…</strong> and lower{" "}
+          <strong>Gamma</strong> to 0.5. In Normal mode the photo gets darker and its colours get
+          stronger. Set <strong>Blend</strong> to <strong>Luminosity</strong> and it gets darker
+          with less of a colour shift. One patch of lamplit wall went from 217, 195, 168 to 184,
+          149, 111 in Normal and to 174, 152, 125 in Luminosity. The{" "}
+          <Link href="/blog/levels-and-curves-explained">Levels and Curves post</Link> covers the
+          sliders.
+        </p>
+
+        <h2>Why does my blend mode do nothing?</h2>
+        <p>
+          Some colours have no effect in some modes. These fill layers leave the photo as it was:
+        </p>
+        <ul>
+          <li>White in Multiply, Darken or Color Burn.</li>
+          <li>Black in Screen, Lighten, Color Dodge, Difference or Exclusion.</li>
+          <li>
+            Mid-grey, <code>#808080</code>, in Overlay, Soft Light or Hard Light.
+          </li>
+        </ul>
+        <p>
+          Choose another colour and the effect appears. The grey one is handy: a grey Overlay layer
+          is invisible until you lighten or darken parts of it, which the{" "}
+          <Link href="/blog/dodge-burn-and-sponge-tools-explained">Dodge and Burn post</Link> uses
+          to retouch without changing the photo.
+        </p>
+
+        <h2>What does Pass Through mean on a group?</h2>
+        <p>
+          Groups have one extra entry at the top of the list, <strong>Pass Through</strong>, and new
+          groups start with it. Layers inside the group then blend with everything below it. Change
+          the group to <strong>Normal</strong> and they blend only with each other. With the orange
+          Multiply layer alone in a group, that switch covered the whole photo in flat orange, as
+          there was nothing inside the group to multiply with.
+        </p>
+        <p>
+          The same happens if you lower the group&apos;s opacity, even to 99%, or give the group a
+          mask or an effect, because Picstea then draws the group as one picture first. Change the
+          opacity of the layers inside instead. The{" "}
+          <Link href="/docs/layers-groups-and-masks">layers guide</Link> has more on groups.
+        </p>
+
+        <h2>Questions people ask</h2>
+        <h3>Does Picstea have every Photoshop blend mode?</h3>
+        <p>
+          No. Photoshop also has Dissolve, Linear Burn, Vivid Light, Hard Mix, Subtract and Divide.
+          If a PSD uses a mode Picstea doesn&apos;t have, the layer opens in Normal and a message
+          tells you. The <Link href="/photoshop-alternative">Photoshop alternative page</Link> lists
+          other differences.
+        </p>
+        <h3>Are blend modes kept when I export a PSD?</h3>
+        <p>
+          Yes. All 16 modes and Pass Through are saved as the matching Photoshop modes. A PNG or
+          JPEG contains the finished picture without layers.
+        </p>
+        <h3>Can I set the blend mode of several layers at once?</h3>
+        <p>
+          Yes. Select them in the Layers panel and change <strong>Blend</strong>. If they have
+          different modes, the list shows <strong>Mixed</strong> until you pick one, and the change
+          is a single undo step.
+        </p>
+        <h3>Can I give a whole folder of photos the same tint?</h3>
+        <p>
+          Yes. Pick the tint as your foreground colour first, because a later change to the
+          fill&apos;s colour isn&apos;t recorded. Then record an action while you add the fill
+          layer, set its blend mode and lower its opacity, and run it with <strong>Batch…</strong>.
+          The{" "}
+          <Link href="/blog/record-actions-and-batch-process-images">actions and batch post</Link>{" "}
+          shows how.
+        </p>
+        <p>
+          <EditorLink>Open Picstea</EditorLink>, add a fill layer to a photo and start with Soft
+          Light.
+        </p>
+      </>
+    ),
+  },
 ];
 
 const showDrafts = process.env.NODE_ENV !== "production";
